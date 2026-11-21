@@ -563,14 +563,22 @@ footer{border-top:1px solid var(--border);padding:52px 0 34px;background:var(--c
 #faq .faq{margin-left:auto;margin-right:auto}
 #faq details{text-align:left}
 
-.cap-grid{display:grid;gap:14px}
-.cap-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
-  padding:20px 20px 18px;display:flex;flex-direction:column}
-.cap-card h3{font-size:.98rem;margin-bottom:6px}
-.cap-card p{font-size:.84rem;color:var(--muted);line-height:1.6;margin-bottom:14px;flex:1}
+/* 能力矩阵：流水线八阶段卡（CSS 计数器自动编号 01-08） */
+.cap-grid{display:grid;gap:12px;counter-reset:cap}
+.cap-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:18px 18px 16px;display:flex;flex-direction:column;
+  counter-increment:cap;transition:border-color .16s var(--ease),transform .16s var(--ease)}
+.cap-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent-ring),transparent 72%);opacity:.75}
+.cap-card:hover{border-color:var(--accent-ring);transform:translateY(-2px)}
+.cap-card h3{font-size:.98rem;margin-bottom:7px;display:flex;align-items:baseline;gap:9px}
+.cap-card h3::before{content:counter(cap,decimal-leading-zero);font-family:var(--font-mono);
+  font-size:.72rem;font-weight:700;color:var(--accent-text);letter-spacing:.03em}
+.cap-card p{font-size:.84rem;color:var(--muted);line-height:1.62;margin-bottom:14px;flex:1}
 .cap-tags{display:flex;flex-wrap:wrap;gap:6px}
 .cap-tags span{font-size:.7rem;color:var(--muted);border:1px solid var(--border);
-  border-radius:999px;padding:3px 9px;white-space:nowrap}
+  border-radius:999px;padding:3px 9px;white-space:nowrap;transition:color .15s var(--ease),border-color .15s var(--ease)}
+.cap-card:hover .cap-tags span{color:var(--accent-text);border-color:var(--accent-ring)}
 /* FAQ */
 .faq{display:grid;gap:10px;max-width:52em}
 .faq details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px}

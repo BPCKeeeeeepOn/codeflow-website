@@ -8,7 +8,7 @@
 <title>自部署指南 · CodeFlow</title>
 <meta name="description" content="平台前后端与执行器 runtime 的自部署命令：单机 4 核 4G 起步，build.sh / bootstrap.sh 一条命令起全栈。">
 <link rel="icon" type="image/svg+xml" href="/assets/codeflow-logo.svg">
-<link rel="stylesheet" href="/assets/site.css?v=f493734c">
+<link rel="stylesheet" href="/assets/site.css?v=1447b409">
 <meta property="og:title" content="自部署指南 · CodeFlow">
   <meta property="og:description" content="平台前后端与执行器 runtime 的自部署命令：单机 4 核 4G 起步，build.sh / bootstrap.sh 一条命令起全栈。">
   <meta property="og:type" content="website">
@@ -75,7 +75,7 @@
 <div class="wrap">
 <section class="hero" style="padding:64px 0 40px">
   <span class="eyebrow">自部署指南</span>
-  <h1 style="font-size:clamp(1.8rem,3.4vw,2.7rem)">克隆即部署：<br>两条命令起全栈，服务本身 <strong>4 核 4G</strong> 即可。</h1>
+  <h1 style="font-size:clamp(1.8rem,3.4vw,2.7rem)">克隆即部署：<br>一条命令起全栈，服务本身 <strong>4 核 4G</strong> 即可。</h1>
   <p class="lede">平台前后端全部可自部署，以下命令与开源仓库 README 逐字一致；服务本身最低 <strong>4 核 4G</strong> 即可跑起来。</p>
   <div class="cta-row">
     <button type="button" class="btn btn-primary btn-hero" data-auth-download="/api/resources/deploy-bundle">
@@ -95,12 +95,11 @@
     <div class="term-bar"><span class="tl"><i></i><i></i><i></i></span><span>bash — 平台部署（与开源仓库逐字一致）</span></div>
     <div class="term-body">
       <div>cd platform</div>
-      <div>bash build.sh          # 构建应用镜像（源码 Maven 构建，首次约 10–20 分钟）</div>
-      <div>bash bootstrap.sh       # 起 MySQL/Redis/MinIO（自动导入 schema+小队模板）+ 应用 + 桶 + 健康检查</div>
+      <div>./deploy.sh up         # 自动生成密钥(.env) → 构建镜像(前端 npm + 后端 Maven，首次约 5–10 分钟) → 起 SeekDB 与应用 → 等健康检查</div>
       <div># 打开 http://localhost:7001/register 注册首个用户（建组织即成为管理员）</div>
     </div>
   </div>
-  <p style="margin-top:12px;font-size:.8rem;color:var(--muted)">密钥说明：platform/runtime.env 由 bootstrap 首次生成（AES 主密钥 / JWT，chmod 600）。已有部署重跑 bootstrap 不会重置密钥；换环境部署会产生新密钥，旧库加密数据不可迁移。</p>
+  <p style="margin-top:12px;font-size:.8rem;color:var(--muted)">密钥说明：platform/.env 由 deploy.sh 首次自动生成（chmod 600，勿提交），重跑 up 不会重置密钥；换环境部署会产生新密钥，旧库加密数据不可迁移。首次启动 40–180 秒内 curl 报 Connection reset 属正常——脚本已替你等健康检查。</p>
 </section>
 
 <section class="tight" id="runtime">
@@ -109,7 +108,7 @@
   <div class="term">
     <div class="term-bar"><span class="tl"><i></i><i></i><i></i></span><span>bash — runtime 接入（与开源仓库逐字一致）</span></div>
     <div class="term-body">
-      <div>pip install -e .                        # 或直接 python -m runtime.daemon（纯标准库）</div>
+      <div>pip install -e .                        # 在仓库根目录执行（装 runtime 包 + ainative CLI）；也可直接 python -m runtime.daemon（纯标准库）</div>
       <div>&nbsp;</div>
       <div># 1. 注册执行器（在平台 Agents 页找到数字员工 ID 与工作空间 ID）</div>
       <div>export AINATIVE_BASE_URL=http://localhost:7001</div>
@@ -142,7 +141,7 @@
       <tbody>
         <tr><td>平台全栈</td><td class="yes">单机 4 核 4G（Docker + Docker Compose）</td></tr>
         <tr><td>执行器 runtime</td><td class="yes">纯标准库实现，Python ≥ 3.11</td></tr>
-        <tr><td>平台依赖</td><td class="yes">MySQL 8 · Redis · MinIO/S3（bootstrap 自动拉起）</td></tr>
+        <tr><td>平台依赖</td><td class="yes">SeekDB 单容器（deploy.sh 自动拉起，兼容 MySQL 协议；内存建议 ≥ 4GB）</td></tr>
         <tr><td>模型通道</td><td class="yes">任意 Anthropic 兼容端点（Claude / MiMo / GLM / Kimi / DeepSeek / 私有模型）</td></tr>
         <tr><td>工单平台</td><td class="yes">禅道 ZenTao 18.10+（闭环实测版本）；钉钉 / 飞书机器人（可选）</td></tr>
       </tbody>
@@ -209,6 +208,6 @@
   </div>
 </aside>
 
-<script src="/assets/site.js?v=f493734c" defer></script>
+<script src="/assets/site.js?v=1447b409" defer></script>
 </body>
 </html>
