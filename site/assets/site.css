@@ -209,8 +209,9 @@ td:first-child{font-weight:560}
 .hub-item .h-t small{font-family:var(--font-mono);font-size:.7rem;color:var(--skip);font-weight:400}
 .hub-item .h-d{font-size:.79rem;color:var(--muted);margin-top:7px;line-height:1.58;min-height:2.5em}
 .hub-item .h-c{margin-top:11px}
-.tag{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:4px;
-  background:var(--accent-weak);color:var(--accent-text);margin:0 5px 5px 0}
+.tag{display:inline-block;font-size:.7rem;padding:4px 11px;border-radius:999px;
+  background:var(--accent-weak);color:var(--accent-text);margin:0 6px 6px 0;
+  border:1px solid var(--accent-ring)}
 /* ── Agent 社区 · 技能集市 ── */
 .com-tab{padding:9px 16px;border-radius:999px;border:1px solid var(--border);
   background:var(--surface);color:var(--muted);font-size:.88rem;font-weight:560;
