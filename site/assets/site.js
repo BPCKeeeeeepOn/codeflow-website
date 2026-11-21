@@ -1203,11 +1203,13 @@
         var b = document.getElementById("navAuthBtn"); if (b) b.click();
       });
     });
-    var manualBtn = document.getElementById("demoManualBtn");
-    if (manualBtn) manualBtn.addEventListener("click", function () {
-      if (document.getElementById("navUserPill")) { downloadManual(); return; }
-      window.__pendingManualDownload = true;
-      var b = document.getElementById("navAuthBtn"); if (b) b.click();
+    document.querySelectorAll("[data-manual-dl]").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (document.getElementById("navUserPill")) { downloadManual(); return; }
+        window.__pendingManualDownload = true;
+        var b = document.getElementById("navAuthBtn"); if (b) b.click();
+      });
     });
     var zone = document.getElementById("navAuthZone");
     if (zone && window.MutationObserver) {

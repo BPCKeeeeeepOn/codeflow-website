@@ -300,8 +300,8 @@ def g20() -> None:
         # 空链接：<a …></a> 无任何内容（无文字也无子元素）
         for m in re.finditer(r"<a[^>]*>\s*</a>", s):
             bad.append(f"{p.name} 空链接 {m.group(0)[:44]}")
-        # 裸 # 死链：站内导航不允许占位
-        n = len(re.findall(r'href="#"(?![^<>]*data-repo-link)', s))
+        # 裸 # 死链：站内导航不允许占位（data-repo-link / data-manual-dl 是 JS 门禁占位，豁免）
+        n = len(re.findall(r'href="#"(?![^<>]*(?:data-repo-link|data-manual-dl))', s))
         if n:
             bad.append(f"{p.name} 裸#死链×{n}")
     g("G20", not bad, "; ".join(bad[:3]))
