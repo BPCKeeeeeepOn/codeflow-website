@@ -1144,6 +1144,41 @@
       }
       dialog.addEventListener("close", function () { big.pause(); });
     }
+    // 全局下载浮层：进度条 + 完成弹窗（按钮/导航任一入口都有反馈）
+    function dlOverlay() {
+      var el = document.getElementById("dlOverlay");
+      if (el) return el;
+      el = document.createElement("div");
+      el.id = "dlOverlay";
+      el.className = "dl-overlay";
+      el.innerHTML =
+        '<div class="dl-ico"></div>' +
+        '<div class="dl-name"></div>' +
+        '<div class="dl-sub"></div>' +
+        '<div class="dl-bar"><i></i></div>' +
+        '<div class="dl-pct"></div>' +
+        '<button type="button" class="dl-close">关闭</button>';
+      document.body.appendChild(el);
+      el.querySelector(".dl-close").addEventListener("click", function () { el.classList.remove("on"); });
+      return el;
+    }
+    function dlShow(name, sub, pct, state) {
+      var el = dlOverlay();
+      el.className = "dl-overlay" + (state ? " " + state : "") + " on";
+      el.querySelector(".dl-ico").textContent = state === "ok" ? "✓" : (state === "err" ? "!" : "↓");
+      el.querySelector(".dl-name").textContent = name;
+      el.querySelector(".dl-sub").textContent = sub || "";
+      el.querySelector(".dl-bar").style.display = state === "ok" ? "none" : "block";
+      el.querySelector(".dl-bar i").style.width = Math.max(0, Math.min(100, pct || 0)) + "%";
+      el.querySelector(".dl-pct").textContent = state === "ok" ? "" : (state === "err" ? "" : Math.round(pct || 0) + "%");
+      return el;
+    }
+    function dlDone(name, sub) {
+      var el = dlShow(name, sub, 100, "ok");
+      clearTimeout(el.__t);
+      el.__t = setTimeout(function () { el.classList.remove("on"); }, 4000);
+    }
+
     function downloadManual() {
       var btn = document.getElementById("demoManualBtn");
       var label = "📘 使用手册";
@@ -1151,7 +1186,11 @@
         if (btn) { btn.textContent = txt; btn.disabled = disabled; }
       }
       setState("⏳ 准备中…", true);
-      var fail = function (msg) { setState(label, false); alert(msg || "手册下载暂不可用，请稍后再试"); };
+      dlShow("《CodeFlow 用户操作手册》", "正在准备下载…", 0);
+      var fail = function (msg) {
+        setState(label, false);
+        dlShow("手册下载失败", msg || "手册下载暂不可用，请稍后再试", 0, "err");
+      };
       mediaTokenUrl("manual", function (u) {
         if (!u) return fail();
         fetch(u, { credentials: "same-origin" }).then(function (resp) {
@@ -1166,7 +1205,9 @@
             return reader.read().then(function (r) {
               if (r.done) return Promise.resolve();
               chunks.push(r.value); received += r.value.length;
-              setState("⬇ 下载中 " + Math.round(received / total * 100) + "%", true);
+              var pct = Math.round(received / total * 100);
+              setState("⬇ 下载中 " + pct + "%", true);
+              dlShow("《CodeFlow 用户操作手册》", "正在下载…", pct);
               return pump();
             });
           }
@@ -1183,6 +1224,7 @@
           setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
           setState("✓ 已开始保存", false);
           setTimeout(function () { setState(label, false); }, 1800);
+          dlDone("操作手册下载成功", "《CodeFlow-用户操作手册-v2.1.0.pdf》已保存到浏览器下载目录");
         }
       });
     }
@@ -1202,14 +1244,17 @@
   window.showSiteToast = toast;
 
   // 案例产物源码包下载（登录 gated）：未登录先弹登录，登录后自动续下
+    var ARTIFACT_NAMES = { chatbi: "chatbi-agent.zip（源码 + 交付文档）", ecom_site: "ecommerce-site.zip（交易系统源码）", perf_platform: "perf-platform.zip（压测平台源码）" };
     function downloadArtifact(name, btn) {
       var label = btn ? btn.textContent : "";
-      if (btn) { btn.textContent = "⏳ 准备中…"; btn.disabled = true; }
+      if (btn) { btn.textContent = "⏳ 准备中…"; }
+      dlShow("《" + (ARTIFACT_NAMES[name] || name) + "》", "正在准备下载…", 0);
       mediaTokenUrl(name, function (u) {
-        if (btn) { btn.textContent = label; btn.disabled = false; }
-        if (!u) return;
+        if (btn) { btn.textContent = label; }
+        if (!u) { dlShow("下载失败", "请稍后重试，或先登录官网账号", 0, "err"); return; }
         var a = document.createElement("a"); a.href = u; a.download = "";
         document.body.appendChild(a); a.click(); a.remove();
+        dlDone("下载已开始", "《" + (ARTIFACT_NAMES[name] || name) + "》正在保存到浏览器下载目录");
       });
     }
     document.querySelectorAll("a[data-artifact]").forEach(function (el) {

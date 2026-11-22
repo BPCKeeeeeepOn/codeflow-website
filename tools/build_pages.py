@@ -503,6 +503,31 @@ docker compose --env-file .env -f deploy/docker-compose.yaml up -d --build
     return out
 
 
+def minify_html(html: str) -> str:
+    """轻量压缩产物 HTML：折叠行首缩进与空行（保留 script/style/pre 内容原样）。
+
+    2026-11-22：G13 体积预算（单页 HTML+CSS+JS ≤ 150KB）逼近上限，
+    模板缩进占 index.html 约 1.5KB，压缩后回落到预算内。语义零变化。"""
+    import re as _re
+    # 保护 script/style/pre/textarea 内容
+    keep = []
+
+    def _stash(m):
+        keep.append(m.group(0))
+        return f"\x00KEEP{len(keep)-1}\x00"
+
+    html = _re.sub(r"<(script|style|pre|textarea)\b[^>]*>.*?</\1>", _stash, html, flags=_re.S | _re.I)
+    html = _re.sub(r"<!--(?!\[if).*?-->", "", html, flags=_re.S)
+    html = _re.sub(r"\n[ \t]+", "\n", html)          # 去行首缩进
+    html = _re.sub(r"[ \t]{2,}", " ", html)            # 折叠行内连续空白
+    html = _re.sub(r"\n{2,}", "\n", html)             # 折叠空行
+    html = _re.sub(r" ?>\n<", "><", html)              # 标签间换行
+    html = _re.sub(r"[ \t]+\n", "\n", html)
+    for i, blk in enumerate(keep):
+        html = html.replace(f"\x00KEEP{i}\x00", blk)
+    return html
+
+
 def main() -> int:
     global PRODUCT
     ap = argparse.ArgumentParser()
@@ -515,7 +540,7 @@ def main() -> int:
         bad = []
         for rel, html in out.items():
             f = SITE / rel
-            if not f.exists() or f.read_text(encoding="utf-8") != html:
+            if not f.exists() or f.read_text(encoding="utf-8") != minify_html(html):
                 bad.append(rel)
         if bad:
             print("✗ 产物与源不一致（禁止手改产物，请改 site/src/ 后重建）：", ", ".join(bad))
@@ -525,7 +550,7 @@ def main() -> int:
     for rel, html in out.items():
         f = SITE / rel
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(html, encoding="utf-8")
+        f.write_text(minify_html(html), encoding="utf-8")
     print(f"✓ 生成 {len(out)} 个产物 → site/")
     return 0
 
