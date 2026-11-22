@@ -526,3 +526,15 @@ footer{border-top:1px solid var(--border);padding:52px 0 34px;background:var(--c
 @media (max-width:860px){ ol.chain-steps{grid-template-columns:repeat(2,minmax(0,1fr))} ol.chain-steps li:nth-child(2n)::after{content:none}
 }
 @media (max-width:1280px){.pv-label-nav{display:none}}
+
+/* 登录门禁提示 toast */
+.site-toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,14px);z-index:9999;
+  padding:11px 20px;border-radius:999px;background:var(--surface2);border:1px solid var(--accent-ring);
+  color:var(--text);font-size:.88rem;font-weight:560;box-shadow:var(--shadow-pop);
+  opacity:0;pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.site-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 导航「操作手册」：锁图标提示需登录 */
+.nav-manual{display:inline-flex;align-items:center;gap:5px}
+.nav-manual svg{opacity:.6;flex:none}
+.nav-manual:hover svg{opacity:1;color:var(--accent-text)}

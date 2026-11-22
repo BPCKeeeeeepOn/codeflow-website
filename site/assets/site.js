@@ -226,14 +226,14 @@
       if (pwd2Lbl) pwd2Lbl.textContent = "确认新密码";
     } else if (isPwd) {
       titleEl.textContent = "账号密码登录";
-      if (modalSub) modalSub.hidden = true;
+      if (modalSub) { modalSub.hidden = !!state.modalReason; modalSub.textContent = state.modalReason || "未注册手机号验证通过后将自动注册并登录"; }
       subBtn.textContent = "立即登录";
       if (swPrompt) swPrompt.textContent = "没有账号？";
       if (swBtn) swBtn.textContent = "立即注册";
     } else {
       titleEl.textContent = "手机号验证码登录";
       if (modalSub) {
-        modalSub.textContent = "未注册手机号验证通过后将自动注册并登录";
+        modalSub.textContent = state.modalReason || "未注册手机号验证通过后将自动注册并登录";
         modalSub.hidden = false;
       }
       subBtn.textContent = "立即登录";
@@ -618,6 +618,7 @@
   function openLoginModal(reason, afterLogin, defaultTab) {
     ensureLoginModal();
     state.pendingAction = afterLogin || null;
+    state.modalReason = reason || "";
     state.tab = defaultTab || "login";
     if (state.tab === "login" && state.loginMode === "reset") state.loginMode = "sms";
     syncModalMode();
@@ -999,6 +1000,8 @@
     }
   });
 
+  window.openAuthModal = openLoginModal;
+
   fetch("/api/auth/me", { credentials: "same-origin" })
     .then(function (r) { return r.json(); })
     .then(function (d) {
@@ -1183,7 +1186,22 @@
         }
       });
     }
-    // 案例产物源码包下载（登录 gated）：未登录先弹登录，登录后自动续下
+    // 轻提示 toast：告知访客为何需要登录
+  function toast(msg, ms) {
+    var t = document.createElement("div");
+    t.className = "site-toast";
+    t.setAttribute("role", "status");
+    t.textContent = msg;
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add("on"); });
+    setTimeout(function () {
+      t.classList.remove("on");
+      setTimeout(function () { t.remove(); }, 260);
+    }, ms || 2600);
+  }
+  window.showSiteToast = toast;
+
+  // 案例产物源码包下载（登录 gated）：未登录先弹登录，登录后自动续下
     function downloadArtifact(name, btn) {
       var label = btn ? btn.textContent : "";
       if (btn) { btn.textContent = "⏳ 准备中…"; btn.disabled = true; }
@@ -1208,7 +1226,10 @@
         e.preventDefault();
         if (document.getElementById("navUserPill")) { downloadManual(); return; }
         window.__pendingManualDownload = true;
-        var b = document.getElementById("navAuthBtn"); if (b) b.click();
+        toast("操作手册需登录后下载 —— 登录即开始");
+        var open = window.openAuthModal;
+        if (open) open("登录后即可下载《CodeFlow 用户操作手册》(PDF)", function () { downloadManual(); });
+        else { var b = document.getElementById("navAuthBtn"); if (b) b.click(); }
       });
     });
     var zone = document.getElementById("navAuthZone");
