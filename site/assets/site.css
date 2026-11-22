@@ -196,14 +196,9 @@ footer{border-top:1px solid var(--border);padding:52px 0 34px;background:var(--c
 .doc-toc a:hover{color:var(--text)}
 .doc-toc a.lv3{padding-left:12px;font-size:.78rem}
 @media (max-width:420px){ .vip-grid{grid-template-columns:1fr} .skill-grid{grid-template-columns:1fr}
-}
-.deploy > *{min-width:0}
-.mini-grid > *{min-width:0}
-.report{min-width:0}
+}.deploy > *,.mini-grid > *,.report{min-width:0}
 .report .rb-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cap-list li code,.doc-body code{word-break:break-word;overflow-wrap:anywhere}
-.doc-body pre{max-width:100%;overflow-x:auto}
-.tbl-wrap{max-width:100%;overflow-x:auto}
+.cap-list li code,.doc-body code{word-break:break-word;overflow-wrap:anywhere}.doc-body pre,.tbl-wrap{max-width:100%;overflow-x:auto}
 .table-scroll{max-width:100%;overflow-x:auto;margin:0 0 18px;border:1px solid var(--border-soft);border-radius:var(--radius-sm)}
 .table-scroll table{margin:0;width:max-content;min-width:100%}
 .doc-body table{display:table;width:100%}

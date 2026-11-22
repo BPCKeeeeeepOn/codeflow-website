@@ -87,6 +87,22 @@
 (function () {
   var svg = document.getElementById("hnSvg");
   if (!svg) return;
+  // 交付清单行由 JS 生成（HTML 静态写会多占 3KB 页面预算）
+  var ROW_TITLES = ["登录超时", "导出 Excel", "订单同步", "批量导入", "权限校验", "失败重试"];
+  var gen = document.getElementById("hnRowsGen");
+  if (gen) {
+    var RX = 384, RW = 438, RY = [94, 124, 154, 184, 214, 244];
+    var gx = "";
+    for (var ri = 0; ri < ROW_TITLES.length; ri++) {
+      var y = RY[ri], cy = y + 13;
+      gx += '<g class="hn-row" opacity="0"><rect x="' + RX + '" y="' + y + '" width="' + RW + '" height="26" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>' +
+        '<circle cx="399" cy="' + cy + '" r="7.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>' +
+        '<path d="M 395.4 ' + cy + ' l 2.8 3 l 5 -5.8" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>' +
+        '<text x="415" y="' + (cy + 4) + '" font-size="11.5" font-weight="600" fill="var(--text)">' + ROW_TITLES[ri] + '</text>' +
+        '<text x="810" y="' + (cy + 4) + '" text-anchor="end" font-size="9.5" fill="var(--accent-text)">已交付</text></g>';
+    }
+    gen.innerHTML = gx;
+  }
   var notes = [].slice.call(svg.querySelectorAll(".hn-note"));
   var rows = svg.querySelectorAll(".hn-row");
   var chips = [].slice.call(svg.querySelectorAll(".hn-chip"));
