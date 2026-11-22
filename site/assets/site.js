@@ -1179,15 +1179,19 @@
       el.__t = setTimeout(function () { el.classList.remove("on"); }, 4000);
     }
 
+    var _dlBusy = false;   // 下载进行中锁：防重复点击引发重复请求
     function downloadManual() {
+      if (_dlBusy) { toast("手册正在下载中，请勿重复点击"); return; }
       var btn = document.getElementById("demoManualBtn");
       var label = "📘 使用手册";
       function setState(txt, disabled) {
         if (btn) { btn.textContent = txt; btn.disabled = disabled; }
       }
+      _dlBusy = true;
       setState("⏳ 准备中…", true);
       dlShow("《CodeFlow 用户操作手册》", "正在准备下载…", 0);
       var fail = function (msg) {
+        _dlBusy = false;
         setState(label, false);
         dlShow("手册下载失败", msg || "手册下载暂不可用，请稍后再试", 0, "err");
       };
@@ -1224,6 +1228,7 @@
           setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
           setState("✓ 已开始保存", false);
           setTimeout(function () { setState(label, false); }, 1800);
+          _dlBusy = false;
           dlDone("操作手册下载成功", "《CodeFlow-用户操作手册-v2.1.0.pdf》已保存到浏览器下载目录");
         }
       });
@@ -1246,14 +1251,17 @@
   // 案例产物源码包下载（登录 gated）：未登录先弹登录，登录后自动续下
     var ARTIFACT_NAMES = { chatbi: "chatbi-agent.zip（源码 + 交付文档）", ecom_site: "ecommerce-site.zip（交易系统源码）", perf_platform: "perf-platform.zip（压测平台源码）" };
     function downloadArtifact(name, btn) {
+      if (_dlBusy) { toast("下载正在进行中，请勿重复点击"); return; }
       var label = btn ? btn.textContent : "";
+      _dlBusy = true;
       if (btn) { btn.textContent = "⏳ 准备中…"; }
       dlShow("《" + (ARTIFACT_NAMES[name] || name) + "》", "正在准备下载…", 0);
       mediaTokenUrl(name, function (u) {
         if (btn) { btn.textContent = label; }
-        if (!u) { dlShow("下载失败", "请稍后重试，或先登录官网账号", 0, "err"); return; }
+        if (!u) { _dlBusy = false; dlShow("下载失败", "请稍后重试，或先登录官网账号", 0, "err"); return; }
         var a = document.createElement("a"); a.href = u; a.download = "";
         document.body.appendChild(a); a.click(); a.remove();
+        _dlBusy = false;
         dlDone("下载已开始", "《" + (ARTIFACT_NAMES[name] || name) + "》正在保存到浏览器下载目录");
       });
     }

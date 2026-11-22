@@ -979,6 +979,54 @@ MEDIA_FILES = {"demo": "demo.mp4", "ecom": "ecom.mp4", "perf": "perf.mp4", "manu
                "chatbi": "chatbi-agent.zip", "ecom_site": "ecommerce-site.zip", "perf_platform": "perf-platform.zip"}
 # 登录 gated 资源：令牌签发与取流都要求已登录（手册 + 三大案例产物源码包）
 LOGIN_GATED = {"manual", "chatbi", "ecom_site", "perf_platform"}
+
+# ── 下载限流（防重复点击 / 恶意压测）────────────────────────────
+# 官网出口仅 1Mbps，手册 11MB 一次完整下载约 90 秒；不限流的话几个并发
+# 就能把带宽占满、拖垮所有访客。故双层设限：
+#   ① 每 IP 每 DOWNLOAD_WINDOW_SEC 最多 DOWNLOAD_MAX_PER_WINDOW 次（令牌+取流各算一次）
+#   ② 每 IP 同时最多 DOWNLOAD_MAX_CONCURRENT 个下载进行中
+DOWNLOAD_WINDOW_SEC = 60
+DOWNLOAD_MAX_PER_WINDOW = 8
+# 并发语义说明：取流走 X-Accel-Redirect，应用层响应立即返回、感知不到文件何时传完，
+# 故应用层用「时间窗内启动的下载数」近似并发（真实并发由 nginx limit_conn 精确控制）。
+DOWNLOAD_CONCURRENT_WINDOW_SEC = 30
+DOWNLOAD_MAX_CONCURRENT = 2
+_dl_hits: dict[str, list[float]] = {}
+_dl_started: dict[str, list[float]] = {}
+
+
+def _download_rate_guard(request: Request, name: str, occupy: bool = False) -> tuple[bool, str]:
+    """登录 gated 资源的下载频率与并发闸门。返回 (是否放行, 提示语)。
+
+    occupy=False（令牌签发）：只计频次。
+    occupy=True（实际取流）：计频次并占一个并发位，响应返回时释放。
+    """
+    if name not in LOGIN_GATED:
+        return True, ""
+    ip = _client_ip(request)
+    now = time.time()
+    with _db_lock:
+        hits = [t for t in _dl_hits.get(ip, []) if now - t < DOWNLOAD_WINDOW_SEC]
+        if len(hits) >= DOWNLOAD_MAX_PER_WINDOW:
+            _dl_hits[ip] = hits
+            wait = int(DOWNLOAD_WINDOW_SEC - (now - hits[0])) + 1
+            return False, f"下载请求过于频繁，请 {wait} 秒后再试"
+        if occupy:
+            recent = [s for s in _dl_started.get(ip, []) if now - s < DOWNLOAD_CONCURRENT_WINDOW_SEC]
+            if len(recent) >= DOWNLOAD_MAX_CONCURRENT:
+                _dl_hits[ip] = hits
+                _dl_started[ip] = recent
+                return False, "已有下载在进行中，请等待当前下载完成"
+            recent.append(now)
+            _dl_started[ip] = recent
+        hits.append(now)
+        _dl_hits[ip] = hits
+    return True, ""
+
+
+def _download_release(name: str, request: Request) -> None:
+    """并发位为时间窗近似，无需释放（窗口到期自动失效）；保留接口便于将来接真实进度。"""
+    return
 MEDIA_TTL_SEC = 30 * 60
 
 
@@ -1007,6 +1055,9 @@ async def media_token(request: Request, name: str = "demo"):
             {"ok": False, "code": "AUTH_REQUIRED", "message": "请先登录官网账号后再下载该资源"},
             status_code=401,
         )
+    ok, msg = _download_rate_guard(request, name, occupy=False)
+    if not ok:
+        return JSONResponse({"ok": False, "code": "RATE_LIMITED", "message": msg}, status_code=429)
     return JSONResponse({"ok": True, "t": _media_token(int(time.time())), "ttl": MEDIA_TTL_SEC})
 
 
@@ -1023,11 +1074,15 @@ async def media_stream(name: str, request: Request):
             {"ok": False, "code": "MEDIA_FORBIDDEN", "message": "视频链接已过期，请刷新页面后重试"},
             status_code=403,
         )
+    ok, msg = _download_rate_guard(request, name, occupy=True)
+    if not ok:
+        return JSONResponse({"ok": False, "code": "RATE_LIMITED", "message": msg}, status_code=429)
     path = MEDIA_DIR / MEDIA_FILES[name]
     if not path.exists():
         return JSONResponse({"ok": False, "message": "媒体文件缺失"}, status_code=404)
     # nginx internal：由 X-Accel-Redirect 转发；视频支持 Range 拖动进度条，PDF 以附件下发
     if name in LOGIN_GATED and name != "manual":
+        _download_release(name, request)
         return Response(
             status_code=200,
             headers={"X-Accel-Redirect": f"/_media/{MEDIA_FILES[name]}",
@@ -1038,6 +1093,7 @@ async def media_stream(name: str, request: Request):
     if name == "manual":
         from urllib.parse import quote
         utf8_name = quote("CodeFlow-用户操作手册-v2.1.0.pdf")
+        _download_release(name, request)
         return Response(
             status_code=200,
             headers={"X-Accel-Redirect": f"/_media/{MEDIA_FILES[name]}",
