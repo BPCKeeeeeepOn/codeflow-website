@@ -353,8 +353,8 @@ def g23() -> None:
         bad.append("访客口径已下线，不允许残留展示位")
     if "/api/counter/hit" not in js:
         bad.append("site.js 缺计数上报")
-    if 'aria-label="散乱的需求便签经澄清、启动、开发、验证、评审、部署、测试、交付、运维九道环节' not in idx:
-        bad.append("首页缺流水线主视觉 SVG")
+    if 'id="aamSvg"' not in idx or '想法怎么变成可用的软件' not in idx:
+        bad.append("首页缺流程主视觉 SVG")
     if "/blog/" not in blog or blog.count('class="post-card"') < 3:
         bad.append("博客索引缺文章卡")
     for p in BLOG_SLUGS:

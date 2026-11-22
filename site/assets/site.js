@@ -85,82 +85,61 @@
 })();
 
 (function () {
-  var svg = document.getElementById("hnSvg");
-  if (!svg) return;
-  // 交付清单行由 JS 生成（HTML 静态写会多占 3KB 页面预算）
-  var ROW_TITLES = ["登录超时", "导出 Excel", "订单同步", "批量导入", "权限校验", "失败重试"];
-  var gen = document.getElementById("hnRowsGen");
-  if (gen) {
-    var RX = 384, RW = 438, RY = [94, 124, 154, 184, 214, 244];
-    var gx = "";
-    for (var ri = 0; ri < ROW_TITLES.length; ri++) {
-      var y = RY[ri], cy = y + 13;
-      gx += '<g class="hn-row" opacity="0"><rect x="' + RX + '" y="' + y + '" width="' + RW + '" height="26" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>' +
-        '<circle cx="399" cy="' + cy + '" r="7.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>' +
-        '<path d="M 395.4 ' + cy + ' l 2.8 3 l 5 -5.8" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>' +
-        '<text x="415" y="' + (cy + 4) + '" font-size="11.5" font-weight="600" fill="var(--text)">' + ROW_TITLES[ri] + '</text>' +
-        '<text x="810" y="' + (cy + 4) + '" text-anchor="end" font-size="9.5" fill="var(--accent-text)">已交付</text></g>';
-    }
-    gen.innerHTML = gx;
-  }
-  var notes = [].slice.call(svg.querySelectorAll(".hn-note"));
-  var rows = svg.querySelectorAll(".hn-row");
-  var chips = [].slice.call(svg.querySelectorAll(".hn-chip"));
-  var ROW_X = 384, ROW_Y = [94, 124, 154, 184, 214, 244];
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var chipTimers = [];
-
-  function chipsAll(on) {
-    chips.forEach(function (c) { c.classList.toggle("on", on); });
-  }
-
-  function cascade() {
-    chipsAll(false);
-    chips.forEach(function (c, i) {
-      chipTimers.push(setTimeout(function () { c.classList.add("on"); }, 180 + i * 220));
-    });
-  }
-
-  function toOrder() {
-    cascade();
-    notes.forEach(function (n, i) {
-      setTimeout(function () {
-        n.style.transform = "translate(" + (ROW_X - 8) + "px," + (ROW_Y[i] - 3) + "px) rotate(0deg) scale(.42)";
-        n.style.opacity = "0";
-        if (rows[i]) rows[i].style.opacity = "1";
-      }, 300 + i * 170);
-    });
-  }
-
-  function toChaos() {
-    chipTimers.forEach(clearTimeout); chipTimers = [];
-    chipsAll(false);
-    rows.forEach(function (r) { r.style.opacity = "0"; });
-    notes.forEach(function (n, i) {
-      setTimeout(function () {
-        n.style.transition = "none";
-        n.style.transform = n.getAttribute("data-start") || n.style.transform;
-        n.style.opacity = "1";
-        void n.getBoundingClientRect();
-        n.style.transition = "";
-      }, i * 40);
-    });
-  }
-
-  notes.forEach(function (n) { n.setAttribute("data-start", n.style.transform); });
-
-  if (reduce) {
-    chipsAll(true);
-    toOrder();
-    rows.forEach(function (r) { r.style.opacity = "1"; });
+  var path = document.getElementById("aamPath");
+  var train = document.getElementById("aamTrain");
+  var status = document.getElementById("aamStatusVal");
+  var box = document.getElementById("aamRings");
+  if (!path || !train || !status || !box) return;
+  var rings = [].slice.call(box.querySelectorAll(".aam-ring"));
+  var stops = [
+    [160, 120, "第 1 步 · 说出想法（你只需提需求）", ""],
+    [510, 120, "第 2 步 · AI 写代码（全自动搭建）", ""],
+    [860, 120, "第 3 步 · AI 先自测（有错自己修）", ""],
+    [860, 230, "第 4 步 · 自动上线（直接可打开用）", ""],
+    [590, 230, "第 5 步 · 交给你验收（满意再确认）", "aam-status-v--done"],
+    [320, 230, "第 6 步 · 上线后看管（随时继续加）", "aam-status-v--ops"]
+  ];
+  if (rings.length !== stops.length) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    rings.forEach(function (r) { r.classList.add("aam-ring--done"); });
+    train.style.display = "none";
+    status.textContent = "第 5 步 · 交给你验收（满意再确认）";
+    status.className = "aam-status-v aam-status-v--done";
     return;
   }
-
-  setTimeout(toOrder, 500);
-  setInterval(function () {
-    toChaos();
-    setTimeout(toOrder, 2600);
-  }, 9200);
+  if (typeof path.getTotalLength !== "function") return;
+  var L = path.getTotalLength();
+  var stopLens = stops.map(function (s) {
+    var best = 0, bd = Infinity;
+    for (var l = 0; l <= L; l += 3) {
+      var q = path.getPointAtLength(l);
+      var d2 = (q.x - s[0]) * (q.x - s[0]) + (q.y - s[1]) * (q.y - s[1]);
+      if (d2 < bd) { bd = d2; best = l; }
+    }
+    return best;
+  });
+  var CYCLE = 12000, t0 = performance.now(), lastCur = -1;
+  function frame(now) {
+    var dist = (((now - t0) % CYCLE) / CYCLE) * L;
+    var p = path.getPointAtLength(dist);
+    var q = path.getPointAtLength(Math.min(L, dist + 2));
+    var deg = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI;
+    train.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ") rotate(" + deg.toFixed(1) + ")");
+    var cur = -1;
+    rings.forEach(function (r, i) {
+      var passed = stopLens[i] <= dist;
+      r.classList.toggle("aam-ring--done", passed);
+      if (passed) cur = i;
+    });
+    if (cur < 0) cur = 0;
+    if (cur !== lastCur) {
+      lastCur = cur;
+      status.textContent = stops[cur][2];
+      status.className = "aam-status-v" + (stops[cur][3] ? " " + stops[cur][3] : "");
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 
 // 官网独立注册/登录体系（含 SVG 图形验证码 + 阿里云短信 + 顶栏用户下拉卡片与资料编辑 + 受限资源守卫）
