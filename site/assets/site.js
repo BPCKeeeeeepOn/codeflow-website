@@ -1159,12 +1159,18 @@
         '<div class="dl-pct"></div>' +
         '<button type="button" class="dl-close">关闭</button>';
       document.body.appendChild(el);
-      el.querySelector(".dl-close").addEventListener("click", function () { el.classList.remove("on"); });
+      el.querySelector(".dl-close").addEventListener("click", function () {
+        el.classList.remove("on");
+        _dlDismissed = true;      // 本次下载周期内不再被进度刷新顶回
+      });
       return el;
     }
+    var _dlDismissed = false;   // 用户手动关闭后：进行中的进度刷新不再顶回浮层
     function dlShow(name, sub, pct, state) {
       var el = dlOverlay();
-      el.className = "dl-overlay" + (state ? " " + state : "") + " on";
+      // 进行中（无 state）且用户已关闭 → 只更新内容，保持隐藏
+      var show = !( !state && _dlDismissed );
+      el.className = "dl-overlay" + (state ? " " + state : "") + (show ? " on" : "");
       el.querySelector(".dl-ico").textContent = state === "ok" ? "✓" : (state === "err" ? "!" : "↓");
       el.querySelector(".dl-name").textContent = name;
       el.querySelector(".dl-sub").textContent = sub || "";
@@ -1174,6 +1180,7 @@
       return el;
     }
     function dlDone(name, sub) {
+      _dlDismissed = false;      // 完成提示始终弹出（用户最关心这个）
       var el = dlShow(name, sub, 100, "ok");
       clearTimeout(el.__t);
       el.__t = setTimeout(function () { el.classList.remove("on"); }, 4000);
@@ -1188,10 +1195,12 @@
         if (btn) { btn.textContent = txt; btn.disabled = disabled; }
       }
       _dlBusy = true;
+      _dlDismissed = false;
       setState("⏳ 准备中…", true);
       dlShow("《CodeFlow 用户操作手册》", "正在准备下载…", 0);
       var fail = function (msg) {
         _dlBusy = false;
+        _dlDismissed = false;
         setState(label, false);
         dlShow("手册下载失败", msg || "手册下载暂不可用，请稍后再试", 0, "err");
       };
@@ -1254,6 +1263,7 @@
       if (_dlBusy) { toast("下载正在进行中，请勿重复点击"); return; }
       var label = btn ? btn.textContent : "";
       _dlBusy = true;
+      _dlDismissed = false;
       if (btn) { btn.textContent = "⏳ 准备中…"; }
       dlShow("《" + (ARTIFACT_NAMES[name] || name) + "》", "正在准备下载…", 0);
       mediaTokenUrl(name, function (u) {
