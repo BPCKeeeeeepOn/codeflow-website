@@ -735,62 +735,6 @@
 .cf-inline-link { color: var(--cf-blue-text); font-size: 0.92rem; font-weight: 640; white-space: nowrap; }
 .cf-inline-link:hover { text-decoration: underline; }
 
-/* ── Dark Architectural Band ── */
-.cf-dark-band {
-  background: #090e1a;
-  color: #f4f7fb;
-  padding: 92px 0;
-  position: relative;
-  overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-.cf-dark-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(620px 360px at 18% 12%, rgba(56, 189, 248, 0.12), transparent 72%),
-    radial-gradient(640px 380px at 84% 84%, rgba(52, 211, 153, 0.11), transparent 72%);
-}
-.cf-dark-band .wrap { position: relative; z-index: 1; }
-.cf-kicker-dark { color: #5eead4; }
-.cf-dark-band h2 { color: #f8fafc; }
-.cf-dark-band .cf-sec-head p { color: #9fb0c7; }
-.cf-arch-box {
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 18px;
-  padding: 22px 24px 18px;
-}
-.cf-arch-hd {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 14px;
-  font-size: 0.88rem;
-}
-.cf-arch-hd b { color: #f8fafc; font-weight: 650; }
-.cf-arch-hd span { font-family: var(--font-mono); font-size: 0.76rem; color: #5eead4; }
-.cf-arch-svg { width: 100%; height: auto; display: block; }
-
-/* ── Product Cinema ── */
-.cf-cinema-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
-.cf-cinema-head h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); font-weight: 740; letter-spacing: -0.025em; color: var(--cf-ink); }
-.cf-cinema-head p { max-width: 420px; font-size: 0.94rem; color: var(--cf-muted); line-height: 1.68; }
-.cf-cinema-frame {
-  padding: 14px;
-  border-radius: 22px;
-  background: var(--cf-card);
-  border: 1px solid var(--cf-line-strong);
-  box-shadow: 0 28px 70px -26px rgba(15, 23, 42, 0.16);
-}
-.cf-product-demo { max-width: none !important; }
-.cf-product-demo .product-demo-preview { border-radius: 14px; border-color: var(--cf-line); }
-
 /* ── Verified Cases ── */
 .cf-case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .cf-case-card {
@@ -1023,8 +967,8 @@
   .cf-story { padding: 48px 0; }
   .cf-shot-frame { padding: 10px; border-radius: 16px; transform: none !important; }
   .cf-shot-badge { left: 16px; bottom: 16px; font-size: 0.68rem; padding: 4px 10px; }
-  .cf-section, .cf-dark-band { padding: 60px 0; }
-  .cf-head-split, .cf-cinema-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .cf-section { padding: 60px 0; }
+  .cf-head-split { flex-direction: column; align-items: flex-start; gap: 10px; }
   .cf-selfhost { padding: 20px; }
   .cf-final-card { padding: 44px 20px; }
   .cf-btn-outline { width: 100%; max-width: 340px; height: 48px; }
