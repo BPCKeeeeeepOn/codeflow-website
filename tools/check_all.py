@@ -328,8 +328,8 @@ def g21() -> None:
     idx = (SITE / "index.html").read_text(encoding="utf-8")
     if BRAND not in idx:
         bad.append("首页缺主品牌名 CodeFlow")
-    if 'data-repo-link="repo"' not in idx:
-        bad.append("首页缺仓库地址门禁钩子（data-repo-link）")
+    if 'data-open-download' not in idx:
+        bad.append("首页缺客户端下载入口（data-open-download）")
     # 5) 旧仓库地址零残留（qsumm/AIOps 已改名，靠 GitHub 重定向，站内不应再依赖）
     for p in list(SITE.rglob("*.html")):
         if "qsumm/AIOps" in p.read_text(encoding="utf-8"):
@@ -495,12 +495,10 @@ def g27() -> None:
         for fp in fingerprints:
             if fp in text:
                 bad.append(f"{path.relative_to(ROOT)} 含仓库地址明文")
-    # 3) 产物里必须有门禁钩子（链接 + 掩码占位）
+    # 3) 首页聚焦公测客户端下载（暂不暴露源码仓库入口），部署页保留门禁占位
     idx = (SITE / "index.html").read_text(encoding="utf-8")
-    if 'data-repo-link="repo"' not in idx:
-        bad.append("首页缺仓库地址门禁钩子")
-    if "data-repo-text" not in idx:
-        bad.append("首页缺仓库地址掩码占位")
+    if 'data-open-download' not in idx:
+        bad.append("首页缺桌面客户端下载入口")
     g("G27", not bad, "; ".join(sorted(set(bad))[:5]))
 
 

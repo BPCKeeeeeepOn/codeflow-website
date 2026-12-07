@@ -454,8 +454,7 @@ def build(quiet: bool = False) -> dict[str, str]:
             ld = ('<script type="application/ld+json">\n' +
                   json.dumps({"@context": "https://schema.org", "@type": "SoftwareApplication",
                               "name": f"{BRAND} · AI 软件交付桌面工作台", "applicationCategory": "DeveloperApplication",
-                              "operatingSystem": "macOS, Windows, Linux", "softwareVersion": hook_cf_version(),
-                              "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+                              "operatingSystem": "macOS, Windows", "softwareVersion": "Public Beta",
                               "description": brandify(page["desc"])}, ensure_ascii=False) + "\n</script>")
             html = html.replace("<link rel=\"stylesheet\"", ld + "\n<link rel=\"stylesheet\"", 1)
 

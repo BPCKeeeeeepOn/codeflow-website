@@ -1,4 +1,4 @@
-/* CodeFlow Desktop-First Homepage Interactions (Zero external deps) */
+/* CodeFlow Desktop-First Public Beta Homepage Interactions (Zero external deps) */
 (function () {
   "use strict";
 
@@ -11,24 +11,31 @@
     return "mac-arm";
   }
 
+  // 后续上传直链安装包后，只需在此填入对应 downloadUrl 即可一键直下
   var OS_INFO = {
     "mac-arm": {
       chip: "macOS · Apple Silicon",
-      tag: "macOS · Apple Silicon (ARM64)",
-      desc: "适配 M1 / M2 / M3 / M4 芯片，原生集成 10 位数字员工、16 项内置 Skills 与线上 API / 本机 CLI 双引擎。",
-      cmd: "cd CodeFlow/desktop && npm install && npm run pack:mac"
+      tag: "公测版 · macOS Apple Silicon (ARM64)",
+      pkg: "CodeFlow-Beta-arm64.dmg",
+      req: "macOS 12.0+ · M1 / M2 / M3 / M4 原生适配",
+      desc: "原生 ARM64 加速与超低内存占用，内置 10 位数字员工、16 项工程 Skills 与线上 API / 本机 CLI 双引擎。",
+      downloadUrl: ""
     },
     "mac-intel": {
       chip: "macOS · Intel x64",
-      tag: "macOS · Intel (x64)",
-      desc: "适配 Intel 架构 Mac，完整支持 9 款本机编码 CLI 自动检测与 server-v2 同后端实时协同。",
-      cmd: "cd CodeFlow/desktop && npm install && npm run pack:mac"
+      tag: "公测版 · macOS Intel (x64)",
+      pkg: "CodeFlow-Beta-x64.dmg",
+      req: "macOS 12.0+ · Intel x64 处理器",
+      desc: "完整支持 9 款本机编码 CLI 自动检测、线上 API Key 免装 CLI 直连与团队云端协同同步。",
+      downloadUrl: ""
     },
     "win-x64": {
       chip: "Windows · 64 位",
-      tag: "Windows 10 / 11 (x64)",
-      desc: "适配 Windows 64 位桌面环境，支持 PowerShell 与 WSL2 开发工作区及线上 API Key 免装 CLI 直连。",
-      cmd: "cd CodeFlow\\desktop && npm install && npm run pack:win"
+      tag: "公测版 · Windows 10 / 11 (x64)",
+      pkg: "CodeFlow-Beta-Setup-x64.exe",
+      req: "Windows 10 / 11 64 位 · 支持 PowerShell / WSL2",
+      desc: "开箱即用的 Windows 桌面工作台，支持自带 API Key 零配置启动或调度本机已装编程 CLI。",
+      downloadUrl: ""
     }
   };
 
@@ -74,7 +81,7 @@
               '<div><span class="c-dim">$</span> vitest run src/order/split-refund.spec.ts <span class="c-ok">✓ 38 passed (1.4s)</span></div>' +
               '<div><span class="c-dim">$</span> pytest tests/api/test_idempotency.py <span class="c-ok">✓ 10 passed (2.1s)</span></div>' +
               '<div><span class="c-dim">$</span> playwright test e2e/checkout-refund.spec.ts <span class="c-ok">✓ 14 passed (8.6s)</span></div>' +
-              '<div><span class="c-dim">→</span> 产物已同步至 server-v2：<code>feat/req-204-split-refund</code> · <code>delivery-report.md</code></div>' +
+              '<div><span class="c-dim">→</span> 产物已同步至云端工单：<code>feat/req-204-split-refund</code> · <code>delivery-report.md</code></div>' +
             '</div>' +
           '</div>',
         clarify:
@@ -88,7 +95,7 @@
           '</div>',
         skills:
           '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-blue">16 项内置工业级 Skills</span><span class="cf-msg-meta">实时编辑 SKILL.md · 支持 GitHub 技能市场一键导入</span><span class="cf-msg-ok">4 项激活</span></div>' +
+            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-blue">16 项内置工业级 Skills</span><span class="cf-msg-meta">实时编辑 SKILL.md · 支持社区技能库一键导入</span><span class="cf-msg-ok">4 项激活</span></div>' +
             '<div class="cf-log-box">' +
               '<div><span class="c-blue">[clarify]</span> brainstorming-clarify.md — 开工前选择题反问 + spec 落盘</div>' +
               '<div><span class="c-blue">[build]</span>   api-contract-and-idempotency.md — 幂等事务与错误码分层</div>' +
@@ -98,7 +105,7 @@
           '</div>',
         deliver:
           '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-mint">Owen · DEVOPS</span><span class="cf-msg-meta">交付物已归档至 server-v2 · 桌面/Web 均可预览下载</span><span class="cf-msg-ok">可验收</span></div>' +
+            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-mint">Owen · DEVOPS</span><span class="cf-msg-meta">交付物已云端归档 · 桌面/Web 均可预览下载</span><span class="cf-msg-ok">可验收</span></div>' +
             '<div class="cf-choice-list">' +
               '<div class="cf-choice-item is-picked"><span>Git 分支：feat/req-204-split-refund（+642 / -38 行）</span><span>已推送</span></div>' +
               '<div class="cf-choice-item is-picked"><span>启停与验收包：start.sh · stop.sh · self-test.sh · delivery-report.md</span><span>已归档</span></div>' +
@@ -133,7 +140,7 @@
               '<div><span class="c-dim">$</span> ./self-test.sh --target http://127.0.0.1:8088 --concurrency 64</div>' +
               '<div><span class="c-ok">✓</span> Total Requests: 151,277 · Error Rate: 0.00% · P95 Latency: 1.43ms</div>' +
               '<div><span class="c-ok">✓</span> Frontend dashboard verified in headless Chromium (0 console errors)</div>' +
-              '<div><span class="c-dim">→</span> 产物包已上传 <code>server-v2/artifacts/perf-platform</code>，Web 端立即可验</div>' +
+              '<div><span class="c-dim">→</span> 产物包已归档至云端工单，Web 端与桌面端立即可验</div>' +
             '</div>' +
           '</div>',
         clarify:
@@ -146,10 +153,10 @@
           '</div>',
         skills:
           '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-blue">压测交付技能组合</span><span class="cf-msg-meta">自动同步到 .codex/skills 与本机沙箱</span><span class="cf-msg-ok">已挂载</span></div>' +
+            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-blue">压测交付技能组合</span><span class="cf-msg-meta">自动同步到本机执行器技能目录</span><span class="cf-msg-ok">已挂载</span></div>' +
             '<div class="cf-log-box">' +
               '<div><span class="c-blue">[build]</span>   writing-plans.md — 拆分并发 worker 池与前端曲线组件</div>' +
-              '<div><span class="c-blue">[build]</span>   frontend-design.md — 反模板化商用级实时监控大屏</div>' +
+              '<div><span class="c-blue">[build]</span>   frontend-design.md — 商用级实时监控大屏设计规范</div>' +
               '<div><span class="c-ok">[deliver]</span> delivery-packaging.md — 一键 start.sh / health-check.sh</div>' +
             '</div>' +
           '</div>',
@@ -158,7 +165,7 @@
             '<div class="cf-msg-hd"><span class="cf-agent-pill pill-mint">Owen · DEVOPS</span><span class="cf-msg-meta">全部验收证据已归档</span><span class="cf-msg-ok">已上线</span></div>' +
             '<div class="cf-choice-list">' +
               '<div class="cf-choice-item is-picked"><span>压测报告：151,277 请求 / QPS 15,127 / 错误率 0%</span><span>可复现</span></div>' +
-              '<div class="cf-choice-item is-picked"><span>交付包：Docker Compose + 启停脚本 + 完整源码分支</span><span>已归档</span></div>' +
+              '<div class="cf-choice-item is-picked"><span>交付包：容器配置 + 启停脚本 + 完整代码分支</span><span>已归档</span></div>' +
             '</div>' +
           '</div>'
       }
@@ -189,7 +196,7 @@
               '<div><span class="c-dim">[1]</span> 复现：双线程并发回调触发事务死锁（Lock wait timeout）</div>' +
               '<div><span class="c-dim">[2]</span> 根因：PaymentCallbackService.java:148 未按订单主键升序加锁</div>' +
               '<div><span class="c-ok">[3]</span> 修复：新增幂等状态机 + 3 个并发回归测试类（修复前红 → 修复后全绿）</div>' +
-              '<div><span class="c-blue">[4]</span> 已通过 server-v2 转交 Nora（HUMAN/AGENT 协同队列）</div>' +
+              '<div><span class="c-blue">[4]</span> 已通过统一后端转交 Nora 评审（人机协同队列实时通知）</div>' +
             '</div>' +
           '</div>',
         clarify:
@@ -271,14 +278,13 @@
     if (!btn) return;
     btn.addEventListener("click", function () {
       var orig = btn.textContent;
-      btn.textContent = "✓ 已同步至 server-v2 并通知下一位成员";
+      btn.textContent = "✓ 已同步云端并通知下一位成员";
       if (typeof window.showSiteToast === "function") {
-        window.showSiteToast("演示：工单上下文与产物已同步到 server-v2，同事打开桌面端或 Web 端即可接手");
+        window.showSiteToast("演示：工单上下文与产物已同步到云端，同事打开桌面端或 Web 端即可接手");
       }
       setTimeout(function () { btn.textContent = orig; }, 2200);
     });
   }
-  bindHandoffBtn();
 
   document.querySelectorAll("[data-wb-proj]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -319,7 +325,7 @@
         '<div class="cf-ui-card">' +
           '<div class="cf-ui-top"><span class="cf-ui-dot"></span><b>跨境电商履约中心 / 需求排期与文档</b><span class="cf-ui-pill">3 条进行中</span></div>' +
           '<div class="cf-ui-rows">' +
-            '<div class="cf-ui-row is-hi"><div class="cf-ui-r1"><b>#REQ-204 订单拆单与退款库存幂等</b><span class="cf-tag-mint">6 步交付中</span></div><div class="cf-ui-r2"><span>排期 12/04 – 12/08</span><span>附件：PRD-v2.pdf · 退款状态机.png</span></div></div>' +
+            '<div class="cf-ui-row is-hi"><div class="cf-ui-r1"><b>#REQ-204 订单拆单与退款库存幂等</b><span class="cf-tag-mint">6 步交付中</span></div><div class="cf-ui-r2"><span>排期 12/04 – 12/08</span><span>附件：PRD-需求规范.pdf · 退款状态机.png</span></div></div>' +
             '<div class="cf-ui-row"><div class="cf-ui-r1"><b>#REQ-205 商户对账单异步导出 Excel</b><span class="cf-tag-blue">Alex 澄清中</span></div><div class="cf-ui-r2"><span>排期 12/06 – 12/09</span><span>已生成 4 题边界澄清选项</span></div></div>' +
             '<div class="cf-ui-row"><div class="cf-ui-r1"><b>#BUG-412 微信回调并发锁超时修复</b><span class="cf-tag-slate">已转交 Nora</span></div><div class="cf-ui-r2"><span>排期 12/05</span><span>已附回归单测与修复 Diff</span></div></div>' +
           '</div>' +
@@ -331,10 +337,10 @@
     pipeline: {
       badge: "02 · 10 位专业数字员工 × 6 步自动编排",
       title: "专业角色分工接力，不再靠单个通用提示词碰运气",
-      desc: "桌面客户端内置 10 位拥有独立工程准则（SOUL / AGENT）的数字员工，并自动编译执行后端自定义 SDLC 流程模板，每一步产物与耗时清晰可观测。",
+      desc: "桌面客户端内置 10 位拥有独立工程准则的数字员工，并自动执行团队自定义的 SDLC 流程模板，每一步产物与耗时清晰可观测。",
       list: [
         "<b>全链路 10 大研发角色</b>：Alex 架构澄清、Lin 前端、Vera 后端、Sora 数据库、Toby 移动端、Kael 排障、Nora 评审、Mina QA、Rex 安全、Owen 运维。",
-        "<b>自定义 SDLC 模板动态同步</b>：服务端配置的流程阶段自动同步到客户端，支持单步重试与预算控制。",
+        "<b>自定义流水线模板同步</b>：团队配置的流程阶段自动同步到客户端，支持单步重试与预算控制。",
         "<b>断点续跑、失败留痕</b>：评审或测试不通过自动打回返工，执行日志逐行可查。"
       ],
       visual:
@@ -350,9 +356,9 @@
         '</div>'
     },
     skills: {
-      badge: "03 · 16 项工业级内置 Skills + GitHub 市场",
+      badge: "03 · 16 项工业级内置 Skills + 社区技能导入",
       title: "把资深工程师的实战经验，变成可编辑、可复用的团队技能资产",
-      desc: "客户端出厂预置 16 项深度工程 Skills（累计 1,000+ 行可执行准则），支持内置 Markdown 实时编辑，也可从 GitHub 开源技能库一键导入并同步到本机 CLI。",
+      desc: "客户端出厂预置 16 项深度工程 Skills（累计 1,000+ 行可执行准则），支持内置 Markdown 实时编辑，也可按 URL 或技能包一键导入并同步到本机 CLI。",
       list: [
         "<b>四阶段全覆盖</b>：覆盖「需求澄清与规划」「高质量编码与设计」「调试与分层测试」「评审安全与归档」。",
         "<b>实时编辑即刻生效</b>：团队命名规范、接口响应体格式、代码禁止项直接写入 <code>SKILL.md</code>。",
@@ -360,11 +366,11 @@
       ],
       visual:
         '<div class="cf-ui-card">' +
-          '<div class="cf-ui-top"><span class="cf-ui-dot"></span><b>技能库 · SKILL.md 实时编辑器</b><span class="cf-ui-pill">16 项内置 + GitHub 导入</span></div>' +
+          '<div class="cf-ui-top"><span class="cf-ui-dot"></span><b>技能库 · SKILL.md 实时编辑器</b><span class="cf-ui-pill">16 项内置 + 自定义导入</span></div>' +
           '<div class="cf-ui-rows">' +
             '<div class="cf-ui-row is-hi"><div class="cf-ui-r1"><b>verification-before-completion</b><span class="cf-tag-mint">默认启用</span></div><div class="cf-ui-r2"><span>③ 调试与完成门 · 铁律：无真实命令输出禁止宣称完成</span></div></div>' +
             '<div class="cf-ui-row"><div class="cf-ui-r1"><b>systematic-debugging</b><span class="cf-tag-blue">四步根因法</span></div><div class="cf-ui-r2"><span>③ 调试与完成门 · 先复现定位根因，再最小修复 + 回归单测</span></div></div>' +
-            '<div class="cf-ui-row"><div class="cf-ui-r1"><b>GitHub 开源技能市场一键导入</b><span class="cf-tag-slate">支持 URL / 仓库</span></div><div class="cf-ui-r2"><span>自动解析 frontmatter · 一键同步到本机 CLI skills 目录</span></div></div>' +
+            '<div class="cf-ui-row"><div class="cf-ui-r1"><b>社区与自定义技能一键导入</b><span class="cf-tag-slate">支持 URL / 本地包</span></div><div class="cf-ui-r2"><span>自动解析 frontmatter · 一键同步到本机 CLI skills 目录</span></div></div>' +
           '</div>' +
         '</div>'
     },
@@ -390,17 +396,17 @@
         '</div>'
     },
     collab: {
-      badge: "05 · 桌面 ⇄ Web 同后端转交 + 企微/禅道生态",
-      title: "不是孤立的单机客户端，而是与全团队实时打通的交付中枢",
-      desc: "桌面客户端与 Web 端共用同一套 server-v2 后端与数据库。你在本机跑完开发，一键转交测试或架构师；外部工单和群消息自动双向串联。",
+      badge: "05 · 桌面 ⇄ Web 实时转交 + 企微/禅道生态",
+      title: "不是孤立的单机工具，而是与全团队实时打通的交付中枢",
+      desc: "桌面客户端与 Web 端共用同一套协同后端。你在本机跑完开发，一键转交测试或架构师；外部工单和群消息自动双向串联。",
       list: [
-        "<b>一键转交下一位成员（HUMAN / AGENT）</b>：转交时完整附带需求文档、对话上下文、分支与产物链接。",
+        "<b>一键转交下一位成员</b>：转交时完整附带需求文档、对话上下文、代码分支与交付产物链接。",
         "<b>交付产物云端归档与在线预览</b>：<code>delivery-report.md</code>、日志与脚本上传至工单，浏览器免下载直阅。",
         "<b>禅道 / TAPD / 企微 / 钉钉 / 飞书打通</b>：工单自动流入流水线，进度与交付报告自动推送群卡片。"
       ],
       visual:
         '<div class="cf-ui-card">' +
-          '<div class="cf-ui-top"><span class="cf-ui-dot"></span><b>团队协同转交 &amp; 外部集成状态</b><span class="cf-ui-pill">server-v2 实时同步</span></div>' +
+          '<div class="cf-ui-top"><span class="cf-ui-dot"></span><b>团队协同转交 &amp; 外部集成状态</b><span class="cf-ui-pill">云端实时同步</span></div>' +
           '<div class="cf-ui-rows">' +
             '<div class="cf-ui-row is-hi"><div class="cf-ui-r1"><b>桌面端 → 转交成员（Nora · 代码评审）</b><span class="cf-tag-mint">上下文已同步</span></div><div class="cf-ui-r2"><span>同事用桌面端或 Web 浏览器打开均看到同一条工单与产物</span></div></div>' +
             '<div class="cf-ui-row"><div class="cf-ui-r1"><b>禅道 / TAPD 双向工单同步</b><span class="cf-tag-blue">已绑定产品</span></div><div class="cf-ui-r2"><span>自动拉取需求/缺陷 · 交付分支与报告幂等回写源头</span></div></div>' +
@@ -448,11 +454,11 @@
     });
   });
 
-  // ── 4. Desktop Client Download Modal (injected on demand to keep index.html lean) ──
+  // ── 4. Public Beta Desktop Client Download Modal ──
   var modal = null;
   var modalClose = null;
-  var copyBtn = null;
   var modalOsBtns = [];
+  var currentModalOs = detectedOs;
 
   function ensureModal() {
     if (modal) return modal;
@@ -466,7 +472,7 @@
     wrap.innerHTML =
       '<div class="cf-modal">' +
         '<div class="cf-modal-hd">' +
-          '<div><span class="cf-modal-tag" id="cfDlOsTag">macOS · Apple Silicon</span><h3 id="cfDlModalTitle">获取 CodeFlow 桌面客户端 v2.0</h3></div>' +
+          '<div><span class="cf-modal-tag" id="cfDlOsTag">公测版 · macOS Apple Silicon</span><h3 id="cfDlModalTitle">下载 CodeFlow 桌面客户端（公测版）</h3></div>' +
           '<button type="button" class="cf-modal-close" id="cfDlModalClose" aria-label="关闭弹窗">×</button>' +
         '</div>' +
         '<p class="cf-modal-sub" id="cfDlOsDesc"></p>' +
@@ -476,19 +482,22 @@
           '<button type="button" class="cf-ms-btn" data-modal-os="win-x64">Windows x64</button>' +
         '</div>' +
         '<div class="cf-modal-box">' +
-          '<div class="cf-mb-hd"><b>方式一：从开源仓库一键构建 / 获取 Release 安装包</b><button type="button" class="cf-copy-btn" id="cfCopyCmdBtn">复制命令</button></div>' +
-          '<pre class="cf-modal-cmd" id="cfDlCmd"></pre>' +
-          '<div class="cf-mb-actions"><button type="button" class="cf-dl-btn" id="cfDlRepoTrigger">登录前往 GitHub 获取安装包与源码 →</button></div>' +
-        '</div>' +
-        '<div class="cf-modal-wx">' +
-          '<img src="/assets/wechat-qr.jpg" width="68" height="68" alt="微信扫码添加 cloud288 领取桌面端直装包" loading="lazy">' +
-          '<div><b>方式二：直接领取已签名预构建安装包</b><p>微信添加 <code>cloud288</code>（备注 <code>codeflow</code>），即可直发对应系统 <code>.dmg</code> / <code>.exe</code> 预构建包并加入技术交流群。</p></div>' +
+          '<div class="cf-pkg-row"><div><b id="cfDlPkgName">CodeFlow-Beta-arm64.dmg</b><small id="cfDlPkgReq">macOS 12.0+</small></div><span class="cf-tag-mint">公测免费</span></div>' +
+          '<div class="cf-modal-wx cf-modal-wx-main">' +
+            '<img src="/assets/wechat-qr.jpg" width="112" height="112" alt="微信扫码添加 cloud288 领取公测安装包" loading="lazy">' +
+            '<div>' +
+              '<b>扫码立即领取公测直装包</b>' +
+              '<p>微信添加 <code>cloud288</code>（备注 <code>codeflow</code>），立即发送对应系统安装包并加入公测反馈群，新版本持续推送。</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cf-mb-actions">' +
+            '<button type="button" class="cf-dl-btn" id="cfDlActionBtn">登录 / 注册公测账号</button>' +
+          '</div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(wrap);
     modal = wrap;
     modalClose = document.getElementById("cfDlModalClose");
-    copyBtn = document.getElementById("cfCopyCmdBtn");
     modalOsBtns = Array.prototype.slice.call(wrap.querySelectorAll("[data-modal-os]"));
 
     modalOsBtns.forEach(function (b) {
@@ -496,25 +505,22 @@
     });
     if (modalClose) modalClose.addEventListener("click", closeModal);
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-    if (copyBtn) {
-      copyBtn.addEventListener("click", function () {
-        var cmdEl = document.getElementById("cfDlCmd");
-        var text = cmdEl ? cmdEl.textContent : "";
-        var done = function () {
-          copyBtn.textContent = "✓ 已复制";
-          setTimeout(function () { copyBtn.textContent = "复制命令"; }, 1600);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () {});
+
+    var actBtn = document.getElementById("cfDlActionBtn");
+    if (actBtn) {
+      actBtn.addEventListener("click", function () {
+        var info = OS_INFO[currentModalOs];
+        if (info && info.downloadUrl) {
+          window.location.href = info.downloadUrl;
+          return;
         }
-      });
-    }
-    var repoBtn = document.getElementById("cfDlRepoTrigger");
-    if (repoBtn) {
-      repoBtn.addEventListener("click", function () {
         closeModal();
-        var repoLink = document.querySelector('a[data-repo-link="repo"]');
-        if (repoLink) repoLink.click();
+        var authBtn = document.getElementById("navAuthBtn");
+        if (authBtn) {
+          authBtn.click();
+        } else if (typeof window.showSiteToast === "function") {
+          window.showSiteToast("公测账号已登录，微信添加 cloud288（备注 codeflow）即可直领安装包");
+        }
       });
     }
     return modal;
@@ -522,13 +528,20 @@
 
   function setModalOs(osKey) {
     var key = OS_INFO[osKey] ? osKey : detectedOs;
+    currentModalOs = key;
     var info = OS_INFO[key];
-    var tag = document.getElementById("cfDlOsTag");
-    var desc = document.getElementById("cfDlOsDesc");
-    var cmd = document.getElementById("cfDlCmd");
-    if (tag) tag.textContent = info.tag;
-    if (desc) desc.textContent = info.desc;
-    if (cmd) cmd.textContent = info.cmd;
+    var setText = function (id, txt) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    };
+    setText("cfDlOsTag", info.tag);
+    setText("cfDlOsDesc", info.desc);
+    setText("cfDlPkgName", info.pkg);
+    setText("cfDlPkgReq", info.req);
+    var actBtn = document.getElementById("cfDlActionBtn");
+    if (actBtn) {
+      actBtn.textContent = info.downloadUrl ? ("直接下载 " + info.pkg) : "登录 / 注册公测账号（同步云端空间）";
+    }
     modalOsBtns.forEach(function (b) {
       b.classList.toggle("is-active", b.getAttribute("data-modal-os") === key);
     });
