@@ -334,15 +334,37 @@
 }
 
 .cf-wb-real {
+  position: relative;
   background: var(--cf-wb-bg);
   border-radius: 20px;
   box-shadow: var(--cf-wb-shadow);
   overflow: hidden;
   border: 1px solid var(--cf-line-strong);
-  transform-origin: 50% 0%;
-  transform: rotateX(var(--cf-hero-tilt, 3.6deg)) scale(var(--cf-hero-scale, 0.974));
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  transform: perspective(1500px) rotateX(calc(var(--cf-hero-tilt, 3.2deg) + var(--cf-rx, 0deg))) rotateY(var(--cf-ry, 0deg)) scale(var(--cf-hero-scale, 0.978));
   will-change: transform;
   transition: box-shadow 0.25s ease;
+}
+.cf-wb-real::after,
+.cf-shot-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  background: radial-gradient(680px circle at var(--cf-gx, 50%) var(--cf-gy, 50%), rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.05) 36%, transparent 65%);
+  transition: opacity 0.28s ease;
+}
+.cf-wb-real.is-tilting::after,
+.cf-shot-frame.is-tilting::after { opacity: 1; }
+.cf-wb-real.is-tilting {
+  box-shadow:
+    calc(var(--cf-sx, 0px)) calc(38px + var(--cf-sy, 0px)) 110px -22px rgba(15, 23, 42, 0.28),
+    0 12px 34px -10px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(27, 110, 243, 0.20);
 }
 .cf-wb-bar {
   display: flex;
@@ -625,18 +647,27 @@
   box-shadow: 0 14px 28px -10px rgba(27, 110, 243, 0.65);
 }
 
-/* Framed Real Desktop Screenshot Stage (Apifox pastel/editorial outer bezel + parallax) */
+.cf-story-visual {
+  perspective: 1400px;
+}
+/* Framed Real Desktop Screenshot Stage (Apifox pastel/editorial outer bezel + parallax + 3D seesaw tilt) */
 .cf-shot-frame {
   position: relative;
   border-radius: 22px;
   padding: 16px 16px 18px;
   border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow: 0 28px 70px -26px rgba(15, 23, 42, 0.18);
-  transform: translateY(var(--cf-py, 0px));
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  transform: perspective(1300px) translateY(var(--cf-py, 0px)) rotateX(var(--cf-rx, 0deg)) rotateY(var(--cf-ry, 0deg));
   will-change: transform;
   transition: box-shadow 0.25s ease;
 }
-.cf-shot-frame:hover { box-shadow: 0 34px 82px -24px rgba(15, 23, 42, 0.24); }
+.cf-shot-frame.is-tilting {
+  box-shadow:
+    calc(var(--cf-sx, 0px)) calc(32px + var(--cf-sy, 0px)) 86px -22px rgba(15, 23, 42, 0.28),
+    0 8px 24px -8px rgba(15, 23, 42, 0.12);
+}
 .cf-shot-frame.frame-sky { background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%); }
 .cf-shot-frame.frame-mint { background: linear-gradient(135deg, #d1fae5 0%, #ccfbf1 100%); }
 .cf-shot-frame.frame-amber { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); }
@@ -688,7 +719,7 @@
   transition: opacity 0.22s ease, transform 0.35s cubic-bezier(.22, 1, .36, 1);
 }
 .cf-shot-img-wrap img.is-swapping { opacity: 0.65; transform: scale(0.995); }
-.cf-shot-img-wrap:hover img { transform: scale(1.012); }
+.cf-shot-img-wrap:hover img { transform: none; }
 
 .cf-shot-badge {
   position: absolute;

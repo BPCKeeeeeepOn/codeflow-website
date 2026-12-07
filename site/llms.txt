@@ -5,6 +5,10 @@
 - [产品特性](https://codeflow.com.cn/features.html): 小队与 流水线模板、需求澄清对话、6 种 Agent 客户端、任意 Anthropic 兼容模型、禅道/钉钉/飞书集成与
 - [真实交付](https://codeflow.com.cn/delivery.html): 一条缺陷工单 52 分钟变成修复分支的完整记录：需求拉取、派发执行、自建分支交付真实代码、交付备注幂等回写源头，失败如实
 - [交付案例](https://codeflow.com.cn/cases.html): CodeFlow 真实交付案例：50 分钟交付 Web 压测平台（QPS 15,127、错误率 0%）、20 分钟交付可
+- [Skill Hub](https://codeflow.com.cn/skill-hub.html): 50 个实战测试技能：写用例、造数据、跑自动化、压性能、查日志、控回归、出报告，装进 CodeFlow 桌面端及主流编码
+- [实战案例：AI 一上午测完一个系统，15 个 bug，报告自己写 — Skill Hub](https://codeflow.com.cn/skill-case-web-ui.html): 实战案例：只给 AI 一个网址和账号，它自己打开浏览器测完一个 16 页的系统：52 条用例、15 个缺陷（含 1 个
+- [实战案例：AI 一小时做完压测——30 并发，揪出 44 秒的大文件 — Skill Hub](https://codeflow.com.cn/skill-case-jmeter.html): 实战案例：不写一行脚本，AI 生成 JMeter 压测方案并执行 30 并发压测：首页稳如磐石（P95 445ms），但
+- [实战案例：同一道题问 5 遍，AI 对了 3 遍——这样的 AI 能上线吗 — Skill Hub](https://codeflow.com.cn/skill-case-agent-eval.html): 实战案例：13 道题、每题重复 5 次、每次全新会话，71 次真实运行给一个 AI 智能体做上线验收。「在售商品有多少件
 - [博客](https://codeflow.com.cn/blog.html): 关于数字员工交付、执行器设计与工程实践的记录：禅道闭环实录、开源 runtime 立项决策、真实模型测试复盘——只写真实
 - [自部署指南](https://codeflow.com.cn/deploy.html): 平台前后端与执行器 runtime 的自部署命令：单机 4 核 4G 起步，build.sh / bootstrap.s
 - [开源与合规](https://codeflow.com.cn/open-source.html): 开源协议 GPL-3.0（上游 CodeFlow Community），执行器 runtime 纯标准库可独立部署；全链

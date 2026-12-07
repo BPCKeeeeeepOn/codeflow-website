@@ -32,6 +32,38 @@
       "nav_active": "cases"
     },
     {
+      "slug": "skill-hub",
+      "file": "skill-hub",
+      "title": "Skill Hub · CodeFlow — 让你的 AI 会测试",
+      "desc": "50 个实战测试技能：写用例、造数据、跑自动化、压性能、查日志、控回归、出报告，装进 CodeFlow 桌面端及主流编码 CLI 即用。",
+      "nav": "main",
+      "nav_active": "skill-hub"
+    },
+    {
+      "slug": "skill-case-web-ui",
+      "file": "skill-case-web-ui",
+      "title": "实战案例：AI 一上午测完一个系统，15 个 bug，报告自己写 — Skill Hub · CodeFlow",
+      "desc": "实战案例：只给 AI 一个网址和账号，它自己打开浏览器测完一个 16 页的系统：52 条用例、15 个缺陷（含 1 个 P0）、18 页报告。用的就是「Web 前端 UI 级功能测试」这一个技能，不写一行脚本。",
+      "nav": "main",
+      "nav_active": "skill-hub"
+    },
+    {
+      "slug": "skill-case-jmeter",
+      "file": "skill-case-jmeter",
+      "title": "实战案例：AI 一小时做完压测——30 并发，揪出 44 秒的大文件 — Skill Hub · CodeFlow",
+      "desc": "实战案例：不写一行脚本，AI 生成 JMeter 压测方案并执行 30 并发压测：首页稳如磐石（P95 445ms），但 1.9MB 的主资源让 95% 的用户等 44.7 秒。瓶颈归因与修复建议全在 10 页报告里。",
+      "nav": "main",
+      "nav_active": "skill-hub"
+    },
+    {
+      "slug": "skill-case-agent-eval",
+      "file": "skill-case-agent-eval",
+      "title": "实战案例：同一道题问 5 遍，AI 对了 3 遍——这样的 AI 能上线吗 — Skill Hub · CodeFlow",
+      "desc": "实战案例：13 道题、每题重复 5 次、每次全新会话，71 次真实运行给一个 AI 智能体做上线验收。「在售商品有多少件」，它 5 次里对 3 次，两次错的答案差了 2500 倍。验收结论：拦截。附被测系统 5 个缺陷与复现步骤。",
+      "nav": "main",
+      "nav_active": "skill-hub"
+    },
+    {
       "slug": "blog",
       "file": "blog",
       "title": "博客 · 工程实践与交付实录 · CodeFlow",

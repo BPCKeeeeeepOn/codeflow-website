@@ -20,6 +20,11 @@ header.nav{position:sticky;top:0;z-index:60;background:var(--chrome-bg);backdrop
 .brand-name span{color:var(--muted);font-weight:500}
 .nav-links{display:flex;gap:4px;margin-left:6px}
 .nav-links a{padding:7px 11px;border-radius:var(--radius-sm);font-size:.9rem;color:var(--muted);white-space:nowrap;flex:none;transition:background .15s var(--ease),color .15s var(--ease)}
+.nav-links a[aria-current="page"]{color:var(--accent-text);background:var(--nav-active)}
+.nav-links a.nav-hot{background:var(--accent);color:var(--on-fill);font-weight:620;border-radius:999px;padding:5px 13px;margin-left:4px}
+.nav-links a.nav-hot:hover,.nav-links a.nav-hot[aria-current="page"]{background:var(--accent-hover);color:var(--on-fill)}
+#navMobile a.nav-hot{color:var(--accent-text);font-weight:620}
+[hidden]{display:none!important}
 .nav-links a:hover{background:var(--nav-hover);color:var(--text)}
 .nav-spacer{flex:1}
 .nav-act{display:flex;align-items:center;gap:10px}

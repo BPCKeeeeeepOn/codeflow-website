@@ -380,7 +380,7 @@ def build(quiet: bool = False) -> dict[str, str]:
     out: dict[str, str] = {}
 
     _extra_assets = ""
-    for _rel in ("home-desktop.css", "home-desktop.js"):
+    for _rel in ("home-desktop.css", "home-desktop.js", "skill-hub.css", "skill-hub.js"):
         _p = SITE / "assets" / _rel
         if _p.exists():
             _extra_assets += _p.read_text(encoding="utf-8")
@@ -431,6 +431,10 @@ def build(quiet: bool = False) -> dict[str, str]:
             extra_head = (f'<link rel="stylesheet" href="/assets/home-desktop.css?v={build_id}">\n'
                           f'<script src="/assets/home-desktop.js?v={build_id}" defer></script>\n')
             body_attr = ' class="cf-home-body"'
+        elif slug == "skill-hub" or slug.startswith("skill-case-") or slug.startswith("skill-hub/"):
+            extra_head = f'<link rel="stylesheet" href="/assets/skill-hub.css?v={build_id}">\n'
+            if slug == "skill-hub":
+                extra_head += f'<script src="/assets/skill-hub.js?v={build_id}" defer></script>\n'
         html = html.replace("{{EXTRA_HEAD}}", extra_head).replace("{{BODY_ATTR}}", body_attr)
         for token, fn in HOOKS.items():
             if f"{{{{{token}}}}}" in frag:
@@ -469,6 +473,45 @@ def build(quiet: bool = False) -> dict[str, str]:
     for rel, p, shell in build_blog_pages():
         out[rel] = wrap(f"blog-{p['slug']}", p["title"],
                         f"{p['cat']} · {p['date']} — {p['blurb']}", shell, "blog")
+
+    # Skill Hub 50 个技能详情页（单一事实源：site/assets/skill-data.json）
+    _sd_path = SITE / "assets" / "skill-data.json"
+    if _sd_path.exists():
+        _sd = json.loads(_sd_path.read_text(encoding="utf-8"))
+        for _sk, _info in _sd.items():
+            _zh = _info.get("zh", _sk)
+            _en = _info.get("en", _sk)
+            _cat = _info.get("cat", "")
+            _desc = _info.get("desc", "")
+            _full = _info.get("full") or _desc
+            _price = _info.get("price", "")
+            _hue = _info.get("hue", 200)
+            _icon = _info.get("icon", "")
+            _secs = "".join(f"<li>{s}</li>" for s in _info.get("sections", []))
+            _frag = (
+                f'<div class="wrap"><section class="sd-hero">'
+                f'<a class="sd-back" href="/skill-hub.html">← 全部技能</a>'
+                f'<div class="sd-top">'
+                f'<span class="sh-logo sh-logo-lg" style="--h:{_hue}" aria-hidden="true">{_icon}</span>'
+                f'<div class="sd-id"><h1>{_zh}</h1><div class="sd-en">{_en} · {_cat}</div></div>'
+                f'<div class="sd-buy">'
+                f'<a class="sd-price" href="/skill-hub.html#planMask">¥{_price} · 获取本技能</a>'
+                f'<span class="sd-buy-alt">或 <a href="/skill-hub.html#planMask">包月 ¥39.9 解锁全部 {len(_sd)} 个</a></span>'
+                f'</div></div>'
+                f'<p class="sd-full">{_full}</p>'
+                f'<div class="sd-card"><h2>技能目录（{len(_info.get("sections", []))} 节）</h2><ol class="sd-toc">{_secs}</ol></div>'
+                f'<div class="sd-card"><h2>如何在 CodeFlow 客户端中使用</h2>'
+                f'<p>打开 CodeFlow 桌面客户端 → 技能库 → 一键启用或导入对应 <code>SKILL.md</code>，即可在需求交付全流程中自动生效。</p>'
+                f'<p style="margin-top:12px"><a class="btn btn-primary btn-sm" href="/index.html#download">下载 CodeFlow 公测客户端</a></p></div>'
+                f'</section></div>'
+            )
+            out[f"skill-hub/{_sk}.html"] = wrap(
+                f"skill-hub/{_sk}",
+                f"{_zh} · {_en} — Skill Hub · {{{{BRAND}}}}",
+                f"{_zh}（{_en}）：{_desc}"[:150],
+                _frag,
+                "skill-hub",
+            )
 
 
     # sitemap / robots / llms.txt
