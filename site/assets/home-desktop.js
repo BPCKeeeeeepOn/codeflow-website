@@ -55,36 +55,12 @@
 
   // ── 2. Hero Wide Real-Desktop Screenshot Switcher ──
   var HERO_SHOTS = {
-    workbench: {
-      src: "/assets/shots/desktop/workbench.png",
-      label: "对话交付工作台 · 跨境电商履约中心",
-      caption: "开工前结构化澄清反问 → 6 步数字员工自动交付 → 实时查看验收报告与 4 份真实产物。"
-    },
-    projects: {
-      src: "/assets/shots/desktop/projects.png",
-      label: "我的项目 · 多项目并行与需求排期",
-      caption: "按项目隔离本地代码目录与需求工单，一目了然追踪每条需求的进行中与已完成状态。"
-    },
-    agents: {
-      src: "/assets/shots/desktop/agents.png",
-      label: "数字员工 · 10 位专业角色与小队编排",
-      caption: "内置 Alex、Lin、Vera、Kael、Nora、Mina、Rex、Owen、Sora、Toby 共 10 位专业编程数字员工。"
-    },
-    skills: {
-      src: "/assets/shots/desktop/skills-grid.png",
-      label: "工程技能库 · 16 项内置工业级 Skills",
-      caption: "内置 16 项 1,014 行可执行工程规范，支持随时开关、实时在线编辑与同步到本机 CLI。"
-    },
-    engine: {
-      src: "/assets/shots/desktop/engine.png",
-      label: "AI 模型引擎 · 线上 API Key × 本机 CLI 双引擎",
-      caption: "填 DeepSeek / 智谱 GLM / 通义千问 / Kimi / Claude API Key 免装 CLI 直跑，密钥仅本地加密留存。"
-    },
-    handoff: {
-      src: "/assets/shots/desktop/handoff.png",
-      label: "协作交接 · 一键转交给下一个人或数字员工",
-      caption: "做到一半随时把需求上下文、代码分支与交付报告转交给团队成员、数字员工或交付编队。"
-    }
+    workbench: { src: "/assets/shots/desktop/workbench.png", label: "对话交付工作台 · 跨境电商履约中心" },
+    projects: { src: "/assets/shots/desktop/projects.png", label: "我的项目 · 多项目与需求排期" },
+    agents: { src: "/assets/shots/desktop/agents.png", label: "数字员工 · 10 位专职角色编队" },
+    skills: { src: "/assets/shots/desktop/skills-grid.png", label: "工程技能库 · 16 项内置 Skills" },
+    engine: { src: "/assets/shots/desktop/engine.png", label: "模型引擎 · 线上 API × 本机 CLI" },
+    handoff: { src: "/assets/shots/desktop/handoff.png", label: "团队协作 · 一键转交下一个人" }
   };
 
   var heroImg = document.getElementById("cfHeroImg");
@@ -121,149 +97,86 @@
     });
   });
 
-  // ── 3. Apifox-Style 5 Interactive Alternating Feature Stories ──
+  // ── 3. Apifox-Style 4 Concise Alternating Feature Stories ──
   var STORIES = {
     projects: [
       {
-        title: "项目与需求树状视图，独立本地目录不串台",
-        desc: "每个项目绑定独立本地代码目录与云端工作空间，一条需求自带标题、描述、起止排期与附件文档，多项目并行井井有条。",
+        title: "多项目独立目录，一键导入本地仓库",
+        desc: "按项目隔离代码目录与需求工单，存量仓库直接接入。",
         img: "/assets/shots/desktop/projects.png",
-        bar: "CodeFlow · 我的项目与需求总览",
-        badge: "多项目与需求排期树"
+        bar: "CodeFlow · 我的项目"
       },
       {
-        title: "开工前结构化选择题澄清，拒绝盲猜返工",
-        desc: "派发需求后，Alex 先通读代码库并提出精准边界选择题；点选拍板即自动落盘 spec.md，对齐验收标准再写第一行代码。",
+        title: "开工前选择题澄清，对齐验收再写代码",
+        desc: "先读代码再提边界选择题，拍板自动落盘 spec.md。",
         img: "/assets/shots/desktop/workbench.png",
-        bar: "CodeFlow · 结构化需求反问与澄清卡片",
-        badge: "Alex 开工前反问拍板"
+        bar: "CodeFlow · 结构化需求澄清"
       },
       {
-        title: "PRD 文档、报错截图与设计稿直接拖入对话框",
-        desc: "无需反复转述文字。把产品文档、接口规范或页面截图直接拖进需求对话，数字员工基于原文直接拆解任务与实现细节。",
+        title: "PRD、报错截图直接拖进对话框",
+        desc: "直接基于原文档与截图拆解实现，不用反复转述。",
         img: "/assets/shots/desktop/workbench.png",
-        bar: "CodeFlow · 对话框附件直读与上下文续接",
-        badge: "附件与完整上下文沉淀"
-      },
-      {
-        title: "一键导入已有本地仓库，存量项目立刻接入",
-        desc: "支持直接导入已有 Git 仓库目录，自动识别技术栈与目录结构，无论是从零新建还是迭代老项目都能直接开工。",
-        img: "/assets/shots/desktop/projects.png",
-        bar: "CodeFlow · 导入本地目录快速立项",
-        badge: "支持存量代码库无缝导入"
+        bar: "CodeFlow · 对话交付工作台"
       }
     ],
     agents: [
       {
-        title: "内置 10 位专业编程数字员工，各司其职",
-        desc: "覆盖全栈架构（Alex）、前端（Lin）、后端（Vera）、排障（Kael）、评审（Nora）、QA（Mina）、安全（Rex）、运维（Owen）、数据库（Sora）与移动端（Toby）。",
+        title: "10 位专职角色，覆盖产研全环节",
+        desc: "架构、前后端、排障、评审、测试、安全与运维各司其职。",
         img: "/assets/shots/desktop/agents.png",
-        bar: "CodeFlow · 10 位内置编程数字员工",
-        badge: "10 位专业角色一键派活"
+        bar: "CodeFlow · 10 位数字员工"
       },
       {
-        title: "6 步交付流水线自动接力，右侧进度全程透明",
-        desc: "从需求澄清、前后端开发、分层测试验收、交叉评审、OWASP 安全审计到打包归档，每一步挂载对应规范并实时展示通过状态。",
+        title: "6 步流水线自动接棒，步骤可自定义",
+        desc: "右侧实时展示每一步状态与产物，流程与审批灵活可配。",
         img: "/assets/shots/desktop/workbench.png",
-        bar: "CodeFlow · 右侧可自定义 6 步交付流水线",
-        badge: "6 步自动推进与真实产物验收"
+        bar: "CodeFlow · 6 步交付流水线"
       },
       {
-        title: "支持自定义步骤与小队编队，适配不同研发场景",
-        desc: "新功能用「全栈 6 步交付小队」，线上急修切「缺陷止血专项小队」；也可按团队流程自由增删步骤顺序与审核门槛。",
-        img: "/assets/shots/desktop/agents.png",
-        bar: "CodeFlow · 编队阵型与自定义交付步骤",
-        badge: "灵活配置团队专属小队"
-      },
-      {
-        title: "分层测试与安全完成门，用真实命令输出说话",
-        desc: "单元测试、接口契约测试、Playwright 真浏览器回归与安全审计全绿后才归档，拒绝 AI 口头宣称「应该没问题」。",
+        title: "分层实测绿灯才归档，拒绝口头完工",
+        desc: "单测、接口、真浏览器回归与安全审计全过再交付。",
         img: "/assets/shots/desktop/workbench.png",
-        bar: "CodeFlow · Mina 分层测试与安全门禁报告",
-        badge: "62/62 实测绿灯 + 4 份产物"
+        bar: "CodeFlow · 验收报告与真实产物"
       }
     ],
     skills: [
       {
-        title: "16 项工业级内置 Skills，累计 1,014 行可执行规范",
-        desc: "按澄清规划、编码设计、调试质检、评审归档四阶段组织，把资深架构师的工程铁律沉淀为每次交付自动生效的标准能力。",
+        title: "内置 16 项工程 Skills，开箱生效",
+        desc: "覆盖澄清、编码、测试与安全四阶段，随时勾选启用。",
         img: "/assets/shots/desktop/skills-grid.png",
-        bar: "CodeFlow · 16 项工业级工程 Skills 技能库",
-        badge: "16/16 启用，支持按阶段筛选"
+        bar: "CodeFlow · 16 项内置 Skills"
       },
       {
-        title: "内置 SKILL.md 实时规范编辑器，改完即刻生效",
-        desc: "点击任意技能卡片即可阅读与编辑完整 Markdown 规范全文，把团队的代码风格、接口约定与禁区直接注入数字员工。",
+        title: "内置 SKILL.md 编辑器，改完即用",
+        desc: "直接编辑规范全文，把团队代码约定注入数字员工。",
         img: "/assets/shots/desktop/skills-editor.png",
-        bar: "CodeFlow · SKILL.md 实时规范查看与编辑",
-        badge: "Markdown 规范在线精修"
+        bar: "CodeFlow · SKILL.md 编辑器"
       },
       {
-        title: "支持社区技能市场与自定义技能一键导入",
-        desc: "可一键浏览与导入社区精选技能包，或把团队自研技能以标准 SKILL.md 格式纳入统一管理。",
+        title: "打通 Skill Hub，一键同步本机 CLI",
+        desc: "支持扩展 50 个实战测试技能，线上 API 与 CLI 共享。",
         img: "/assets/shots/desktop/skills-grid.png",
-        bar: "CodeFlow · Skill 市场与在线导入",
-        badge: "持续扩展团队工程资产"
-      },
-      {
-        title: "一键同步写入本机 CLI，线上 API 与 CLI 共享规范",
-        desc: "所有启用的 Skills 自动注入线上 API 对话流，同时支持一键导出到本机各款编码 CLI 的 skills 目录，一处维护处处生效。",
-        img: "/assets/shots/desktop/skills-editor.png",
-        bar: "CodeFlow · 线上 API 与本机 CLI 同步生效",
-        badge: "自动注入多数字员工执行流"
+        bar: "CodeFlow · Skill 生态扩展"
       }
     ],
     engine: [
       {
-        title: "填线上 API Key 免装 CLI，30 秒直接写代码跑测试",
-        desc: "无需在终端折腾命令行工具。填入 DeepSeek、智谱 GLM、通义千问、Kimi、MiniMax、硅基流动、Claude 或 OpenAI Key 即可开工。",
+        title: "填 API Key 免装 CLI，30 秒直接开工",
+        desc: "支持 DeepSeek、GLM、通义、Kimi、Claude 等，直连官方不抽成。",
         img: "/assets/shots/desktop/engine.png",
-        bar: "CodeFlow · 线上 API Key 免装 CLI 直连",
-        badge: "8 大主流模型与自定义网关"
+        bar: "CodeFlow · 模型引擎"
       },
       {
-        title: "直连模型厂商原价计费，平台不抽成、不二次收费",
-        desc: "模型请求由你本机直连所选模型厂商或本机 CLI，费用直接走你自己的官方账单，CodeFlow 不做中转抽成、不捆绑 Credits。",
+        title: "自动扫描 9 款本机编码 CLI 统一调度",
+        desc: "本机已装 Claude Code、Codex、Gemini 等 CLI 自动接入。",
         img: "/assets/shots/desktop/engine.png",
-        bar: "CodeFlow · 直连模型官方接口，账单透明",
-        badge: "支持多组 Key 一键切换"
+        bar: "CodeFlow · 线上 API × 本机 CLI"
       },
       {
-        title: "自动扫描 9 款国产/国际本机编码 CLI 统一编排",
-        desc: "已装 Claude Code、Codex CLI、DeepSeek Harness、ZCode CLI、Gemini CLI、Qoder CLI 等工具？启动自动识别并支持按步骤灵活调度。",
-        img: "/assets/shots/desktop/engine.png",
-        bar: "CodeFlow · 线上 API 与本机 CLI 自由切换",
-        badge: "双引擎按需随时切换"
-      },
-      {
-        title: "源码不离本机，API Key 通过系统钥匙串加密保存",
-        desc: "代码读写与测试执行均在本地沙箱完成，敏感 API Key 仅加密落盘本机，绝不上传至第三方服务器。",
-        img: "/assets/shots/desktop/engine.png",
-        bar: "CodeFlow · 本地加密存储，保障研发安全",
-        badge: "仅本地加密保存，不上传服务器"
-      }
-    ],
-    handoff: [
-      {
-        title: "做到一半一键「转交下一个人」，上下文完整交接",
-        desc: "支持将当前需求无缝移交给团队成员、指定编程数字员工或交付编队，同时选定下一步流转阶段并附交接备注。",
+        title: "做到一半一键转交，团队无缝接力",
+        desc: "把上下文、分支与产物一键转交给成员或数字员工，打通禅道 / 企微。",
         img: "/assets/shots/desktop/handoff.png",
-        bar: "CodeFlow · 转交给下一个人 / 协作交接",
-        badge: "成员 / 数字员工 / 编队三类转交"
-      },
-      {
-        title: "项目、需求与交付产物云端同步，团队随时接手",
-        desc: "在客户端创建的项目、需求排期、澄清结论与交付产物实时同步到团队云端工作空间，同事打开客户端即可立刻接手。",
-        img: "/assets/shots/desktop/workbench.png",
-        bar: "CodeFlow · 产物归档与团队云端同步",
-        badge: "4 份真实产物云端归档可预览"
-      },
-      {
-        title: "原生打通禅道 / TAPD 工单与企微 / 钉钉 / 飞书",
-        desc: "外部需求与缺陷自动同步进桌面工作台，交付完成后自动推送群消息卡片并将分支与验收报告幂等回写源头工单。",
-        img: "/assets/shots/desktop/handoff.png",
-        bar: "CodeFlow · 全链路协作时间线留痕",
-        badge: "每一次转交与交付均可追溯"
+        bar: "CodeFlow · 转交给下一个人"
       }
     ]
   };

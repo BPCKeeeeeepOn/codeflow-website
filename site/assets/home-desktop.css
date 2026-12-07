@@ -403,7 +403,7 @@
 
 /* ── Chapter 2: Architectural Proof Metrics ── */
 .cf-metrics {
-  padding: 20px 0 68px;
+  padding: 12px 0 56px;
   border-bottom: 1px solid var(--cf-line);
 }
 .cf-metric-grid {
@@ -414,23 +414,22 @@
   background: var(--cf-card);
   overflow: hidden;
 }
-.cf-metric { padding: 24px 22px; border-right: 1px solid var(--cf-line); }
+.cf-metric { padding: 24px 20px; border-right: 1px solid var(--cf-line); text-align: center; }
 .cf-metric:last-child { border-right: 0; }
 .cf-metric-v {
-  font-size: clamp(1.7rem, 2.7vw, 2.25rem);
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
   font-weight: 760;
   letter-spacing: -0.03em;
   color: var(--cf-ink);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
-.cf-metric-v small { font-size: 0.92rem; font-weight: 600; color: var(--cf-muted); margin-left: 4px; }
-.cf-metric-t { font-size: 0.9rem; font-weight: 650; color: var(--cf-ink); margin: 8px 0 6px; }
-.cf-metric p { font-size: 0.81rem; line-height: 1.62; color: var(--cf-muted); }
+.cf-metric-v small { font-size: 0.9rem; font-weight: 600; color: var(--cf-muted); margin-left: 4px; }
+.cf-metric-t { font-size: 0.88rem; font-weight: 560; color: var(--cf-muted); margin-top: 8px; }
 
 /* ── Apifox-Style Alternating Interactive Feature Stories ── */
-.cf-stories-wrap { padding-top: 84px; }
-.cf-story { padding: 72px 0; }
+.cf-stories-wrap { padding-top: 12px; }
+.cf-story { padding: 80px 0; }
 .cf-story-tint {
   background: var(--cf-tint);
   border-top: 1px solid var(--cf-line);
@@ -765,17 +764,30 @@
 .cf-dl-btn-ghost { background: var(--cf-tint); color: var(--cf-ink) !important; border-color: var(--cf-line-strong); }
 .cf-dl-btn-ghost:hover { background: var(--cf-card-2); border-color: var(--cf-blue-ring); }
 
-.cf-selfhost { border-radius: 20px; background: var(--cf-tint); border: 1px solid var(--cf-line-strong); padding: 28px; }
-.cf-selfhost-hd { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-.cf-selfhost-k { display: block; font-size: 0.74rem; font-weight: 680; letter-spacing: 0.06em; color: var(--cf-blue-text); margin-bottom: 5px; }
-.cf-selfhost-hd h3 { font-size: 1.24rem; font-weight: 720; color: var(--cf-ink); }
-.cf-sh-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.cf-sh-step { background: var(--cf-card); border: 1px solid var(--cf-line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
-.cf-sh-n { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 760; color: var(--cf-blue-text); }
-.cf-sh-step b { font-size: 0.96rem; color: var(--cf-ink); }
-.cf-sh-step p { font-size: 0.84rem; color: var(--cf-muted); line-height: 1.62; }
-.cf-enterprise-note { margin-top: 16px; font-size: 0.82rem; color: var(--cf-muted); }
-.cf-enterprise-note code { color: var(--cf-blue-text); font-weight: 650; }
+.cf-start-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 24px;
+  border-radius: 999px;
+  background: var(--cf-card);
+  border: 1px solid var(--cf-line-strong);
+  font-size: 0.88rem;
+  color: var(--cf-ink-2);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.cf-start-bar b {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 750;
+  color: var(--cf-blue-text);
+  margin-right: 5px;
+}
+.cf-start-bar i { font-style: normal; color: var(--cf-muted); opacity: 0.55; }
 
 /* ── FAQ & Final CTA ── */
 .cf-faq { margin: 0 auto; max-width: 780px; }
@@ -921,7 +933,7 @@
   .cf-shot-badge { left: 16px; bottom: 16px; font-size: 0.68rem; padding: 4px 10px; }
   .cf-section { padding: 60px 0; }
   .cf-head-split { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .cf-selfhost { padding: 20px; }
+  .cf-start-bar { border-radius: 16px; gap: 8px 12px; padding: 14px 16px; font-size: 0.82rem; }
   .cf-final-card { padding: 44px 20px; }
   .cf-btn-outline { width: 100%; max-width: 340px; height: 48px; }
 }
