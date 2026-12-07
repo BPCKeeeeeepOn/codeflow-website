@@ -1,3 +1,5 @@
+<div class="cf-scroll-bar" id="cfScrollBar" aria-hidden="true"></div>
+
 <section class="cf-hero" id="hero">
   <div class="cf-hero-aura" aria-hidden="true"></div>
   <div class="wrap">
@@ -20,92 +22,51 @@
       </div>
       <div class="cf-hero-links">
         <a href="#download">选择系统版本</a><span>·</span>
-        <a href="#start">3 分钟快速上手</a><span>·</span>
+        <a href="#capabilities">探索客户端功能</a><span>·</span>
         <a href="#demo-cinema">观看 3 分钟演示</a><span>·</span>
         <a href="/cases.html">查看真实交付案例</a>
       </div>
     </div>
+  </div>
 
-    <div class="cf-wb-stage">
+  <!-- 宽幅实机桌面客户端舞台（1320px + 下拉 3D 展开动效 + 6 大真实界面切换） -->
+  <div class="cf-wide-wrap">
+    <div class="cf-wb-stage" id="cfHeroStage">
       <div class="cf-wb-glow" aria-hidden="true"></div>
-      <div class="cf-wb" id="cfWorkbench" role="region" aria-label="CodeFlow 桌面客户端交互式工作台预览">
+
+      <div class="cf-hero-switcher" id="cfHeroTabs" role="tablist" aria-label="切换 CodeFlow 桌面客户端真实界面">
+        <button type="button" class="cf-hs-tab is-active" role="tab" aria-selected="true" data-hero-shot="workbench">对话交付工作台</button>
+        <button type="button" class="cf-hs-tab" role="tab" aria-selected="false" data-hero-shot="projects">项目与需求管理</button>
+        <button type="button" class="cf-hs-tab" role="tab" aria-selected="false" data-hero-shot="agents">10 位数字员工</button>
+        <button type="button" class="cf-hs-tab" role="tab" aria-selected="false" data-hero-shot="skills">16 项工程 Skills</button>
+        <button type="button" class="cf-hs-tab" role="tab" aria-selected="false" data-hero-shot="engine">API / CLI 双引擎</button>
+        <button type="button" class="cf-hs-tab" role="tab" aria-selected="false" data-hero-shot="handoff">转交下一个人</button>
+      </div>
+
+      <div class="cf-wb cf-wb-real" id="cfWorkbench" role="region" aria-label="CodeFlow 桌面客户端真实界面展示">
         <div class="cf-wb-bar">
           <div class="cf-wb-lights" aria-hidden="true"><i class="l-red"></i><i class="l-amber"></i><i class="l-green"></i></div>
           <div class="cf-wb-brand">
             <img src="/assets/codeflow-logo.svg" width="16" height="16" alt="" aria-hidden="true">
             <span>CodeFlow</span>
-            <div class="cf-wb-mode" role="presentation"><span class="is-on">对话</span><span>平台</span></div>
+            <span class="cf-wb-view-label" id="cfHeroViewLabel">对话交付工作台 · 跨境电商履约中心</span>
           </div>
           <div class="cf-wb-status">
-            <span class="cf-wb-sync"><i aria-hidden="true"></i>云端协同已同步</span>
-            <span class="cf-wb-badge">10 位数字员工</span>
+            <span class="cf-wb-sync"><i aria-hidden="true"></i>公测客户端实机界面</span>
+            <button type="button" class="cf-zoom-btn" id="cfHeroZoomBtn" aria-label="点击放大查看桌面客户端高清截图">全屏查看 ⤢</button>
           </div>
         </div>
-        <div class="cf-wb-body">
-          <aside class="cf-wb-rail" aria-label="项目与需求列表">
-            <div class="cf-wb-nav">
-              <div class="cf-wb-nav-item is-active"><span>我的项目</span><em>6</em></div>
-              <div class="cf-wb-nav-item"><span>模型引擎</span><em class="mono">API·CLI</em></div>
-              <div class="cf-wb-nav-item"><span>技能库</span><em>16</em></div>
-            </div>
-            <div class="cf-wb-rail-hd">项目与需求（点击切换）</div>
-            <div class="cf-wb-projects" id="wbProjectList" role="tablist" aria-label="演示项目切换">
-              <button type="button" class="cf-wb-proj is-active" role="tab" aria-selected="true" data-wb-proj="ecom"><span class="cf-proj-ico ico-blue">跨</span><span class="cf-proj-meta"><b>跨境电商履约中心</b><small>#REQ-204 · 6 步交付中</small></span><i class="cf-dot dot-live"></i></button>
-              <button type="button" class="cf-wb-proj" role="tab" aria-selected="false" data-wb-proj="perf"><span class="cf-proj-ico ico-mint">压</span><span class="cf-proj-meta"><b>Web 压测平台</b><small>#REQ-189 · 62/62 全绿</small></span><i class="cf-dot dot-ok"></i></button>
-              <button type="button" class="cf-wb-proj" role="tab" aria-selected="false" data-wb-proj="bug"><span class="cf-proj-ico ico-amber">修</span><span class="cf-proj-meta"><b>支付回调幂等缺陷</b><small>#BUG-412 · 已转交评审</small></span><i class="cf-dot dot-handoff"></i></button>
-            </div>
-            <div class="cf-wb-user">
-              <span class="cf-user-av">A</span>
-              <span class="cf-user-info"><b>Alan · 研发空间</b><small>桌面端 ⇄ Web 实时互通</small></span>
-            </div>
-          </aside>
-          <div class="cf-wb-main">
-            <div class="cf-wb-head">
-              <div class="cf-wb-title-row">
-                <span class="cf-req-code" id="wbReqCode">#REQ-204</span>
-                <h2 class="cf-wb-title" id="wbReqTitle">订单拆单与退款库存幂等回滚</h2>
-                <span class="cf-req-time" id="wbReqTime">排期 12/04 – 12/08</span>
-              </div>
-              <div class="cf-wb-tabs" id="wbViewTabs" role="tablist" aria-label="工作台视图切换">
-                <button type="button" class="cf-wb-tab is-active" role="tab" aria-selected="true" data-wb-view="pipeline">6 步接力</button>
-                <button type="button" class="cf-wb-tab" role="tab" aria-selected="false" data-wb-view="clarify">需求澄清</button>
-                <button type="button" class="cf-wb-tab" role="tab" aria-selected="false" data-wb-view="skills">16 项 Skills</button>
-                <button type="button" class="cf-wb-tab" role="tab" aria-selected="false" data-wb-view="deliver">交付验收</button>
-              </div>
-            </div>
-            <div class="cf-wb-steps" id="wbSteps" aria-label="6 步多数字员工流水线进度"></div>
-            <div class="cf-wb-canvas" id="wbCanvas"></div>
-          </div>
-          <aside class="cf-wb-insp" aria-label="数字员工与引擎状态">
-            <div class="cf-insp-block">
-              <div class="cf-insp-k">当前执行角色</div>
-              <div class="cf-insp-agent">
-                <span class="cf-ag-av" id="wbAgentAv">M</span>
-                <div><b id="wbAgentName">Mina · QA 自动化测试官</b><small id="wbAgentRole">单测 · 接口 · 真浏览器验收</small></div>
-              </div>
-            </div>
-            <div class="cf-insp-block">
-              <div class="cf-insp-k">执行引擎（零 Token 加价）</div>
-              <div class="cf-insp-kv"><span>通道</span><b id="wbEngineMode">DeepSeek + Claude CLI</b></div>
-              <div class="cf-insp-kv"><span>源码</span><b>本机工作区 · 不出内网</b></div>
-            </div>
-            <div class="cf-insp-block">
-              <div class="cf-insp-k">已挂载工业级 Skills</div>
-              <div class="cf-insp-tags" id="wbSkillTags"></div>
-            </div>
-            <div class="cf-insp-block cf-insp-sync">
-              <div class="cf-insp-k">协同交付产物</div>
-              <div class="cf-insp-file" id="wbArtifactFile"><code>delivery-report.md</code><span>已云端归档</span></div>
-            </div>
-          </aside>
+        <div class="cf-wb-screen">
+          <img id="cfHeroImg" src="/assets/shots/desktop/workbench.jpg" alt="CodeFlow 桌面客户端对话交付工作台实机截图：左侧项目需求树，中间结构化澄清与 6 步验收结果，右侧可自定义交付步骤" width="1440" height="900" decoding="async" data-lightbox-src="/assets/shots/desktop/workbench.jpg">
         </div>
       </div>
-      <p class="cf-wb-caption">交互提示：点击左侧项目、顶部视图标签或「一键转交」按钮，实时体验 CodeFlow 桌面客户端工作流。</p>
+
+      <p class="cf-wb-caption" id="cfHeroCaption">实机截图：点击上方标签切换 CodeFlow 桌面端 6 大核心界面，点击图片可高清放大细看。</p>
     </div>
   </div>
 </section>
 
-<section class="cf-metrics" aria-label="核心规格与能力数据">
+<section class="cf-metrics cf-reveal" aria-label="核心规格与能力数据">
   <div class="wrap">
     <div class="cf-metric-grid">
       <div class="cf-metric"><div class="cf-metric-v">10<small>位</small></div><div class="cf-metric-t">内置专业数字员工</div><p>覆盖全栈架构、前后端、排障、评审、测试、安全与 DevOps。</p></div>
@@ -116,66 +77,149 @@
   </div>
 </section>
 
-<section class="cf-section cf-section-tint" id="capabilities">
+<!-- ═══════ 围绕桌面客户端展开：5 大交互式滚动功能专章 ═══════ -->
+<div class="cf-stories-wrap" id="capabilities">
   <div class="wrap">
-    <div class="cf-sec-head cf-sec-head-center">
-      <div class="cf-kicker">一体化交付工作台</div>
-      <h2>把需求管理、AI 编排、测试门禁与团队协作，装进同一个客户端</h2>
-      <p>告别在聊天框、终端、文档和工单系统之间来回切换。从建项目到交付验收，所有上下文沉淀在同一条可追溯的工程链路里。</p>
-    </div>
-    <div class="cf-studio-tabs" id="studioTabs" role="tablist" aria-label="核心能力模块切换">
-      <button type="button" class="cf-studio-tab is-active" role="tab" aria-selected="true" data-studio="projects"><em>01</em>项目与需求管理</button>
-      <button type="button" class="cf-studio-tab" role="tab" aria-selected="false" data-studio="pipeline"><em>02</em>6 步数字员工接力</button>
-      <button type="button" class="cf-studio-tab" role="tab" aria-selected="false" data-studio="skills"><em>03</em>16 项 Skills 与技能库</button>
-      <button type="button" class="cf-studio-tab" role="tab" aria-selected="false" data-studio="quality"><em>04</em>分层测试与安全门禁</button>
-      <button type="button" class="cf-studio-tab" role="tab" aria-selected="false" data-studio="collab"><em>05</em>团队转交与生态打通</button>
-    </div>
-    <div class="cf-studio-card" id="studioPanel" role="tabpanel">
-      <div class="cf-studio-copy">
-        <span class="cf-studio-badge" id="stBadge">01 · 项目 → 需求 → 专属对话</span>
-        <h3 id="stTitle">不再是散乱聊天框，像专业研发工具一样管理每一条需求</h3>
-        <p id="stDesc">以项目为起点统一管理需求标题、详细描述、起止排期与文档附件。每一条需求自动绑定独立对话空间与本地工作目录，上下文永不串台。</p>
-        <ul class="cf-studio-list" id="stList"></ul>
-        <div class="cf-studio-cta">
-          <a href="#download" class="cf-inline-link">下载公测客户端亲自体验 →</a>
-          <a href="/features.html" class="cf-inline-link cf-link-muted">查看完整特性清单</a>
-        </div>
-      </div>
-      <div class="cf-studio-visual" id="stVisual"></div>
+    <div class="cf-sec-head cf-sec-head-center cf-reveal">
+      <div class="cf-kicker">围绕桌面客户端的全链路能力</div>
+      <h2>一个桌面客户端，把需求、编排、技能与协作全部串起来</h2>
+      <p>点击每一项特性展开细看，右侧实机画面同步联动切换；下拉浏览，逐步拆解 CodeFlow 客户端如何把一句需求变成可验收的软件。</p>
     </div>
   </div>
-</section>
 
-<section class="cf-dark-band" id="engines">
+  <!-- Story 01: 项目与需求 + 结构化澄清（左文右图） -->
+  <section class="cf-story cf-reveal" data-story="projects">
+    <div class="cf-wide-wrap cf-story-grid">
+      <div class="cf-story-copy">
+        <span class="cf-story-kicker k-blue">01 · 项目与需求工作台</span>
+        <h3>从项目出发，<br>按需求逐条对话交付</h3>
+        <div class="cf-acc" data-acc="projects"></div>
+        <div class="cf-story-act">
+          <button type="button" class="cf-story-btn" data-open-download="auto">下载客户端体验 →</button>
+        </div>
+      </div>
+      <div class="cf-story-visual">
+        <div class="cf-shot-frame frame-sky" data-parallax>
+          <div class="cf-shot-chrome"><i></i><i></i><i></i><span data-story-bar="projects">CodeFlow · 我的项目与需求工作台</span></div>
+          <div class="cf-shot-img-wrap">
+            <img data-story-img="projects" src="/assets/shots/desktop/projects.jpg" alt="CodeFlow 桌面客户端我的项目与需求排期总览实机截图" width="1440" height="900" loading="lazy" decoding="async">
+          </div>
+          <div class="cf-shot-badge" data-story-badge="projects">实机界面 · 项目与需求树状视图</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story 02: 10 位数字员工 × 6 步编排（左图右文，交替节奏） -->
+  <section class="cf-story cf-story-tint cf-reveal" data-story="agents">
+    <div class="cf-wide-wrap cf-story-grid cf-story-rev">
+      <div class="cf-story-copy">
+        <span class="cf-story-kicker k-mint">02 · 10 位数字员工与 6 步编排</span>
+        <h3>不是一个通用聊天框，<br>而是一支分工明确的研发小队</h3>
+        <div class="cf-acc" data-acc="agents"></div>
+        <div class="cf-story-act">
+          <button type="button" class="cf-story-btn" data-open-download="auto">试用 10 位数字员工 →</button>
+        </div>
+      </div>
+      <div class="cf-story-visual">
+        <div class="cf-shot-frame frame-mint" data-parallax>
+          <div class="cf-shot-chrome"><i></i><i></i><i></i><span data-story-bar="agents">CodeFlow · 10 位内置编程数字员工</span></div>
+          <div class="cf-shot-img-wrap">
+            <img data-story-img="agents" src="/assets/shots/desktop/agents.jpg" alt="CodeFlow 桌面客户端 10 位内置编程数字员工与编队实机截图" width="1440" height="900" loading="lazy" decoding="async">
+          </div>
+          <div class="cf-shot-badge" data-story-badge="agents">实机界面 · 10 位专业角色一键编队</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story 03: 16 项工业级 Skills + SKILL.md 实时编辑（左文右图） -->
+  <section class="cf-story cf-reveal" data-story="skills">
+    <div class="cf-wide-wrap cf-story-grid">
+      <div class="cf-story-copy">
+        <span class="cf-story-kicker k-amber">03 · 工业级工程 Skills 技能库</span>
+        <h3>16 项内置实战规范，<br>支持实时编辑与社区导入</h3>
+        <div class="cf-acc" data-acc="skills"></div>
+        <div class="cf-story-act">
+          <button type="button" class="cf-story-btn" data-open-download="auto">查看 16 项内置 Skills →</button>
+        </div>
+      </div>
+      <div class="cf-story-visual">
+        <div class="cf-shot-frame frame-amber" data-parallax>
+          <div class="cf-shot-chrome"><i></i><i></i><i></i><span data-story-bar="skills">CodeFlow · 16 项工业级工程 Skills 技能库</span></div>
+          <div class="cf-shot-img-wrap">
+            <img data-story-img="skills" src="/assets/shots/desktop/skills-grid.jpg" alt="CodeFlow 桌面客户端 16 项工业级 Skills 技能库实机截图" width="1440" height="900" loading="lazy" decoding="async">
+          </div>
+          <div class="cf-shot-badge" data-story-badge="skills">实机界面 · 1,014 行实战规范随时开关编辑</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story 04: 线上 API Key × 9 款本机 CLI 双引擎（左图右文） -->
+  <section class="cf-story cf-story-tint cf-reveal" data-story="engine">
+    <div class="cf-wide-wrap cf-story-grid cf-story-rev">
+      <div class="cf-story-copy">
+        <span class="cf-story-kicker k-cyan">04 · 线上 API × 本机 CLI 双引擎</span>
+        <h3>填 API Key 开箱即跑，<br>也能调度本机全部 CLI</h3>
+        <div class="cf-acc" data-acc="engine"></div>
+        <div class="cf-story-act">
+          <button type="button" class="cf-story-btn" data-open-download="auto">零 Token 加价直连体验 →</button>
+        </div>
+      </div>
+      <div class="cf-story-visual">
+        <div class="cf-shot-frame frame-cyan" data-parallax>
+          <div class="cf-shot-chrome"><i></i><i></i><i></i><span data-story-bar="engine">CodeFlow · AI 模型引擎（线上 API Key / 本机 CLI）</span></div>
+          <div class="cf-shot-img-wrap">
+            <img data-story-img="engine" src="/assets/shots/desktop/engine.jpg" alt="CodeFlow 桌面客户端线上 API Key 与本机 CLI 模型引擎配置实机截图" width="1440" height="900" loading="lazy" decoding="async">
+          </div>
+          <div class="cf-shot-badge" data-story-badge="engine">实机界面 · API Key 仅本地加密存储</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story 05: 一键转交下一个人 & 同后端协同（左文右图） -->
+  <section class="cf-story cf-reveal" data-story="handoff">
+    <div class="cf-wide-wrap cf-story-grid">
+      <div class="cf-story-copy">
+        <span class="cf-story-kicker k-mint">05 · 团队转交与双端实时协同</span>
+        <h3>做到一半一键转交，<br>桌面与 Web 无缝衔接</h3>
+        <div class="cf-acc" data-acc="handoff"></div>
+        <div class="cf-story-act">
+          <button type="button" class="cf-story-btn" data-open-download="auto">下载客户端开启团队协同 →</button>
+        </div>
+      </div>
+      <div class="cf-story-visual">
+        <div class="cf-shot-frame frame-emerald" data-parallax>
+          <div class="cf-shot-chrome"><i></i><i></i><i></i><span data-story-bar="handoff">CodeFlow · 转交给下一个人 / 协作交接</span></div>
+          <div class="cf-shot-img-wrap">
+            <img data-story-img="handoff" src="/assets/shots/desktop/handoff.jpg" alt="CodeFlow 桌面客户端转交给下一个人协作交接弹窗实机截图" width="1440" height="900" loading="lazy" decoding="async">
+          </div>
+          <div class="cf-shot-badge" data-story-badge="handoff">实机界面 · 成员 / 数字员工 / 交付编队一键交接</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ 深色架构专章：本地执行安全 + 云端同后端拓扑 ═══════ -->
+<section class="cf-dark-band cf-reveal" id="engines">
   <div class="wrap">
     <div class="cf-sec-head">
-      <div class="cf-kicker cf-kicker-dark">双引擎 × 云端协同架构</div>
-      <h2>免装 CLI 开箱即用，也能调度你本机全部编程工具</h2>
-      <p>模型账单直走你自己的 API Key，平台零加价；源码与密钥留在本地，需求工单、自定义流水线和交付产物与 Web 端实时共享同一套协同后端。</p>
-    </div>
-    <div class="cf-eng-grid">
-      <div class="cf-eng-card">
-        <div class="cf-eng-top"><span class="cf-eng-tag tag-mint">模式 A · 零配置上手</span><span class="cf-eng-sub">OpenAI / Anthropic 协议</span></div>
-        <h3>线上 API Key 直连执行</h3>
-        <p>无需在终端折腾命令行安装，填入你的 API Key 即可直接在桌面端完成读写代码、跑测试与交付打包。</p>
-        <div class="cf-vendor-grid"><span>DeepSeek</span><span>智谱 GLM</span><span>通义千问</span><span>Kimi K2</span><span>MiniMax</span><span>硅基流动</span><span>Claude API</span><span>OpenAI</span></div>
-      </div>
-      <div class="cf-eng-card">
-        <div class="cf-eng-top"><span class="cf-eng-tag tag-blue">模式 B · 深度工程编排</span><span class="cf-eng-sub">9 款本机执行器自动扫描</span></div>
-        <h3>国产 / 国际本机编码 CLI 统一调度</h3>
-        <p>启动自动扫描本机已安装的编码 CLI 并支持镜像源一键安装。不同环节灵活切换最擅长的执行器，源码全程不离本机。</p>
-        <div class="cf-vendor-grid"><span>Claude Code</span><span>Codex CLI</span><span>DeepSeek Harness</span><span>ZCode CLI</span><span>Gemini CLI</span><span>Qoder CLI</span><span>Qoder CN</span><span>自定义端点</span></div>
-      </div>
+      <div class="cf-kicker cf-kicker-dark">底层协同架构</div>
+      <h2>源码与密钥留在本地，项目、流程与产物全团队实时同步</h2>
+      <p>桌面端承担极速本地执行与测试，统一协同后端承载项目空间、需求工单、自定义流水线与产物预览，并原生打通禅道、TAPD 与企业微信 / 钉钉 / 飞书。</p>
     </div>
     <div class="cf-arch-box">
-      <div class="cf-arch-hd"><b>统一协同架构：桌面端负责极速本地执行，统一后端负责团队共享与全链路留痕</b><span>桌面客户端 ⇄ Web 控制台 数据实时一致</span></div>
+      <div class="cf-arch-hd"><b>桌面端 × 统一协同后端 × 企业生态 实时拓扑</b><span>桌面客户端 ⇄ Web 控制台 数据实时一致</span></div>
       <img class="cf-arch-svg" src="/assets/arch-topology.svg" alt="CodeFlow 桌面客户端与统一协同后端及 Web 控制台架构图" width="1040" height="236" loading="lazy">
     </div>
   </div>
 </section>
 
 <link href="/assets/product-demo.css?v=20261116" rel="stylesheet">
-<section class="cf-section" id="demo-cinema">
+<section class="cf-section cf-reveal" id="demo-cinema">
   <div class="wrap">
     <div class="cf-cinema-head">
       <div><div class="cf-kicker">真实演示实录</div><h2>3 分钟看懂：一句话需求如何自动变成可验收系统</h2></div>
@@ -202,7 +246,7 @@
 </section>
 <script src="/assets/product-demo.js?v=20261116" defer></script>
 
-<section class="cf-section cf-section-tint" id="cases-teaser">
+<section class="cf-section cf-section-tint cf-reveal" id="cases-teaser">
   <div class="wrap">
     <div class="cf-head-split">
       <div><div class="cf-kicker">真实交付案例</div><h2>每一组数字，都有实测截图与验收报告可核验</h2></div>
@@ -234,7 +278,7 @@
   </div>
 </section>
 
-<section class="cf-section" id="download">
+<section class="cf-section cf-reveal" id="download">
   <div class="wrap">
     <div class="cf-sec-head cf-sec-head-center">
       <div class="cf-kicker">公测版下载</div>
@@ -271,25 +315,16 @@
         <a class="btn btn-ghost btn-sm" href="#" data-manual-dl>下载完整使用手册 →</a>
       </div>
       <div class="cf-sh-steps cf-sh-steps-3">
-        <div class="cf-sh-step">
-          <div class="cf-sh-n">01</div><b>下载并安装桌面客户端</b>
-          <p>选择上方对应系统的 macOS 或 Windows 公测安装包，一键安装后打开即可，无需配置 Docker、Java 或命令行环境。</p>
-        </div>
-        <div class="cf-sh-step">
-          <div class="cf-sh-n">02</div><b>登录账号并接入模型引擎</b>
-          <p>填入你自己的 DeepSeek、智谱 GLM、通义千问、Kimi、Claude 或 OpenAI API Key，或直接启用自动识别的 9 款本机编码 CLI。</p>
-        </div>
-        <div class="cf-sh-step">
-          <div class="cf-sh-n">03</div><b>建项目派需求，验收并转交</b>
-          <p>新建项目与需求，由 10 位数字员工按 6 步流程自动编码、测试与出报告；随时一键转交团队成员接力协作。</p>
-        </div>
+        <div class="cf-sh-step"><div class="cf-sh-n">01</div><b>下载并安装桌面客户端</b><p>选择上方 macOS 或 Windows 公测安装包，一键安装打开即可，无需配置 Docker、Java 或命令行环境。</p></div>
+        <div class="cf-sh-step"><div class="cf-sh-n">02</div><b>登录账号并接入模型引擎</b><p>填入你自己的 DeepSeek、智谱 GLM、通义千问、Kimi、Claude 或 OpenAI API Key，或启用本机已装的 9 款编码 CLI。</p></div>
+        <div class="cf-sh-step"><div class="cf-sh-n">03</div><b>建项目派需求，验收并转交</b><p>新建项目与需求，由 10 位数字员工按 6 步流程自动编码、测试与出报告；随时一键转交团队成员接力协作。</p></div>
       </div>
       <p class="cf-enterprise-note">企业团队如需内网独立私有化部署或专属支持，欢迎微信添加 <code>cloud288</code>（备注 <code>codeflow</code>）联系我们。</p>
     </div>
   </div>
 </section>
 
-<section class="cf-section cf-section-tint" id="blog-teaser">
+<section class="cf-section cf-section-tint cf-reveal" id="blog-teaser">
   <div class="wrap">
     <div class="cf-head-split">
       <div><div class="cf-kicker">工程博客</div><h2>工程实践与真实交付复盘</h2></div>
@@ -299,7 +334,7 @@
   </div>
 </section>
 
-<section class="cf-section" id="faq">
+<section class="cf-section cf-reveal" id="faq">
   <div class="wrap">
     <div class="cf-sec-head cf-sec-head-center">
       <div class="cf-kicker">常见问题</div>
@@ -316,7 +351,7 @@
   </div>
 </section>
 
-<section class="cf-final">
+<section class="cf-final cf-reveal">
   <div class="wrap">
     <div class="cf-final-card">
       <div class="cf-final-glow" aria-hidden="true"></div>

@@ -1,6 +1,8 @@
-/* CodeFlow Desktop-First Public Beta Homepage Interactions (Zero external deps) */
+/* CodeFlow Desktop-First Public Beta Homepage Interactions & Scroll Kinematics */
 (function () {
   "use strict";
+
+  var REDUCE_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ── 1. OS Auto-Detection for Desktop Download CTAs ──
   function detectOs() {
@@ -11,7 +13,6 @@
     return "mac-arm";
   }
 
-  // 后续上传直链安装包后，只需在此填入对应 downloadUrl 即可一键直下
   var OS_INFO = {
     "mac-arm": {
       chip: "macOS · Apple Silicon",
@@ -41,9 +42,8 @@
 
   var detectedOs = detectOs();
   var heroChip = document.getElementById("heroOsChip");
-  if (heroChip && OS_INFO[detectedOs]) {
-    heroChip.textContent = OS_INFO[detectedOs].chip;
-  }
+  if (heroChip && OS_INFO[detectedOs]) heroChip.textContent = OS_INFO[detectedOs].chip;
+
   document.querySelectorAll("[data-os-card]").forEach(function (card) {
     var isRec = card.getAttribute("data-os-card") === detectedOs;
     card.classList.toggle("is-recommended", isRec);
@@ -53,408 +53,379 @@
     if (btn) btn.classList.toggle("cf-dl-btn-ghost", !isRec);
   });
 
-  // ── 2. Hero Interactive Desktop Workbench ──
-  var WB_PROJECTS = {
-    ecom: {
-      code: "#REQ-204",
-      title: "订单拆单与退款库存幂等回滚",
-      time: "排期 12/04 – 12/08",
-      agentAv: "M",
-      agentName: "Mina · QA 自动化测试官",
-      agentRole: "单测 · 接口 · 真浏览器验收",
-      engine: "DeepSeek + Claude CLI",
-      artifact: "delivery-report.md",
-      skills: ["brainstorming-clarify", "verification-before-completion", "webapp-testing-playwright", "security-audit"],
-      steps: [
-        { s: "done", t: "Alex 澄清" },
-        { s: "done", t: "Vera/Lin 编码" },
-        { s: "run",  t: "Mina 测试" },
-        { s: "todo", t: "Nora 评审" },
-        { s: "todo", t: "Rex 安全" },
-        { s: "todo", t: "Owen 打包" }
-      ],
-      views: {
-        pipeline:
-          '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-mint">Mina · QA_AUTO</span><span class="cf-msg-meta">正在执行分层验收门禁 · 本地沙箱直跑</span><span class="cf-msg-ok">62/62 PASS</span></div>' +
-            '<div class="cf-log-box">' +
-              '<div><span class="c-dim">$</span> vitest run src/order/split-refund.spec.ts <span class="c-ok">✓ 38 passed (1.4s)</span></div>' +
-              '<div><span class="c-dim">$</span> pytest tests/api/test_idempotency.py <span class="c-ok">✓ 10 passed (2.1s)</span></div>' +
-              '<div><span class="c-dim">$</span> playwright test e2e/checkout-refund.spec.ts <span class="c-ok">✓ 14 passed (8.6s)</span></div>' +
-              '<div><span class="c-dim">→</span> 产物已同步至云端工单：<code>feat/req-204-split-refund</code> · <code>delivery-report.md</code></div>' +
-            '</div>' +
-          '</div>',
-        clarify:
-          '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-dark">Alex · FS_ARCH</span><span class="cf-msg-meta">开工前 3 题拍板 · 已自动写入 spec.md</span><span class="cf-msg-ok">已定稿</span></div>' +
-            '<div class="cf-choice-list">' +
-              '<div class="cf-choice-item is-picked"><span>1. 部分退款运费策略：按商品实付比例分摊，整单退完退运费</span><span>✓ 已确认</span></div>' +
-              '<div class="cf-choice-item is-picked"><span>2. 并发退款幂等键：order_id + refund_seq 数据库唯一索引锁</span><span>✓ 已确认</span></div>' +
-              '<div class="cf-choice-item"><span>3. 验收标准：事务回滚单测 + 真实浏览器下单退款全流程绿灯</span><span>已落盘</span></div>' +
-            '</div>' +
-          '</div>',
-        skills:
-          '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-blue">16 项内置工业级 Skills</span><span class="cf-msg-meta">实时编辑 SKILL.md · 支持社区技能库一键导入</span><span class="cf-msg-ok">4 项激活</span></div>' +
-            '<div class="cf-log-box">' +
-              '<div><span class="c-blue">[clarify]</span> brainstorming-clarify.md — 开工前选择题反问 + spec 落盘</div>' +
-              '<div><span class="c-blue">[build]</span>   api-contract-and-idempotency.md — 幂等事务与错误码分层</div>' +
-              '<div><span class="c-ok">[verify]</span>  verification-before-completion.md — 必须贴真实命令退出码</div>' +
-              '<div><span class="c-ok">[deliver]</span> security-audit.md — OWASP Top 10 越权与注入扫描</div>' +
-            '</div>' +
-          '</div>',
-        deliver:
-          '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-mint">Owen · DEVOPS</span><span class="cf-msg-meta">交付物已云端归档 · 桌面/Web 均可预览下载</span><span class="cf-msg-ok">可验收</span></div>' +
-            '<div class="cf-choice-list">' +
-              '<div class="cf-choice-item is-picked"><span>Git 分支：feat/req-204-split-refund（+642 / -38 行）</span><span>已推送</span></div>' +
-              '<div class="cf-choice-item is-picked"><span>启停与验收包：start.sh · stop.sh · self-test.sh · delivery-report.md</span><span>已归档</span></div>' +
-              '<div class="cf-choice-item"><span>安全审计：Rex OWASP 扫描 0 高危 / 0 中危</span><span>通过</span></div>' +
-            '</div>' +
-          '</div>'
-      }
+  // ── 2. Hero Wide Real-Desktop Screenshot Switcher ──
+  var HERO_SHOTS = {
+    workbench: {
+      src: "/assets/shots/desktop/workbench.jpg",
+      label: "对话交付工作台 · 跨境电商履约中心",
+      caption: "实机截图：开工前结构化澄清反问 → 6 步数字员工自动交付 → 右侧实时查看交付步骤与 4 份真实产物。"
     },
-    perf: {
-      code: "#REQ-189",
-      title: "分布式 Web 压测平台与可视化报表引擎",
-      time: "排期 11/28 – 12/02",
-      agentAv: "V",
-      agentName: "Vera · 后端服务工程师",
-      agentRole: "高并发引擎 · 压测调度 · API 架构",
-      engine: "Codex CLI + 智谱 GLM",
-      artifact: "perf-benchmark-15k.md",
-      skills: ["writing-plans", "verification-before-completion", "frontend-design", "delivery-packaging"],
-      steps: [
-        { s: "done", t: "Alex 澄清" },
-        { s: "done", t: "Vera/Lin 编码" },
-        { s: "done", t: "Mina 测试" },
-        { s: "done", t: "Nora 评审" },
-        { s: "done", t: "Rex 安全" },
-        { s: "done", t: "Owen 打包" }
-      ],
-      views: {
-        pipeline:
-          '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-mint">全 6 步已交付</span><span class="cf-msg-meta">50 分钟端到端完成 · 自压实测通过</span><span class="cf-msg-ok">15,127 QPS</span></div>' +
-            '<div class="cf-log-box">' +
-              '<div><span class="c-dim">$</span> ./self-test.sh --target http://127.0.0.1:8088 --concurrency 64</div>' +
-              '<div><span class="c-ok">✓</span> Total Requests: 151,277 · Error Rate: 0.00% · P95 Latency: 1.43ms</div>' +
-              '<div><span class="c-ok">✓</span> Frontend dashboard verified in headless Chromium (0 console errors)</div>' +
-              '<div><span class="c-dim">→</span> 产物包已归档至云端工单，Web 端与桌面端立即可验</div>' +
-            '</div>' +
-          '</div>',
-        clarify:
-          '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-dark">Alex · FS_ARCH</span><span class="cf-msg-meta">压测指标口径与并发架构拍板</span><span class="cf-msg-ok">已定稿</span></div>' +
-            '<div class="cf-choice-list">' +
-              '<div class="cf-choice-item is-picked"><span>1. 指标采样：实时 P50 / P95 / P99 分位延迟 + 错误分布</span><span>✓ 已确认</span></div>' +
-              '<div class="cf-choice-item is-picked"><span>2. 任务落盘：自动导出 JSON / Markdown 压测验收报告</span><span>✓ 已确认</span></div>' +
-            '</div>' +
-          '</div>',
-        skills:
-          '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-blue">压测交付技能组合</span><span class="cf-msg-meta">自动同步到本机执行器技能目录</span><span class="cf-msg-ok">已挂载</span></div>' +
-            '<div class="cf-log-box">' +
-              '<div><span class="c-blue">[build]</span>   writing-plans.md — 拆分并发 worker 池与前端曲线组件</div>' +
-              '<div><span class="c-blue">[build]</span>   frontend-design.md — 商用级实时监控大屏设计规范</div>' +
-              '<div><span class="c-ok">[deliver]</span> delivery-packaging.md — 一键 start.sh / health-check.sh</div>' +
-            '</div>' +
-          '</div>',
-        deliver:
-          '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-mint">Owen · DEVOPS</span><span class="cf-msg-meta">全部验收证据已归档</span><span class="cf-msg-ok">已上线</span></div>' +
-            '<div class="cf-choice-list">' +
-              '<div class="cf-choice-item is-picked"><span>压测报告：151,277 请求 / QPS 15,127 / 错误率 0%</span><span>可复现</span></div>' +
-              '<div class="cf-choice-item is-picked"><span>交付包：容器配置 + 启停脚本 + 完整代码分支</span><span>已归档</span></div>' +
-            '</div>' +
-          '</div>'
-      }
-    },
-    bug: {
-      code: "#BUG-412",
-      title: "支付异步回调并发锁超时根因排查与修复",
-      time: "排期 12/05（紧急）",
-      agentAv: "K",
-      agentName: "Kael · 缺陷根因侦探",
-      agentRole: "四步根因排查 · 回归测试 · 紧急止血",
-      engine: "Claude Code CLI",
-      artifact: "rca-bug-412.md",
-      skills: ["systematic-debugging", "code-review-checklist", "verification-before-completion"],
-      steps: [
-        { s: "done", t: "Kael 复现" },
-        { s: "done", t: "根因定位" },
-        { s: "done", t: "最小修复" },
-        { s: "done", t: "回归单测" },
-        { s: "run",  t: "Nora 评审" },
-        { s: "todo", t: "回写禅道" }
-      ],
-      views: {
-        pipeline:
-          '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-blue">Kael · BUG_HUNTER</span><span class="cf-msg-meta">四步根因法定位完成 · 已转交 Nora 复核</span><span class="cf-msg-ok">已修复</span></div>' +
-            '<div class="cf-log-box">' +
-              '<div><span class="c-dim">[1]</span> 复现：双线程并发回调触发事务死锁（Lock wait timeout）</div>' +
-              '<div><span class="c-dim">[2]</span> 根因：PaymentCallbackService.java:148 未按订单主键升序加锁</div>' +
-              '<div><span class="c-ok">[3]</span> 修复：新增幂等状态机 + 3 个并发回归测试类（修复前红 → 修复后全绿）</div>' +
-              '<div><span class="c-blue">[4]</span> 已通过统一后端转交 Nora 评审（人机协同队列实时通知）</div>' +
-            '</div>' +
-          '</div>',
-        clarify:
-          '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-dark">禅道工单自动同步</span><span class="cf-msg-meta">缺陷上下文与日志堆栈已自动拉取</span><span class="cf-msg-ok">已关联</span></div>' +
-            '<div class="cf-choice-list">' +
-              '<div class="cf-choice-item is-picked"><span>来源工单：禅道 #BUG-412 · 支付回调偶发 500</span><span>双向绑定</span></div>' +
-              '<div class="cf-choice-item is-picked"><span>回写策略：评审通过后自动附分支号与测试截图回写关闭</span><span>幂等回写</span></div>' +
-            '</div>' +
-          '</div>',
-        skills:
-          '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-blue">排障与评审技能组合</span><span class="cf-msg-meta">禁止瞎猜乱改，必须先证明复现失败</span><span class="cf-msg-ok">已生效</span></div>' +
-            '<div class="cf-log-box">' +
-              '<div><span class="c-blue">[verify]</span> systematic-debugging.md — 复现 → 根因 → 最小修复 → 回归单测</div>' +
-              '<div><span class="c-ok">[deliver]</span> code-review-checklist.md — 按 Blocker / Major / Minor 分级输出</div>' +
-            '</div>' +
-          '</div>',
-        deliver:
-          '<div class="cf-msg-card">' +
-            '<div class="cf-msg-hd"><span class="cf-agent-pill pill-mint">协同转交中</span><span class="cf-msg-meta">同事在桌面端或 Web 端打开即可验收合并</span><span class="cf-msg-ok">待确认</span></div>' +
-            '<div class="cf-choice-list">' +
-              '<div class="cf-choice-item is-picked"><span>修复分支：fix/zentao-412-callback-lock（含 3 个并发回归单测）</span><span>已就绪</span></div>' +
-              '<div class="cf-choice-item"><span>企业微信通知：已推送至研发群，含 Diff 与预览链接</span><span>已送达</span></div>' +
-            '</div>' +
-          '</div>'
-      }
-    }
-  };
-
-  var curProj = "ecom";
-  var curView = "pipeline";
-
-  function renderWorkbench() {
-    var p = WB_PROJECTS[curProj];
-    if (!p) return;
-    var setText = function (id, val) {
-      var el = document.getElementById(id);
-      if (el) el.textContent = val;
-    };
-    setText("wbReqCode", p.code);
-    setText("wbReqTitle", p.title);
-    setText("wbReqTime", p.time);
-    setText("wbAgentAv", p.agentAv);
-    setText("wbAgentName", p.agentName);
-    setText("wbAgentRole", p.agentRole);
-    setText("wbEngineMode", p.engine);
-
-    var fileEl = document.getElementById("wbArtifactFile");
-    if (fileEl) fileEl.innerHTML = "<code>" + p.artifact + "</code><span>已云端归档</span>";
-
-    var tagsEl = document.getElementById("wbSkillTags");
-    if (tagsEl) {
-      tagsEl.innerHTML = p.skills.map(function (s) { return "<span>" + s + "</span>"; }).join("");
-    }
-
-    var stepsEl = document.getElementById("wbSteps");
-    if (stepsEl) {
-      stepsEl.innerHTML = p.steps.map(function (st, idx) {
-        var cls = st.s === "done" ? " is-done" : (st.s === "run" ? " is-run" : "");
-        var ico = st.s === "done" ? "✓" : (st.s === "run" ? "●" : String(idx + 1));
-        return '<span class="cf-step' + cls + '"><i>' + ico + "</i>" + st.t + "</span>";
-      }).join("");
-    }
-
-    var canvasEl = document.getElementById("wbCanvas");
-    if (canvasEl) {
-      canvasEl.innerHTML = (p.views[curView] || p.views.pipeline) +
-        '<div class="cf-wb-footbar">' +
-          '<div class="cf-wb-checks"><span>✓ spec.md 已拍板</span><span>✓ 接口契约一致</span><span>✓ OWASP 0 高危</span></div>' +
-          '<button type="button" class="cf-handoff-btn" id="wbHandoffBtn">一键转交下一位成员 →</button>' +
-        '</div>';
-      bindHandoffBtn();
-    }
-  }
-
-  function bindHandoffBtn() {
-    var btn = document.getElementById("wbHandoffBtn");
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      var orig = btn.textContent;
-      btn.textContent = "✓ 已同步云端并通知下一位成员";
-      if (typeof window.showSiteToast === "function") {
-        window.showSiteToast("演示：工单上下文与产物已同步到云端，同事打开桌面端或 Web 端即可接手");
-      }
-      setTimeout(function () { btn.textContent = orig; }, 2200);
-    });
-  }
-
-  document.querySelectorAll("[data-wb-proj]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      curProj = btn.getAttribute("data-wb-proj");
-      document.querySelectorAll("[data-wb-proj]").forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      renderWorkbench();
-    });
-  });
-
-  document.querySelectorAll("[data-wb-view]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      curView = btn.getAttribute("data-wb-view");
-      document.querySelectorAll("[data-wb-view]").forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      renderWorkbench();
-    });
-  });
-
-  // ── 3. Chapter 3: 5-Tab Interactive Workflow Studio ──
-  var STUDIO_DATA = {
     projects: {
-      badge: "01 · 项目 → 需求 → 专属对话",
-      title: "不再是散乱聊天框，像专业研发工具一样管理每一条需求",
-      desc: "以项目为起点统一管理需求标题、详细描述、起止排期与文档附件。每一条需求自动绑定独立对话空间与本地工作目录，上下文永不串台。",
-      list: [
-        "<b>项目与需求树状视图</b>：一个项目下并行推进多条需求与缺陷，状态、排期和负责角色一眼看清。",
-        "<b>开工前 Alex 自动澄清反问</b>：通过结构化选择题对齐验收口径，自动落盘 <code>spec.md</code> 再动代码。",
-        "<b>附件与设计稿直读</b>：拖入 PRD 文档、接口规范或页面截图，数字员工直接基于原文拆解任务。"
-      ],
-      visual:
-        '<div class="cf-ui-card">' +
-          '<div class="cf-ui-top"><span class="cf-ui-dot"></span><b>跨境电商履约中心 / 需求排期与文档</b><span class="cf-ui-pill">3 条进行中</span></div>' +
-          '<div class="cf-ui-rows">' +
-            '<div class="cf-ui-row is-hi"><div class="cf-ui-r1"><b>#REQ-204 订单拆单与退款库存幂等</b><span class="cf-tag-mint">6 步交付中</span></div><div class="cf-ui-r2"><span>排期 12/04 – 12/08</span><span>附件：PRD-需求规范.pdf · 退款状态机.png</span></div></div>' +
-            '<div class="cf-ui-row"><div class="cf-ui-r1"><b>#REQ-205 商户对账单异步导出 Excel</b><span class="cf-tag-blue">Alex 澄清中</span></div><div class="cf-ui-r2"><span>排期 12/06 – 12/09</span><span>已生成 4 题边界澄清选项</span></div></div>' +
-            '<div class="cf-ui-row"><div class="cf-ui-r1"><b>#BUG-412 微信回调并发锁超时修复</b><span class="cf-tag-slate">已转交 Nora</span></div><div class="cf-ui-r2"><span>排期 12/05</span><span>已附回归单测与修复 Diff</span></div></div>' +
-          '</div>' +
-          '<div class="cf-ui-clarify"><div class="cf-ui-cq">Alex · 全栈架构师反问：部分退款时运费与优惠券如何分摊？</div>' +
-            '<div class="cf-ui-opts"><span class="is-picked">✓ A. 按商品实付比例分摊，整单退完退运费</span><span>B. 优惠券不退回，仅退现金部分</span></div>' +
-          '</div>' +
-        '</div>'
+      src: "/assets/shots/desktop/projects.jpg",
+      label: "我的项目 · 多项目并行与需求排期",
+      caption: "实机截图：按项目隔离本地代码目录与需求工单，一目了然追踪每条需求的进行中与已完成状态。"
     },
-    pipeline: {
-      badge: "02 · 10 位专业数字员工 × 6 步自动编排",
-      title: "专业角色分工接力，不再靠单个通用提示词碰运气",
-      desc: "桌面客户端内置 10 位拥有独立工程准则的数字员工，并自动执行团队自定义的 SDLC 流程模板，每一步产物与耗时清晰可观测。",
-      list: [
-        "<b>全链路 10 大研发角色</b>：Alex 架构澄清、Lin 前端、Vera 后端、Sora 数据库、Toby 移动端、Kael 排障、Nora 评审、Mina QA、Rex 安全、Owen 运维。",
-        "<b>自定义流水线模板同步</b>：团队配置的流程阶段自动同步到客户端，支持单步重试与预算控制。",
-        "<b>断点续跑、失败留痕</b>：评审或测试不通过自动打回返工，执行日志逐行可查。"
-      ],
-      visual:
-        '<div class="cf-ui-card">' +
-          '<div class="cf-ui-top"><span class="cf-ui-dot"></span><b>数字员工小队 · 6 步流水线接力</b><span class="cf-ui-pill">10 位在线</span></div>' +
-          '<div class="cf-ui-grid2">' +
-            '<div class="cf-mini-tile"><b>Alex · 全栈架构师</b><code>FS_ARCH · Step 1</code><small>需求反问拍板、技术选型、落盘 spec.md</small></div>' +
-            '<div class="cf-mini-tile"><b>Vera &amp; Lin · 前后端</b><code>BE_DEV / FE_UI · Step 2</code><small>接口幂等契约、商用级响应式界面实现</small></div>' +
-            '<div class="cf-mini-tile"><b>Mina · QA 自动化官</b><code>QA_AUTO · Step 3</code><small>单测、接口测试与真浏览器端到端回归</small></div>' +
-            '<div class="cf-mini-tile"><b>Nora &amp; Rex · 评审安全</b><code>REVIEW / SEC · Step 4-5</code><small>交叉 Diff 评审 + OWASP Top 10 安全扫描</small></div>' +
-          '</div>' +
-          '<div class="cf-ui-row is-hi"><div class="cf-ui-r1"><b>Owen · DevOps 交付打包（Step 6）</b><span class="cf-tag-mint">一键启停交付</span></div><div class="cf-ui-r2"><span>Dockerfile · start.sh · stop.sh · delivery-report.md</span></div></div>' +
-        '</div>'
+    agents: {
+      src: "/assets/shots/desktop/agents.jpg",
+      label: "数字员工 · 10 位专业角色与小队编排",
+      caption: "实机截图：内置 Alex、Lin、Vera、Kael、Nora、Mina、Rex、Owen、Sora、Toby 共 10 位专业编程数字员工。"
     },
     skills: {
-      badge: "03 · 16 项工业级内置 Skills + 社区技能导入",
-      title: "把资深工程师的实战经验，变成可编辑、可复用的团队技能资产",
-      desc: "客户端出厂预置 16 项深度工程 Skills（累计 1,000+ 行可执行准则），支持内置 Markdown 实时编辑，也可按 URL 或技能包一键导入并同步到本机 CLI。",
-      list: [
-        "<b>四阶段全覆盖</b>：覆盖「需求澄清与规划」「高质量编码与设计」「调试与分层测试」「评审安全与归档」。",
-        "<b>实时编辑即刻生效</b>：团队命名规范、接口响应体格式、代码禁止项直接写入 <code>SKILL.md</code>。",
-        "<b>一键同步到本机 CLI</b>：支持同步导出至 <code>.claude/skills</code>、<code>.codex/skills</code> 等本机执行器目录。"
-      ],
-      visual:
-        '<div class="cf-ui-card">' +
-          '<div class="cf-ui-top"><span class="cf-ui-dot"></span><b>技能库 · SKILL.md 实时编辑器</b><span class="cf-ui-pill">16 项内置 + 自定义导入</span></div>' +
-          '<div class="cf-ui-rows">' +
-            '<div class="cf-ui-row is-hi"><div class="cf-ui-r1"><b>verification-before-completion</b><span class="cf-tag-mint">默认启用</span></div><div class="cf-ui-r2"><span>③ 调试与完成门 · 铁律：无真实命令输出禁止宣称完成</span></div></div>' +
-            '<div class="cf-ui-row"><div class="cf-ui-r1"><b>systematic-debugging</b><span class="cf-tag-blue">四步根因法</span></div><div class="cf-ui-r2"><span>③ 调试与完成门 · 先复现定位根因，再最小修复 + 回归单测</span></div></div>' +
-            '<div class="cf-ui-row"><div class="cf-ui-r1"><b>社区与自定义技能一键导入</b><span class="cf-tag-slate">支持 URL / 本地包</span></div><div class="cf-ui-r2"><span>自动解析 frontmatter · 一键同步到本机 CLI skills 目录</span></div></div>' +
-          '</div>' +
-        '</div>'
+      src: "/assets/shots/desktop/skills-grid.jpg",
+      label: "工程技能库 · 16 项内置工业级 Skills",
+      caption: "实机截图：内置 16 项 1,014 行可执行工程规范，支持随时开关、实时在线编辑与同步到本机 CLI。"
     },
-    quality: {
-      badge: "04 · 分层自动化测试 × OWASP 安全门禁",
-      title: "不听 AI 口头说「应该没问题」，只认命令退出码与真浏览器证据",
-      desc: "交付前自动触发四层质量门禁：单元测试、接口契约测试、真实浏览器回归以及 OWASP Top 10 安全审计，任何一项红灯都会阻断归档并触发精准修复。",
-      list: [
-        "<b>分层测试自动编排</b>：Vitest / JUnit / Pytest 单元测试 + API 契约断言 + Playwright 真实页面点击验证。",
-        "<b>OWASP 安全审计报告</b>：逐项核查 SQL 注入、XSS、越权访问、路径穿越与密钥硬编码风险。",
-        "<b>交付即可复跑</b>：每个项目自动附带 <code>self-test.sh</code>，验收人员一条命令即可复现全部结果。"
-      ],
-      visual:
-        '<div class="cf-ui-card">' +
-          '<div class="cf-ui-top"><span class="cf-ui-dot"></span><b>发布前四层自动化完成门</b><span class="cf-ui-pill">全部绿灯</span></div>' +
-          '<div class="cf-log-box">' +
-            '<div><span class="c-ok">✓ [Layer 1 · Unit]</span>       Vitest / JUnit 38/38 passed · coverage 91.4%</div>' +
-            '<div><span class="c-ok">✓ [Layer 2 · API]</span>        Pytest 10/10 幂等与权限越权断言通过</div>' +
-            '<div><span class="c-ok">✓ [Layer 3 · E2E UI]</span>     Playwright 14/14 桌面/移动双视口 0 报错</div>' +
-            '<div><span class="c-ok">✓ [Layer 4 · Security]</span>   Rex OWASP 审计：0 Critical · 0 High</div>' +
-          '</div>' +
-          '<div class="cf-ui-row"><div class="cf-ui-r1"><b>归档证据包</b><span class="cf-tag-mint">可一键下载复核</span></div><div class="cf-ui-r2"><span>self-test.sh · security-audit.md · e2e-screenshots/</span></div></div>' +
-        '</div>'
+    engine: {
+      src: "/assets/shots/desktop/engine.jpg",
+      label: "AI 模型引擎 · 线上 API Key × 本机 CLI 双引擎",
+      caption: "实机截图：填 DeepSeek / 智谱 GLM / 通义千问 / Kimi / Claude API Key 免装 CLI 直跑，密钥仅本地加密留存。"
     },
-    collab: {
-      badge: "05 · 桌面 ⇄ Web 实时转交 + 企微/禅道生态",
-      title: "不是孤立的单机工具，而是与全团队实时打通的交付中枢",
-      desc: "桌面客户端与 Web 端共用同一套协同后端。你在本机跑完开发，一键转交测试或架构师；外部工单和群消息自动双向串联。",
-      list: [
-        "<b>一键转交下一位成员</b>：转交时完整附带需求文档、对话上下文、代码分支与交付产物链接。",
-        "<b>交付产物云端归档与在线预览</b>：<code>delivery-report.md</code>、日志与脚本上传至工单，浏览器免下载直阅。",
-        "<b>禅道 / TAPD / 企微 / 钉钉 / 飞书打通</b>：工单自动流入流水线，进度与交付报告自动推送群卡片。"
-      ],
-      visual:
-        '<div class="cf-ui-card">' +
-          '<div class="cf-ui-top"><span class="cf-ui-dot"></span><b>团队协同转交 &amp; 外部集成状态</b><span class="cf-ui-pill">云端实时同步</span></div>' +
-          '<div class="cf-ui-rows">' +
-            '<div class="cf-ui-row is-hi"><div class="cf-ui-r1"><b>桌面端 → 转交成员（Nora · 代码评审）</b><span class="cf-tag-mint">上下文已同步</span></div><div class="cf-ui-r2"><span>同事用桌面端或 Web 浏览器打开均看到同一条工单与产物</span></div></div>' +
-            '<div class="cf-ui-row"><div class="cf-ui-r1"><b>禅道 / TAPD 双向工单同步</b><span class="cf-tag-blue">已绑定产品</span></div><div class="cf-ui-r2"><span>自动拉取需求/缺陷 · 交付分支与报告幂等回写源头</span></div></div>' +
-            '<div class="cf-ui-row"><div class="cf-ui-r1"><b>企业微信 / 钉钉 / 飞书消息卡片</b><span class="cf-tag-slate">Webhook 就绪</span></div><div class="cf-ui-r2"><span>待澄清提醒 · 完成门绿灯播报 · 异常卡顿即时通知</span></div></div>' +
-          '</div>' +
-        '</div>'
+    handoff: {
+      src: "/assets/shots/desktop/handoff.jpg",
+      label: "协作交接 · 一键转交给下一个人或数字员工",
+      caption: "实机截图：做到一半随时把需求上下文、代码分支与交付报告转交给团队成员、数字员工或交付编队。"
     }
   };
 
-  var studioTabs = Array.prototype.slice.call(document.querySelectorAll("[data-studio]"));
-  function activateStudio(key) {
-    var d = STUDIO_DATA[key];
-    if (!d) return;
-    studioTabs.forEach(function (t) {
-      var on = t.getAttribute("data-studio") === key;
-      t.classList.toggle("is-active", on);
-      t.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    var setHtml = function (id, html) {
-      var el = document.getElementById(id);
-      if (el) el.innerHTML = html;
-    };
-    var setText = function (id, txt) {
-      var el = document.getElementById(id);
-      if (el) el.textContent = txt;
-    };
-    setText("stBadge", d.badge);
-    setText("stTitle", d.title);
-    setText("stDesc", d.desc);
-    setHtml("stList", d.list.map(function (item) { return "<li>" + item + "</li>"; }).join(""));
-    setHtml("stVisual", d.visual);
+  var heroImg = document.getElementById("cfHeroImg");
+  var heroViewLabel = document.getElementById("cfHeroViewLabel");
+  var heroCaption = document.getElementById("cfHeroCaption");
+  var heroTabs = Array.prototype.slice.call(document.querySelectorAll("[data-hero-shot]"));
+
+  function swapImage(imgEl, nextSrc, nextAlt) {
+    if (!imgEl || imgEl.getAttribute("src") === nextSrc) return;
+    imgEl.classList.add("is-swapping");
+    setTimeout(function () {
+      imgEl.onload = function () { imgEl.classList.remove("is-swapping"); };
+      imgEl.setAttribute("src", nextSrc);
+      if (nextAlt) imgEl.setAttribute("alt", nextAlt);
+      imgEl.setAttribute("data-lightbox-src", nextSrc);
+      if (imgEl.complete) imgEl.classList.remove("is-swapping");
+      setTimeout(function () { imgEl.classList.remove("is-swapping"); }, 90);
+    }, 65);
   }
 
-  studioTabs.forEach(function (tab, idx) {
-    tab.addEventListener("click", function () {
-      activateStudio(tab.getAttribute("data-studio"));
-    });
-    tab.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        e.preventDefault();
-        var next = (idx + (e.key === "ArrowRight" ? 1 : studioTabs.length - 1)) % studioTabs.length;
-        studioTabs[next].focus();
-        activateStudio(studioTabs[next].getAttribute("data-studio"));
-      }
+  heroTabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-hero-shot");
+      var s = HERO_SHOTS[key];
+      if (!s) return;
+      heroTabs.forEach(function (t) {
+        var on = t === btn;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      swapImage(heroImg, s.src, "CodeFlow 桌面客户端实机截图：" + s.label);
+      if (heroViewLabel) heroViewLabel.textContent = s.label;
+      if (heroCaption) heroCaption.textContent = s.caption;
     });
   });
 
-  // ── 4. Public Beta Desktop Client Download Modal ──
+  // ── 3. Apifox-Style 5 Interactive Alternating Feature Stories ──
+  var STORIES = {
+    projects: [
+      {
+        title: "项目与需求树状视图，独立本地目录不串台",
+        desc: "每个项目绑定独立本地代码目录与云端工作空间，一条需求自带标题、描述、起止排期与附件文档，多项目并行井井有条。",
+        img: "/assets/shots/desktop/projects.jpg",
+        bar: "CodeFlow · 我的项目与需求总览",
+        badge: "实机界面 · 多项目与需求排期树"
+      },
+      {
+        title: "开工前结构化选择题澄清，拒绝盲猜返工",
+        desc: "派发需求后，Alex 先通读代码库并提出精准边界选择题；点选拍板即自动落盘 spec.md，对齐验收标准再写第一行代码。",
+        img: "/assets/shots/desktop/workbench.jpg",
+        bar: "CodeFlow · 结构化需求反问与澄清卡片",
+        badge: "实机界面 · Alex 开工前反问拍板"
+      },
+      {
+        title: "PRD 文档、报错截图与设计稿直接拖入对话框",
+        desc: "无需反复转述文字。把产品文档、接口规范或页面截图直接拖进需求对话，数字员工基于原文直接拆解任务与实现细节。",
+        img: "/assets/shots/desktop/workbench.jpg",
+        bar: "CodeFlow · 对话框附件直读与上下文续接",
+        badge: "实机界面 · 附件与完整上下文沉淀"
+      },
+      {
+        title: "一键导入已有本地仓库，存量项目立刻接入",
+        desc: "支持直接导入已有 Git 仓库目录，自动识别技术栈与目录结构，无论是从零新建还是迭代老项目都能直接开工。",
+        img: "/assets/shots/desktop/projects.jpg",
+        bar: "CodeFlow · 导入本地目录快速立项",
+        badge: "实机界面 · 支持存量代码库无缝导入"
+      }
+    ],
+    agents: [
+      {
+        title: "内置 10 位专业编程数字员工，各司其职",
+        desc: "覆盖全栈架构（Alex）、前端（Lin）、后端（Vera）、排障（Kael）、评审（Nora）、QA（Mina）、安全（Rex）、运维（Owen）、数据库（Sora）与移动端（Toby）。",
+        img: "/assets/shots/desktop/agents.jpg",
+        bar: "CodeFlow · 10 位内置编程数字员工",
+        badge: "实机界面 · 10 位专业角色一键派活"
+      },
+      {
+        title: "6 步交付流水线自动接力，右侧进度全程透明",
+        desc: "从需求澄清、前后端开发、分层测试验收、交叉评审、OWASP 安全审计到打包归档，每一步挂载对应规范并实时展示通过状态。",
+        img: "/assets/shots/desktop/workbench.jpg",
+        bar: "CodeFlow · 右侧可自定义 6 步交付流水线",
+        badge: "实机界面 · 6 步自动推进与真实产物验收"
+      },
+      {
+        title: "支持自定义步骤与小队编队，适配不同研发场景",
+        desc: "新功能用「全栈 6 步交付小队」，线上急修切「缺陷止血专项小队」；也可按团队流程自由增删步骤顺序与审核门槛。",
+        img: "/assets/shots/desktop/agents.jpg",
+        bar: "CodeFlow · 编队阵型与自定义交付步骤",
+        badge: "实机界面 · 灵活配置团队专属小队"
+      },
+      {
+        title: "分层测试与安全完成门，用真实命令输出说话",
+        desc: "单元测试、接口契约测试、Playwright 真浏览器回归与安全审计全绿后才归档，拒绝 AI 口头宣称「应该没问题」。",
+        img: "/assets/shots/desktop/workbench.jpg",
+        bar: "CodeFlow · Mina 分层测试与安全门禁报告",
+        badge: "实机界面 · 62/62 实测绿灯 + 4 份产物"
+      }
+    ],
+    skills: [
+      {
+        title: "16 项工业级内置 Skills，累计 1,014 行可执行规范",
+        desc: "按澄清规划、编码设计、调试质检、评审归档四阶段组织，把资深架构师的工程铁律沉淀为每次交付自动生效的标准能力。",
+        img: "/assets/shots/desktop/skills-grid.jpg",
+        bar: "CodeFlow · 16 项工业级工程 Skills 技能库",
+        badge: "实机界面 · 16/16 启用，支持按阶段筛选"
+      },
+      {
+        title: "内置 SKILL.md 实时规范编辑器，改完即刻生效",
+        desc: "点击任意技能卡片即可阅读与编辑完整 Markdown 规范全文，把团队的代码风格、接口约定与禁区直接注入数字员工。",
+        img: "/assets/shots/desktop/skills-editor.jpg",
+        bar: "CodeFlow · SKILL.md 实时规范查看与编辑",
+        badge: "实机界面 · Markdown 规范在线精修"
+      },
+      {
+        title: "支持社区技能市场与自定义技能一键导入",
+        desc: "可一键浏览与导入社区精选技能包，或把团队自研技能以标准 SKILL.md 格式纳入统一管理。",
+        img: "/assets/shots/desktop/skills-grid.jpg",
+        bar: "CodeFlow · Skill 市场与在线导入",
+        badge: "实机界面 · 持续扩展团队工程资产"
+      },
+      {
+        title: "一键同步写入本机 CLI，线上 API 与 CLI 双端共享",
+        desc: "所有启用的 Skills 自动注入线上 API 对话流，同时支持一键导出到本机各款编码 CLI 的 skills 目录，一处维护处处生效。",
+        img: "/assets/shots/desktop/skills-editor.jpg",
+        bar: "CodeFlow · 线上 API 与本机 CLI 同步生效",
+        badge: "实机界面 · 自动注入多数字员工执行流"
+      }
+    ],
+    engine: [
+      {
+        title: "填线上 API Key 免装 CLI，30 秒直接写代码跑测试",
+        desc: "无需在终端折腾命令行工具。填入 DeepSeek、智谱 GLM、通义千问、Kimi、MiniMax、硅基流动、Claude 或 OpenAI Key 即可开工。",
+        img: "/assets/shots/desktop/engine.jpg",
+        bar: "CodeFlow · 线上 API Key 免装 CLI 直连",
+        badge: "实机界面 · 8 大主流模型与自定义网关"
+      },
+      {
+        title: "自带 API Key 零 Token 加价，账单完全透明",
+        desc: "模型请求由你本机直连所选模型厂商，不经过中间二次计费，平台不赚取任何 Token 差价。",
+        img: "/assets/shots/desktop/engine.jpg",
+        bar: "CodeFlow · 直连模型厂商，零加价",
+        badge: "实机界面 · 支持多组 Key 一键切换"
+      },
+      {
+        title: "自动扫描 9 款国产/国际本机编码 CLI 统一编排",
+        desc: "已装 Claude Code、Codex CLI、DeepSeek Harness、ZCode CLI、Gemini CLI、Qoder CLI 等工具？启动自动识别并支持按步骤灵活调度。",
+        img: "/assets/shots/desktop/engine.jpg",
+        bar: "CodeFlow · 线上 API 与本机 CLI 自由切换",
+        badge: "实机界面 · 双引擎按需随时切换"
+      },
+      {
+        title: "源码不离本机，API Key 通过系统钥匙串加密保存",
+        desc: "代码读写与测试执行均在本地沙箱完成，敏感 API Key 仅加密落盘本机，绝不上传至第三方服务器。",
+        img: "/assets/shots/desktop/engine.jpg",
+        bar: "CodeFlow · 本地加密存储，保障研发安全",
+        badge: "实机界面 · 仅本地加密保存，不上传服务器"
+      }
+    ],
+    handoff: [
+      {
+        title: "做到一半一键「转交下一个人」，上下文完整交接",
+        desc: "支持将当前需求无缝移交给团队成员、指定编程数字员工或交付编队，同时选定下一步流转阶段并附交接备注。",
+        img: "/assets/shots/desktop/handoff.jpg",
+        bar: "CodeFlow · 转交给下一个人 / 协作交接",
+        badge: "实机界面 · 成员 / 数字员工 / 编队三类转交"
+      },
+      {
+        title: "桌面客户端与 Web 端实时共享同一套协同后端",
+        desc: "在桌面端创建的项目、需求排期、澄清结论与交付产物实时同步；同事无论在桌面端还是浏览器打开都能立刻接手。",
+        img: "/assets/shots/desktop/workbench.jpg",
+        bar: "CodeFlow · 产物归档与双端实时同步",
+        badge: "实机界面 · 4 份真实产物云端归档可预览"
+      },
+      {
+        title: "原生打通禅道 / TAPD 工单与企微 / 钉钉 / 飞书",
+        desc: "外部需求与缺陷自动同步进桌面工作台，交付完成后自动推送群消息卡片并将分支与验收报告幂等回写源头工单。",
+        img: "/assets/shots/desktop/handoff.jpg",
+        bar: "CodeFlow · 全链路协作时间线留痕",
+        badge: "实机界面 · 每一次转交与交付均可追溯"
+      }
+    ]
+  };
+
+  Object.keys(STORIES).forEach(function (storyKey) {
+    var container = document.querySelector('[data-acc="' + storyKey + '"]');
+    var imgEl = document.querySelector('[data-story-img="' + storyKey + '"]');
+    var barEl = document.querySelector('[data-story-bar="' + storyKey + '"]');
+    var badgeEl = document.querySelector('[data-story-badge="' + storyKey + '"]');
+    var items = STORIES[storyKey];
+    if (!container || !items) return;
+
+    container.innerHTML = items.map(function (it, idx) {
+      return (
+        '<div class="cf-acc-item' + (idx === 0 ? " is-active" : "") + '" data-acc-idx="' + idx + '">' +
+          '<button type="button" class="cf-acc-btn" aria-expanded="' + (idx === 0 ? "true" : "false") + '">' +
+            '<span class="cf-acc-ico">✓</span>' +
+            '<span>' + it.title + '</span>' +
+          '</button>' +
+          '<div class="cf-acc-body"><div class="cf-acc-inner"><p>' + it.desc + '</p></div></div>' +
+        '</div>'
+      );
+    }).join("");
+
+    var nodes = Array.prototype.slice.call(container.querySelectorAll(".cf-acc-item"));
+    nodes.forEach(function (node, idx) {
+      var btn = node.querySelector(".cf-acc-btn");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        nodes.forEach(function (n, j) {
+          var on = j === idx;
+          n.classList.toggle("is-active", on);
+          var b = n.querySelector(".cf-acc-btn");
+          if (b) b.setAttribute("aria-expanded", on ? "true" : "false");
+        });
+        var it = items[idx];
+        swapImage(imgEl, it.img, it.bar);
+        if (barEl) barEl.textContent = it.bar;
+        if (badgeEl) badgeEl.textContent = it.badge;
+      });
+    });
+  });
+
+  // ── 4. Smooth Scroll-Driven Motion (3D Hero Un-tilt + Reading Progress + Story Parallax + Reveals) ──
+  var scrollBar = document.getElementById("cfScrollBar");
+  var heroWb = document.getElementById("cfWorkbench");
+  var parallaxFrames = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+
+  if (!REDUCE_MOTION) {
+    // IntersectionObserver staggered scroll reveals
+    if ("IntersectionObserver" in window) {
+      document.documentElement.classList.add("cf-has-io");
+      var revEls = Array.prototype.slice.call(document.querySelectorAll(".cf-reveal"));
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+      revEls.forEach(function (el) { io.observe(el); });
+    }
+
+    var ticking = false;
+    function onScrollFrame() {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+      // Reading progress hairline
+      if (scrollBar) {
+        var prog = Math.max(0, Math.min(1, y / docH));
+        scrollBar.style.transform = "scaleX(" + prog.toFixed(4) + ")";
+        scrollBar.classList.toggle("is-active", y > 24);
+      }
+
+      // Hero 3D tilt-to-flat kinematics (desktop >= 781px)
+      if (heroWb && window.innerWidth > 780) {
+        var hp = Math.max(0, Math.min(1, y / 420));
+        var tilt = (3.6 * (1 - hp)).toFixed(2) + "deg";
+        var scale = (0.974 + 0.026 * hp).toFixed(4);
+        heroWb.style.setProperty("--cf-hero-tilt", tilt);
+        heroWb.style.setProperty("--cf-hero-scale", scale);
+      }
+
+      // Subtle vertical parallax on framed Desktop Client story screenshots
+      if (window.innerWidth > 1060) {
+        var vh = window.innerHeight || 900;
+        parallaxFrames.forEach(function (frame) {
+          var rect = frame.getBoundingClientRect();
+          if (rect.bottom < -60 || rect.top > vh + 60) return;
+          var center = (rect.top + rect.height * 0.5) / vh - 0.5;
+          var offset = Math.max(-14, Math.min(14, center * 24));
+          frame.style.setProperty("--cf-py", offset.toFixed(1) + "px");
+        });
+      }
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(onScrollFrame);
+      }
+    }, { passive: true });
+    onScrollFrame();
+  }
+
+  // ── 5. Full-Screen Real Screenshot Lightbox ──
+  var lbMask = null;
+  function openLightbox(src, title) {
+    if (!src) return;
+    if (!lbMask) {
+      lbMask = document.createElement("div");
+      lbMask.className = "cf-modal-mask";
+      lbMask.id = "cfShotLightbox";
+      lbMask.hidden = true;
+      lbMask.setAttribute("role", "dialog");
+      lbMask.setAttribute("aria-modal", "true");
+      lbMask.innerHTML =
+        '<div class="cf-lightbox">' +
+          '<div class="cf-lb-bar"><span id="cfLbTitle">CodeFlow 桌面客户端实机截图</span><button type="button" class="cf-modal-close" id="cfLbClose" aria-label="关闭大图预览">×</button></div>' +
+          '<div class="cf-lb-body"><img id="cfLbImg" src="" alt="CodeFlow 桌面客户端高清放大图"></div>' +
+        '</div>';
+      document.body.appendChild(lbMask);
+      lbMask.addEventListener("click", function (e) { if (e.target === lbMask) closeLightbox(); });
+      document.getElementById("cfLbClose").addEventListener("click", closeLightbox);
+    }
+    var img = document.getElementById("cfLbImg");
+    var t = document.getElementById("cfLbTitle");
+    if (img) img.setAttribute("src", src);
+    if (t) t.textContent = title || "CodeFlow 桌面客户端实机截图";
+    lbMask.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (!lbMask || lbMask.hidden) return;
+    lbMask.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  var heroZoomBtn = document.getElementById("cfHeroZoomBtn");
+  if (heroZoomBtn) {
+    heroZoomBtn.addEventListener("click", function () {
+      openLightbox(heroImg ? heroImg.getAttribute("src") : "", heroViewLabel ? heroViewLabel.textContent : "");
+    });
+  }
+  if (heroImg) {
+    heroImg.addEventListener("click", function () {
+      openLightbox(heroImg.getAttribute("src"), heroViewLabel ? heroViewLabel.textContent : "");
+    });
+  }
+  document.querySelectorAll("[data-story-img]").forEach(function (img) {
+    img.addEventListener("click", function () {
+      var k = img.getAttribute("data-story-img");
+      var bar = document.querySelector('[data-story-bar="' + k + '"]');
+      openLightbox(img.getAttribute("src"), bar ? bar.textContent : img.getAttribute("alt"));
+    });
+  });
+
+  // ── 6. Public Beta Desktop Client Download Modal ──
   var modal = null;
   var modalClose = null;
   var modalOsBtns = [];
@@ -483,7 +454,7 @@
         '</div>' +
         '<div class="cf-modal-box">' +
           '<div class="cf-pkg-row"><div><b id="cfDlPkgName">CodeFlow-Beta-arm64.dmg</b><small id="cfDlPkgReq">macOS 12.0+</small></div><span class="cf-tag-mint">公测免费</span></div>' +
-          '<div class="cf-modal-wx cf-modal-wx-main">' +
+          '<div class="cf-modal-wx">' +
             '<img src="/assets/wechat-qr.jpg" width="112" height="112" alt="微信扫码添加 cloud288 领取公测安装包" loading="lazy">' +
             '<div>' +
               '<b>扫码立即领取公测直装包</b>' +
@@ -568,10 +539,9 @@
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && modal && !modal.hidden) closeModal();
+    if (e.key === "Escape") {
+      if (lbMask && !lbMask.hidden) closeLightbox();
+      else if (modal && !modal.hidden) closeModal();
+    }
   });
-
-  // Initial synchronous hydration on DOMContentLoaded / defer
-  renderWorkbench();
-  activateStudio("projects");
 })();
