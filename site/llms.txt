@@ -1,7 +1,7 @@
 # CodeFlow · AI 软件交付工厂
 > CodeFlow：需求进、交付出——数字员工按 SDLC 流水线自动完成分析、开发、测试、验证与交接，人只做需求澄清与验收。开源协议 GPL-3.0（上游 CodeFlow Community），执行器 runtime 纯标准库、可独立部署。
 ## CodeFlow 主要页面
-- [CodeFlow](https://codeflow.com.cn/): 研发人最省心的 AI 交付工厂：一站式完成需求澄清、编码开发、代码评审、自动化测试、部署交付与持续运维。AI 小队按流水
+- [CodeFlow](https://codeflow.com.cn/): 面向研发团队的一体化 AI 交付桌面客户端：项目→需求→10 位数字员工 6 步接力、16 项工业级内置 Skills、
 - [产品特性](https://codeflow.com.cn/features.html): 小队与 流水线模板、需求澄清对话、6 种 Agent 客户端、任意 Anthropic 兼容模型、禅道/钉钉/飞书集成与
 - [真实交付](https://codeflow.com.cn/delivery.html): 一条缺陷工单 52 分钟变成修复分支的完整记录：需求拉取、派发执行、自建分支交付真实代码、交付备注幂等回写源头，失败如实
 - [交付案例](https://codeflow.com.cn/cases.html): CodeFlow 真实交付案例：50 分钟交付 Web 压测平台（QPS 15,127、错误率 0%）、20 分钟交付可

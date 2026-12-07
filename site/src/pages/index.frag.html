@@ -1,376 +1,341 @@
-<!-- ═══════ HERO：左文右图 ═══════ -->
-<div class="wrap">
-<section class="hero hero-center">
-    <div>
-      <h1>产研最省心的 AI 软件交付工厂</h1>
-      <p class="hero-sub">需求进，可验收的交付出：澄清、开发、测试、部署全自动完成，人只做确认</p>
-      <p class="lede">数字员工一站式：需求澄清 · 编码开发 · 代码评审 · 自动化测试 · 部署交付 · 持续运维。</p>
-            <div class="hero-cta">
-        <a class="cta-primary" href="#start">
-          <span>安装并开始使用</span>
-          <svg class="cta-arrow" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="/cases.html">看真实交付案例</a>
-        <a class="cta-source" href="#repo" data-repo-link="repo" target="_blank" rel="noopener" data-require-auth="源码与开源仓库">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 4-3 4 3 4M10.5 4l3 4-3 4"/></svg>
-          <span>获取源码</span>
-        </a>
+<section class="cf-hero" id="hero">
+  <div class="cf-hero-aura" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="cf-hero-head">
+      <div class="cf-release-pill">
+        <span class="cf-live-dot" aria-hidden="true"></span>
+        <span>Desktop v2.0 正式发布 · 支持 macOS 与 Windows · 与 Web 端同后端协同</span>
+      </div>
+      <h1 class="cf-h1">
+        <span class="cf-h1-brand">CodeFlow</span>
+        <span class="cf-h1-sub">需求进，软件出</span>
+      </h1>
+      <p class="cf-hero-desc">面向研发团队的桌面端 AI 软件交付工作台。以项目管需求、由 10 位数字员工 6 步接力完成澄清、编码、分层测试与安全审计，一键转交团队成员并同步到统一后端。</p>
+      <div class="cf-hero-actions">
+        <button type="button" class="cf-dl-pill" id="heroDownloadBtn" data-open-download="auto">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v8.5m0 0-3.5-3.5M9 11.5l3.5-3.5M3 14.5h12"/></svg>
+          <span>免费下载 CodeFlow</span>
+          <em class="cf-os-chip" id="heroOsChip">macOS · Apple Silicon</em>
+        </button>
+      </div>
+      <div class="cf-hero-links">
+        <a href="#download">选择系统版本</a><span>·</span>
+        <a href="#start">自部署 Web 同后端</a><span>·</span>
+        <a href="#demo-cinema">观看 3 分钟演示</a><span>·</span>
+        <a href="#repo" data-repo-link="repo" target="_blank" rel="noopener" data-require-auth="源码与开源仓库">GitHub 源码</a>
       </div>
     </div>
-    <div class="hero-art">
-      <svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img"
-     aria-label="散乱的需求便签经澄清、启动、开发、验证、评审、部署、测试、交付、运维九道环节，归位成一份打勾的交付清单"
-     style="width:100%;height:auto;display:block" id="hnSvg">
-        <line x1="28" y1="34" x2="838" y2="34" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="2 6"/>
-        <g id="hnChips" font-family="-apple-system,PingFang SC,sans-serif">
-          <g class="hn-chip" data-i="0">
-            <rect x="22" y="18" width="80" height="35" rx="17.5" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="62.0" y="41.4" text-anchor="middle" font-size="17.5" fill="var(--text-soft)">澄清</text>
-          </g>
-          <g class="hn-chip" data-i="1">
-            <rect x="114" y="18" width="80" height="35" rx="17.5" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="154.0" y="41.4" text-anchor="middle" font-size="17.5" fill="var(--text-soft)">启动</text>
-          </g>
-          <g class="hn-chip" data-i="2">
-            <rect x="206" y="18" width="80" height="35" rx="17.5" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="246.0" y="41.4" text-anchor="middle" font-size="17.5" fill="var(--text-soft)">开发</text>
-          </g>
-          <g class="hn-chip" data-i="3">
-            <rect x="298" y="18" width="80" height="35" rx="17.5" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="338.0" y="41.4" text-anchor="middle" font-size="17.5" fill="var(--text-soft)">验证</text>
-          </g>
-          <g class="hn-chip" data-i="4">
-            <rect x="390" y="18" width="80" height="35" rx="17.5" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="430.0" y="41.4" text-anchor="middle" font-size="17.5" fill="var(--text-soft)">评审</text>
-          </g>
-          <g class="hn-chip" data-i="5">
-            <rect x="482" y="18" width="80" height="35" rx="17.5" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="522.0" y="41.4" text-anchor="middle" font-size="17.5" fill="var(--text-soft)">部署</text>
-          </g>
-          <g class="hn-chip" data-i="6">
-            <rect x="574" y="18" width="80" height="35" rx="17.5" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="614.0" y="41.4" text-anchor="middle" font-size="17.5" fill="var(--text-soft)">测试</text>
-          </g>
-          <g class="hn-chip" data-i="7">
-            <rect x="666" y="18" width="80" height="35" rx="17.5" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="706.0" y="41.4" text-anchor="middle" font-size="17.5" fill="var(--text-soft)">交付</text>
-          </g>
-          <g class="hn-chip" data-i="8">
-            <rect x="758" y="18" width="80" height="35" rx="17.5" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
-            <text x="798.0" y="41.4" text-anchor="middle" font-size="17.5" fill="var(--text-soft)">运维</text>
-          </g>
-        </g>
-        <rect x="372" y="84" width="462" height="184" rx="10" fill="var(--surface2)" stroke="var(--border)" stroke-width="1"/>
-        <g id="hnRows" font-family="-apple-system,PingFang SC,sans-serif"><g id="hnRowsGen"></g>
-        </g>
-        <g id="hnNotes" font-family="-apple-system,PingFang SC,sans-serif">
-          <g class="hn-note" data-i="0" style="transform:translate(18px,96px) rotate(-9deg)">
-            <rect width="76" height="48" rx="5" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-            <text x="9" y="19" font-size="11" font-weight="600" fill="var(--text)">登录超时</text>
-            <rect x="9" y="27" width="44" height="2.8" rx="1.4" fill="var(--muted)" opacity=".4"/>
-            <rect x="9" y="36" width="32" height="2.8" rx="1.4" fill="var(--muted)" opacity=".4"/>
-          </g>
-          <g class="hn-note" data-i="1" style="transform:translate(110px,104px) rotate(7deg)">
-            <rect width="76" height="48" rx="5" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-            <text x="9" y="19" font-size="11" font-weight="600" fill="var(--text)">导出 Excel</text>
-            <rect x="9" y="27" width="44" height="2.8" rx="1.4" fill="var(--muted)" opacity=".4"/>
-            <rect x="9" y="36" width="32" height="2.8" rx="1.4" fill="var(--muted)" opacity=".4"/>
-          </g>
-          <g class="hn-note" data-i="2" style="transform:translate(26px,168px) rotate(12deg)">
-            <rect width="76" height="48" rx="5" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-            <text x="9" y="19" font-size="11" font-weight="600" fill="var(--text)">订单同步</text>
-            <rect x="9" y="27" width="44" height="2.8" rx="1.4" fill="var(--muted)" opacity=".4"/>
-            <rect x="9" y="36" width="32" height="2.8" rx="1.4" fill="var(--muted)" opacity=".4"/>
-          </g>
-          <g class="hn-note" data-i="3" style="transform:translate(118px,182px) rotate(-6deg)">
-            <rect width="76" height="48" rx="5" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-            <text x="9" y="19" font-size="11" font-weight="600" fill="var(--text)">批量导入</text>
-            <rect x="9" y="27" width="44" height="2.8" rx="1.4" fill="var(--muted)" opacity=".4"/>
-            <rect x="9" y="36" width="32" height="2.8" rx="1.4" fill="var(--muted)" opacity=".4"/>
-          </g>
-          <g class="hn-note" data-i="4" style="transform:translate(168px,88px) rotate(14deg)">
-            <rect width="76" height="48" rx="5" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-            <text x="9" y="19" font-size="11" font-weight="600" fill="var(--text)">权限校验</text>
-            <rect x="9" y="27" width="44" height="2.8" rx="1.4" fill="var(--muted)" opacity=".4"/>
-            <rect x="9" y="36" width="32" height="2.8" rx="1.4" fill="var(--muted)" opacity=".4"/>
-          </g>
-          <g class="hn-note" data-i="5" style="transform:translate(196px,178px) rotate(-11deg)">
-            <rect width="76" height="48" rx="5" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-            <text x="9" y="19" font-size="11" font-weight="600" fill="var(--text)">失败重试</text>
-            <rect x="9" y="27" width="44" height="2.8" rx="1.4" fill="var(--muted)" opacity=".4"/>
-            <rect x="9" y="36" width="32" height="2.8" rx="1.4" fill="var(--muted)" opacity=".4"/>
-          </g>
-        </g>
-      </svg>
+
+    <div class="cf-wb-stage">
+      <div class="cf-wb-glow" aria-hidden="true"></div>
+      <div class="cf-wb" id="cfWorkbench" role="region" aria-label="CodeFlow 桌面客户端交互式工作台预览">
+        <div class="cf-wb-bar">
+          <div class="cf-wb-lights" aria-hidden="true"><i class="l-red"></i><i class="l-amber"></i><i class="l-green"></i></div>
+          <div class="cf-wb-brand">
+            <img src="/assets/codeflow-logo.svg" width="16" height="16" alt="" aria-hidden="true">
+            <span>CODEFLOW</span>
+            <div class="cf-wb-mode" role="presentation"><span class="is-on">对话</span><span>平台</span></div>
+          </div>
+            <div class="cf-wb-status">
+            <span class="cf-wb-sync"><i aria-hidden="true"></i>server-v2 实时同步</span>
+            <span class="cf-wb-badge">10 位数字员工</span>
+          </div>
+        </div>
+        <div class="cf-wb-body">
+          <aside class="cf-wb-rail" aria-label="项目与需求列表">
+            <div class="cf-wb-nav">
+              <div class="cf-wb-nav-item is-active"><span>我的项目</span><em>6</em></div>
+              <div class="cf-wb-nav-item"><span>模型引擎</span><em class="mono">API·CLI</em></div>
+              <div class="cf-wb-nav-item"><span>技能库</span><em>16</em></div>
+            </div>
+            <div class="cf-wb-rail-hd">项目与需求（点击切换）</div>
+            <div class="cf-wb-projects" id="wbProjectList" role="tablist" aria-label="演示项目切换">
+              <button type="button" class="cf-wb-proj is-active" role="tab" aria-selected="true" data-wb-proj="ecom"><span class="cf-proj-ico ico-blue">跨</span><span class="cf-proj-meta"><b>跨境电商履约中心</b><small>#REQ-204 · 6 步交付中</small></span><i class="cf-dot dot-live"></i></button>
+              <button type="button" class="cf-wb-proj" role="tab" aria-selected="false" data-wb-proj="perf"><span class="cf-proj-ico ico-mint">压</span><span class="cf-proj-meta"><b>Web 压测平台 v2</b><small>#REQ-189 · 62/62 全绿</small></span><i class="cf-dot dot-ok"></i></button>
+              <button type="button" class="cf-wb-proj" role="tab" aria-selected="false" data-wb-proj="bug"><span class="cf-proj-ico ico-amber">修</span><span class="cf-proj-meta"><b>支付回调幂等缺陷</b><small>#BUG-412 · 已转交评审</small></span><i class="cf-dot dot-handoff"></i></button>
+            </div>
+            <div class="cf-wb-user">
+              <span class="cf-user-av">A</span>
+              <span class="cf-user-info"><b>Alan · 研发空间</b><small>桌面端 ⇄ Web 实时互通</small></span>
+            </div>
+          </aside>
+          <div class="cf-wb-main">
+            <div class="cf-wb-head">
+              <div class="cf-wb-title-row">
+                <span class="cf-req-code" id="wbReqCode">#REQ-204</span>
+                <h2 class="cf-wb-title" id="wbReqTitle">订单拆单与退款库存幂等回滚</h2>
+                <span class="cf-req-time" id="wbReqTime">排期 12/04 – 12/08</span>
+              </div>
+              <div class="cf-wb-tabs" id="wbViewTabs" role="tablist" aria-label="工作台视图切换">
+                <button type="button" class="cf-wb-tab is-active" role="tab" aria-selected="true" data-wb-view="pipeline">6 步接力</button>
+                <button type="button" class="cf-wb-tab" role="tab" aria-selected="false" data-wb-view="clarify">需求澄清</button>
+                <button type="button" class="cf-wb-tab" role="tab" aria-selected="false" data-wb-view="skills">16 项 Skills</button>
+                <button type="button" class="cf-wb-tab" role="tab" aria-selected="false" data-wb-view="deliver">交付验收</button>
+              </div>
+            </div>
+            <div class="cf-wb-steps" id="wbSteps" aria-label="6 步多数字员工流水线进度"></div>
+            <div class="cf-wb-canvas" id="wbCanvas"></div>
+          </div>
+          <aside class="cf-wb-insp" aria-label="数字员工与引擎状态">
+            <div class="cf-insp-block">
+              <div class="cf-insp-k">当前执行角色</div>
+              <div class="cf-insp-agent">
+                <span class="cf-ag-av" id="wbAgentAv">M</span>
+                <div><b id="wbAgentName">Mina · QA 自动化测试官</b><small id="wbAgentRole">单测 · 接口 · 真浏览器验收</small></div>
+              </div>
+            </div>
+            <div class="cf-insp-block">
+              <div class="cf-insp-k">执行引擎（零 Token 加价）</div>
+              <div class="cf-insp-kv"><span>通道</span><b id="wbEngineMode">DeepSeek + Claude CLI</b></div>
+              <div class="cf-insp-kv"><span>源码</span><b>本机工作区 · 不出内网</b></div>
+            </div>
+            <div class="cf-insp-block">
+              <div class="cf-insp-k">已挂载工业级 Skills</div>
+              <div class="cf-insp-tags" id="wbSkillTags"></div>
+            </div>
+            <div class="cf-insp-block cf-insp-sync">
+              <div class="cf-insp-k">协同交付产物</div>
+              <div class="cf-insp-file" id="wbArtifactFile"><code>delivery-report.md</code><span>已云端归档</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <p class="cf-wb-caption">交互提示：点击左侧项目、顶部视图标签或「一键转交」按钮，实时体验 CodeFlow 桌面客户端工作流。</p>
     </div>
+  </div>
 </section>
-</div>
+
+<section class="cf-metrics" aria-label="核心规格与能力数据">
+  <div class="wrap">
+    <div class="cf-metric-grid">
+      <div class="cf-metric"><div class="cf-metric-v">10<small>位</small></div><div class="cf-metric-t">内置专业数字员工</div><p>覆盖全栈架构、前后端、排障、评审、测试、安全与 DevOps。</p></div>
+      <div class="cf-metric"><div class="cf-metric-v">16<small>项</small></div><div class="cf-metric-t">工业级内置 Skills</div><p>1,000+ 行实战工程规范，支持实时编辑与 GitHub 技能市场一键导入。</p></div>
+      <div class="cf-metric"><div class="cf-metric-v">9 + 8</div><div class="cf-metric-t">本机 CLI × 线上 API 双引擎</div><p>9 款国产/国际本机编码 CLI + 8 家主流线上 API Key，零 Token 加价。</p></div>
+      <div class="cf-metric"><div class="cf-metric-v">GPL-3.0</div><div class="cf-metric-t">桌面与 Web 同后端开源</div><p>单机 4 核 4G 起私有化部署，源码、工单与交付产物全留自有环境。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cf-section cf-section-tint" id="capabilities">
+  <div class="wrap">
+    <div class="cf-sec-head cf-sec-head-center">
+      <div class="cf-kicker">一体化交付工作台</div>
+      <h2>把需求管理、AI 编排、测试门禁与团队协作，装进同一个客户端</h2>
+      <p>告别在聊天框、终端、文档和工单系统之间来回切换。从建项目到交付验收，所有上下文沉淀在同一条可追溯的工程链路里。</p>
+    </div>
+    <div class="cf-studio-tabs" id="studioTabs" role="tablist" aria-label="核心能力模块切换">
+      <button type="button" class="cf-studio-tab is-active" role="tab" aria-selected="true" data-studio="projects"><em>01</em>项目与需求管理</button>
+      <button type="button" class="cf-studio-tab" role="tab" aria-selected="false" data-studio="pipeline"><em>02</em>6 步数字员工接力</button>
+      <button type="button" class="cf-studio-tab" role="tab" aria-selected="false" data-studio="skills"><em>03</em>16 项 Skills 与市场</button>
+      <button type="button" class="cf-studio-tab" role="tab" aria-selected="false" data-studio="quality"><em>04</em>分层测试与安全门禁</button>
+      <button type="button" class="cf-studio-tab" role="tab" aria-selected="false" data-studio="collab"><em>05</em>同后端转交与生态打通</button>
+    </div>
+    <div class="cf-studio-card" id="studioPanel" role="tabpanel">
+      <div class="cf-studio-copy">
+        <span class="cf-studio-badge" id="stBadge">01 · 项目 → 需求 → 专属对话</span>
+        <h3 id="stTitle">不再是散乱聊天框，像专业研发工具一样管理每一条需求</h3>
+        <p id="stDesc">以项目为起点统一管理需求标题、详细描述、起止排期与文档附件。每一条需求自动绑定独立对话空间与本地工作目录，上下文永不串台。</p>
+        <ul class="cf-studio-list" id="stList"></ul>
+        <div class="cf-studio-cta">
+          <a href="#download" class="cf-inline-link">下载客户端亲自体验 →</a>
+          <a href="/features.html" class="cf-inline-link cf-link-muted">查看完整特性清单</a>
+        </div>
+      </div>
+      <div class="cf-studio-visual" id="stVisual"></div>
+    </div>
+  </div>
+</section>
+
+<section class="cf-dark-band" id="engines">
+  <div class="wrap">
+    <div class="cf-sec-head">
+      <div class="cf-kicker cf-kicker-dark">双引擎 × 同后端架构</div>
+      <h2>免装 CLI 开箱即用，也能调度你本机全部编程工具</h2>
+      <p>模型账单直走你自己的 API Key，平台零加价；源码与密钥留在本地，需求工单、自定义流水线和交付产物与 Web 端实时共享同一套 <code>server-v2</code> 后端。</p>
+    </div>
+    <div class="cf-eng-grid">
+      <div class="cf-eng-card">
+        <div class="cf-eng-top"><span class="cf-eng-tag tag-mint">模式 A · 零配置上手</span><span class="cf-eng-sub">OpenAI / Anthropic 协议</span></div>
+        <h3>线上 API Key 直连执行</h3>
+        <p>无需在终端折腾命令行安装，填入你的 API Key 即可直接在桌面端完成读写代码、跑测试与交付打包。</p>
+        <div class="cf-vendor-grid"><span>DeepSeek</span><span>智谱 GLM</span><span>通义千问</span><span>Kimi K2</span><span>MiniMax</span><span>硅基流动</span><span>Claude API</span><span>OpenAI</span></div>
+      </div>
+      <div class="cf-eng-card">
+        <div class="cf-eng-top"><span class="cf-eng-tag tag-blue">模式 B · 深度工程编排</span><span class="cf-eng-sub">9 款本机执行器自动扫描</span></div>
+        <h3>国产 / 国际本机编码 CLI 统一调度</h3>
+        <p>启动自动扫描本机已安装的编码 CLI 并支持镜像源一键安装。不同环节灵活切换最擅长的执行器，源码全程不离本机。</p>
+        <div class="cf-vendor-grid"><span>Claude Code</span><span>Codex CLI</span><span>DeepSeek Harness</span><span>ZCode CLI</span><span>Gemini CLI</span><span>Qoder CLI</span><span>Qoder CN</span><span>自定义端点</span></div>
+      </div>
+    </div>
+    <div class="cf-arch-box">
+      <div class="cf-arch-hd"><b>统一协同架构：桌面端负责极速本地执行，server-v2 负责团队共享与全链路留痕</b><span>桌面客户端 ⇄ Web 控制台 数据实时一致</span></div>
+      <img class="cf-arch-svg" src="/assets/arch-topology.svg" alt="CodeFlow 桌面客户端与统一后端 server-v2 及 Web 控制台协同架构图" width="1040" height="236" loading="lazy">
+    </div>
+  </div>
+</section>
 
 <link href="/assets/product-demo.css?v=20261116" rel="stylesheet">
-<div class="wrap">
-  <div id="product-demo" class="product-demo">
-    <div class="demo-actions">
-      <button type="button" class="demo-share-btn" id="demoShareBtn" aria-label="复制视频分享链接">🔗 分享视频</button>
-      <button type="button" class="demo-share-btn" id="demoManualBtn" aria-label="登录后下载用户操作手册" data-auth-manual data-manual-dl>📘 使用手册</button>
+<section class="cf-section" id="demo-cinema">
+  <div class="wrap">
+    <div class="cf-cinema-head">
+      <div><div class="cf-kicker">真实演示实录</div><h2>3 分钟看懂：一句话需求如何自动变成可验收系统</h2></div>
+      <p>全程真实录制，展示需求澄清、数字员工编码、自动化验证到交付报告归档的完整过程。</p>
     </div>
-    <a class="product-demo-preview" href="#product-demo-player"
-       aria-label="播放视频">
-      <img src="/assets/media/codeflow-demo-v2-cover.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-      <video class="product-demo-inline" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-      <span class="product-demo-play" aria-hidden="true">
-        <svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor"><path d="M6.5 3.8v12.4L16 10z"/></svg>
-      </span>
-    </a>
+    <div class="cf-cinema-frame">
+      <div id="product-demo" class="product-demo cf-product-demo">
+        <div class="demo-actions">
+          <button type="button" class="demo-share-btn" id="demoShareBtn" aria-label="复制视频分享链接">🔗 分享视频</button>
+          <button type="button" class="demo-share-btn" id="demoManualBtn" aria-label="登录后下载用户操作手册" data-auth-manual data-manual-dl>📘 使用手册</button>
+        </div>
+        <a class="product-demo-preview" href="#product-demo-player" aria-label="播放视频">
+          <img src="/assets/media/codeflow-demo-v2-cover.jpg" alt="CodeFlow 3 分钟全流程交付演示封面" width="960" height="540" loading="lazy" decoding="async">
+          <video class="product-demo-inline" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+          <span class="product-demo-play" aria-hidden="true"><svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor"><path d="M6.5 3.8v12.4L16 10z"/></svg></span>
+        </a>
+      </div>
+      <dialog id="product-demo-player" class="product-demo-player" aria-label="视频播放器">
+        <form method="dialog" class="product-demo-player-bar"><button type="submit" class="product-demo-close" aria-label="关闭播放器" autofocus>×</button></form>
+        <video controls playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture poster="/assets/media/codeflow-demo-v2-cover.jpg" oncontextmenu="return false"></video>
+      </dialog>
+    </div>
   </div>
-  <dialog id="product-demo-player" class="product-demo-player" aria-label="视频播放器">
-    <form method="dialog" class="product-demo-player-bar">
-      <button type="submit" class="product-demo-close" aria-label="关闭播放器" autofocus>×</button>
-    </form>
-    <video controls playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture
-           poster="/assets/media/codeflow-demo-v2-cover.jpg" oncontextmenu="return false"></video>
-  </dialog>
-</div>
+</section>
 <script src="/assets/product-demo.js?v=20261116" defer></script>
 
-<!-- ═══════ 能力矩阵：一个平台，覆盖研发交付全流程 ═══════ -->
-<div class="wrap">
-<section class="tight" id="capabilities">
-  <div class="sec-head">
-    <div class="sec-kicker">产品能力</div>
-    <h2 class="fs15">一个平台，覆盖从需求到运维的全流程</h2>
-    <p class="sub" style="margin-top:8px">把需求、澄清、开发、评审、测试、部署、交付与运维连成一条流水线，让交付过程可观测、可追溯、可复用。</p>
-  </div>
-  <div class="cap-grid">
-    <div class="cap-card">
-      <h3>需求澄清</h3>
-      <p>在工单里直接与 AI 对话，对齐验收标准后再开工。</p>
-      <div class="cap-tags"><span>工单内对话</span><span>MCP 实时读单</span><span>结论沉淀</span></div>
+<section class="cf-section cf-section-tint" id="cases-teaser">
+  <div class="wrap">
+    <div class="cf-head-split">
+      <div><div class="cf-kicker">真实交付案例</div><h2>每一组数字，都有源码、截图与验收报告可核验</h2></div>
+      <a href="/cases.html" class="cf-inline-link">查看全部案例与产物包 →</a>
     </div>
-    <div class="cap-card">
-      <h3>需求接入</h3>
-      <p>外部工单平台的需求与缺陷自动进入流水线。</p>
-      <div class="cap-tags"><span>禅道 Provider</span><span>自动拉取</span><span>状态双向映射</span></div>
-    </div>
-    <div class="cap-card">
-      <h3>编码开发</h3>
-      <p>运行器驱动 AI 客户端，按 流水线模板逐步写代码。</p>
-      <div class="cap-tags"><span>6 种客户端</span><span>任务包校验</span><span>断点续跑</span></div>
-    </div>
-    <div class="cap-card">
-      <h3>代码评审</h3>
-      <p>多角色小队自动接棒，评审不通过按预算返工。</p>
-      <div class="cap-tags"><span>双人小队</span><span>证据引用</span><span>版本审核</span></div>
-    </div>
-    <div class="cap-card">
-      <h3>自动化测试</h3>
-      <p>完成门自动校验，自测脚本与单测一并产出。</p>
-      <div class="cap-tags"><span>完成门</span><span>自测脚本</span><span>失败重试</span></div>
-    </div>
-    <div class="cap-card">
-      <h3>部署交付</h3>
-      <p>产物、启动脚本与交付报告一并归档到工单。</p>
-      <div class="cap-tags"><span>可运行产物</span><span>启动/停止脚本</span><span>只读分享</span></div>
-    </div>
-    <div class="cap-card">
-      <h3>过程可观测</h3>
-      <p>干到哪、卡在哪、为什么卡，面板上直接看。</p>
-      <div class="cap-tags"><span>派发进度</span><span>排队原因</span><span>执行日志</span></div>
-    </div>
-    <div class="cap-card">
-      <h3>持续运维</h3>
-      <p>交付后继续监控，告警可沉淀为新的缺陷工单。</p>
-      <div class="cap-tags"><span>告警接入</span><span>缺陷回流</span><span>闭环迭代</span></div>
+    <div class="cf-case-grid">
+      <a class="cf-case-card" href="/cases.html">
+        <div class="cf-case-top"><span class="cf-case-cat">交易系统</span><span class="cf-case-time">20 分钟交付</span></div>
+        <div class="cf-case-kpi">全链路<small>下单→发货</small></div>
+        <h3>可下单也能发货的完整商城</h3>
+        <p>浏览、加购、下单扣库存与后台发货管理，订单与库存事务整体回滚，附带一键启动脚本与验收报告。</p>
+        <span class="cf-case-more">查看源码与截图 →</span>
+      </a>
+      <a class="cf-case-card" href="/cases.html">
+        <div class="cf-case-top"><span class="cf-case-cat">性能压测工具</span><span class="cf-case-time">50 分钟交付</span></div>
+        <div class="cf-case-kpi">15,127<small>QPS · 0% 错误</small></div>
+        <h3>一个能压测自己的 Web 压测平台</h3>
+        <p>真实压测数据 151,277 请求、QPS 15,127、P95 延迟 1.43ms、错误率 0%，内置可视化报表与任务调度。</p>
+        <span class="cf-case-more">查看压测实录 →</span>
+      </a>
+      <a class="cf-case-card" href="/cases.html">
+        <div class="cf-case-top"><span class="cf-case-cat">工单缺陷闭环</span><span class="cf-case-time">52 分钟修复</span></div>
+        <div class="cf-case-kpi">1 → 3<small>服务 + 3 测试类</small></div>
+        <h3>一条缺陷工单变成可合并修复分支</h3>
+        <p>自动拉取禅道缺陷、独立拉分支修改服务类并补齐 3 个测试类，交付报告幂等回写源头工单，失败如实留痕。</p>
+        <span class="cf-case-more">查看闭环复盘 →</span>
+      </a>
     </div>
   </div>
 </section>
-</div>
 
-<!-- ═══════ 解决什么问题 ═══════ -->
-<div class="wrap">
-<section class="tight" id="problems">
-  <div class="sec-head">
-    <div class="sec-kicker">解决什么问题</div>
-    <h2 class="fs15">研发团队的四个日常难题，各有一条解法</h2>
-  </div>
-  <div class="step-grid">
-    <div class="step-card">
-      <h3 class="mt0" class="mt0">开发人力不够用</h3>
-      <p>需求积压、排期靠抢，改个按钮也要等两周。数字员工并行接单，工单进来就开工。</p>
+<section class="cf-section" id="download">
+  <div class="wrap">
+    <div class="cf-sec-head cf-sec-head-center">
+      <div class="cf-kicker">获取 CodeFlow</div>
+      <h2>下载桌面客户端，3 分钟开启你的第一条自动交付流水线</h2>
+      <p>个人开发者开箱直连自有 API Key 即可体验；研发团队可随时连接私有化 <code>server-v2</code> 后端实现多人协作。</p>
     </div>
-    <div class="step-card">
-      <h3 class="mt0" class="mt0">需求流转太慢</h3>
-      <p>一个文案改动也要拉会、排期、验收、再回写。工单直接进流水线，结论自动回写源头。</p>
+    <div class="cf-dl-grid">
+      <div class="cf-dl-card" data-os-card="mac-arm">
+        <div class="cf-dl-os-row"><span class="cf-os-badge">macOS · ARM64</span><span class="cf-dl-rec" hidden>推荐当前系统</span></div>
+        <h3>macOS · Apple Silicon</h3>
+        <p>适配 M1 / M2 / M3 / M4 芯片，原生 ARM64 性能与超低内存占用。</p>
+        <div class="cf-dl-meta">v2.0.0 · macOS 12+ · .dmg</div>
+        <button type="button" class="cf-dl-btn" data-open-download="mac-arm">获取 macOS ARM64 版</button>
+      </div>
+      <div class="cf-dl-card" data-os-card="mac-intel">
+        <div class="cf-dl-os-row"><span class="cf-os-badge">macOS · x64</span><span class="cf-dl-rec" hidden>推荐当前系统</span></div>
+        <h3>macOS · Intel 芯片</h3>
+        <p>兼容 Intel x64 架构 Mac，完整支持 9 款本机 CLI 扫描与线上 API 双引擎。</p>
+        <div class="cf-dl-meta">v2.0.0 · macOS 12+ · .dmg</div>
+        <button type="button" class="cf-dl-btn cf-dl-btn-ghost" data-open-download="mac-intel">获取 macOS Intel 版</button>
+      </div>
+      <div class="cf-dl-card" data-os-card="win-x64">
+        <div class="cf-dl-os-row"><span class="cf-os-badge">Windows · x64</span><span class="cf-dl-rec" hidden>推荐当前系统</span></div>
+        <h3>Windows · 64 位</h3>
+        <p>适配 Windows 10 / 11，支持 PowerShell 与 WSL2 编码环境无缝衔接。</p>
+        <div class="cf-dl-meta">v2.0.0 · Win 10/11 x64 · .exe</div>
+        <button type="button" class="cf-dl-btn cf-dl-btn-ghost" data-open-download="win-x64">获取 Windows x64 版</button>
+      </div>
     </div>
-    <div class="step-card">
-      <h3 class="mt0" class="mt0">项目多了顾不过来</h3>
-      <p>多项目并行时任务接棒靠人盯。小队按流水线自动接棒，失败留痕、按预算重试。</p>
-    </div>
-    <div class="step-card">
-      <h3 class="mt0" class="mt0">工具和账单被锁死</h3>
-      <p>执行通道、模型额度绑死在一家。6 种客户端可插拔，模型自带 API key，账单走自己的。</p>
-    </div>
-  </div>
-  <div class="industry-row">
-    <span class="industry-label">适用行业</span>
-    <span class="tag">软件与互联网</span>
-    <span class="tag">电商零售</span>
-    <span class="tag">金融科技</span>
-    <span class="tag">企业服务 SaaS</span>
-    <span class="tag">教育培训</span>
-    <span class="tag">传统行业数字化</span>
-    <span class="industry-note">凡是需要写代码、改代码的研发场景都适用</span>
-  </div>
-</section>
-</div>
 
-<!-- ═══════ 核心特性 ═══════ -->
-<div class="wrap">
-<section class="tight" id="features-core">
-  <div class="sec-head">
-    <div class="sec-kicker">核心特性</div>
-    <h2 class="fs15">围绕「效率、质量、可追溯、可扩展」构建</h2>
-  </div>
-  <div class="step-grid">
-    <div class="step-card">
-      <h3 class="mt0" class="mt0">AI 驱动的交付生产力</h3>
-      <p>从需求澄清到代码交付，让「生成」成为默认：AI 小队接单、按流水线推进、产出可运行代码。</p>
-    </div>
-    <div class="step-card">
-      <h3 class="mt0" class="mt0">全链路可观测</h3>
-      <p>每次派发都有独立执行记录：步骤耗时、失败原因、产物下载——不用问「活干到哪了」。</p>
-    </div>
-    <div class="step-card">
-      <h3 class="mt0" class="mt0">开放接入，不锁模型</h3>
-      <p>6 种 Agent 客户端，任意 Anthropic 兼容端点；工单平台按 Provider 抽象扩展，不绑定单一厂商。</p>
-    </div>
-    <div class="step-card">
-      <h3 class="mt0" class="mt0">可私有化，可审计</h3>
-      <p>开源协议 GPL-3.0，单机 4 核 4G 起；数据与代码留在你自己的环境里。</p>
+    <div class="cf-selfhost" id="start">
+      <div class="cf-selfhost-hd">
+        <div><span class="cf-selfhost-k">团队协作 · 私有化同后端部署</span><h3>4 核 4G 单机起全栈，桌面端与 Web 端共享同一套服务</h3></div>
+        <a class="btn btn-ghost btn-sm" href="/deploy.html" data-require-auth="自部署指南与安装脚本">查看完整部署文档 →</a>
+      </div>
+      <div class="cf-sh-steps">
+        <div class="cf-sh-step">
+          <div class="cf-sh-n">01</div><b>启动统一协同后端</b>
+          <p>克隆开源仓库并构建启动，单容器内置数据库，数据全程不出内网。</p>
+          <code class="barecode">git clone <a class="repo-lock" href="#" target="_blank" rel="noopener" data-repo-link="repo" data-require-auth="源码与开源仓库" title="登录后查看源码仓库"><span class="repo-mask" data-repo-text="host">github.com/▮▮▮/▮▮▮▮▮▮▮</span></a> &amp;&amp; cd CodeFlow/platform
+bash build.sh &amp;&amp; bash bootstrap.sh</code>
+        </div>
+        <div class="cf-sh-step">
+          <div class="cf-sh-n">02</div><b>创建团队组织与管理员</b>
+          <p>打开注册页初始化首个组织账号，Web 端与桌面端通用登录。</p>
+          <code class="barecode">http://localhost:7001/register</code>
+        </div>
+        <div class="cf-sh-step">
+          <div class="cf-sh-n">03</div><b>登录桌面端或接入执行器</b>
+          <p>桌面端自动连接默认后端或填入私有地址；也可单独注册服务器执行器。</p>
+          <code class="barecode">python scripts/register_executor.py --agent-id 10001 --workspace-id 10000 --out runtime.env --provider claude</code>
+        </div>
+        <div class="cf-sh-step">
+          <div class="cf-sh-n">04</div><b>派发首条需求并随时转交</b>
+          <p>在客户端新建项目与需求，选择数字员工开工，产物自动归档并支持转交成员。</p>
+          <div class="cf-sh-foot"><a href="#repo" data-repo-link="repo" target="_blank" rel="noopener" data-require-auth="源码与开源仓库">获取当前开源源码 →</a></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-</div>
 
-<!-- ═══════ 四步快速开始（2×2 等高步骤卡） ═══════ -->
-<div class="wrap">
-<section class="tight" id="start">
-  <div class="head-row">
-    <div>
-      <div class="sec-kicker">从安装到第一次交付</div>
-      <h2 class="fs15">先起平台，再接执行器，然后派第一个需求。</h2>
+<section class="cf-section cf-section-tint" id="blog-teaser">
+  <div class="wrap">
+    <div class="cf-head-split">
+      <div><div class="cf-kicker">工程博客</div><h2>工程实践与真实交付复盘</h2></div>
+      <a href="/blog.html" class="cf-inline-link">浏览全部文章 →</a>
     </div>
-    <a class="btn btn-primary" href="/deploy.html" data-require-auth="自部署指南与安装脚本" style="flex:none">按完整指南开始 →</a>
+    {{BLOG_CARDS}}
   </div>
-  <div class="step-grid">
-    <div class="step-card">
-      <div class="step-num">1</div>
-      <h3>起 CodeFlow 平台</h3>
-      <p>准备一台至少 4 核 4G 的机器（Docker + Docker Compose），克隆仓库并构建。</p>
-      <code class="barecode">git clone <a class="repo-lock" href="#" target="_blank" rel="noopener" data-repo-link="repo" data-require-auth="源码与开源仓库" title="登录后查看源码仓库"><span class="repo-mask" data-repo-text="host">github.com/▮▮▮/▮▮▮▮▮▮▮</span></a> && cd CodeFlow/platform
-bash build.sh && bash bootstrap.sh</code>
-    </div>
-    <div class="step-card">
-      <div class="step-num">2</div>
-      <h3>注册首个用户</h3>
-      <p>打开注册页建组织，即成为管理员。</p>
-      <code class="barecode">http://localhost:7001/register</code>
-    </div>
-    <div class="step-card">
-      <div class="step-num">3</div>
-      <h3>接入执行器</h3>
-      <p>在你的机器上注册 runtime，接上你自己的模型通道。</p>
-      <code class="barecode">python scripts/register_executor.py --agent-id 10001 \
-  --workspace-id 10000 --out runtime.env --provider claude</code>
-    </div>
-    <div class="step-card">
-      <div class="step-num">4</div>
-      <h3>派第一个需求</h3>
-      <p>在工单里指派数字员工，或绑定你的工单平台让需求自动流进来——剩下的交付在平台上看。</p>
-    </div>
-  </div>
-  <p class="foot-note"><b>命令与开源仓库 README 逐字一致。</b>最低配置：4 核 4G。<a href="#repo" data-repo-link="repo" target="_blank" rel="noopener" data-require-auth="源码与开源仓库">查看当前源码</a></p>
 </section>
-</div>
 
-<!-- ═══════ 案例入口 ═══════ -->
-<div class="wrap">
-<section class="tight" id="cases-teaser">
-  <div class="head-row">
-    <div>
-      <div class="sec-kicker">交付案例</div>
-      <h2 class="fs14">用 CodeFlow 交付上线的产品</h2>
+<section class="cf-section" id="faq">
+  <div class="wrap">
+    <div class="cf-sec-head cf-sec-head-center">
+      <div class="cf-kicker">常见问题</div>
+      <h2>关于桌面客户端、模型与私有化部署</h2>
     </div>
-    <a href="/cases.html" class="accent-fs9">看全部案例 →</a>
-  </div>
-  <div class="post-grid">
-    <div class="post-card">
-      <div class="post-meta"><span class="post-cat">交易系统</span><span>20 分钟</span></div>
-      <h3>能下单也能发货的商城</h3>
-      <p class="post-blurb">浏览 → 加购 → 下单 → 管理端发货，库存事务整体回滚</p>
-      <a class="post-more" href="/cases.html">看案例 →</a>
-    </div>
-    <div class="post-card">
-      <div class="post-meta"><span class="post-cat">Web 压测工具</span><span>50 分钟</span></div>
-      <h3>一个能压测自己的压测平台</h3>
-      <p class="post-blurb">151,277 请求 · QPS 15,127 · P95 1.43ms · 错误率 0%</p>
-      <a class="post-more" href="/cases.html">看案例 →</a>
-    </div>
-    <div class="post-card">
-      <div class="post-meta"><span class="post-cat">缺陷修复</span><span>52 分钟</span></div>
-      <h3>一条缺陷变成可合并分支</h3>
-      <p class="post-blurb">自建分支 + 服务类 + 3 个测试类，回写源头工单</p>
-      <a class="post-more" href="/cases.html">看案例 →</a>
+    <div class="faq cf-faq">
+      <details><summary>桌面客户端和 Web 端数据互通吗？协作转交怎么实现？</summary><p>完全互通。桌面客户端直接连接统一 <code>server-v2</code> 后端：在桌面端创建的项目、需求、自定义流水线与交付产物会实时同步。点「转交下一位成员」后，同事用桌面端或浏览器打开都能无缝接手。</p></details>
+      <details><summary>需要额外买 Token 吗？没装本机 CLI 能用吗？</summary><p>平台零 Token 加价。没装任何 CLI 也能直接用——填入 DeepSeek、智谱 GLM、通义千问、Kimi、MiniMax、Claude 或 OpenAI API Key 即可开工；本机已安装 Claude Code、Codex CLI、DeepSeek Harness、ZCode CLI、Gemini CLI 或 Qoder CLI 等 9 款 CLI 时会自动识别调度。</p></details>
+      <details><summary>代码和 API Key 会上传到第三方服务器吗？</summary><p>不会。使用桌面客户端时，源码读写、测试执行与模型调用均在本机完成，API Key 加密保存在本地；团队部署私有化 <code>server-v2</code> 后，工单与交付产物全落在你自己的环境内。</p></details>
+      <details><summary>开源协议是什么？能二次开发和企业内网部署吗？</summary><p>开源协议为 GPL-3.0，单机 4 核 4G 即可启动全栈，执行器 runtime 纯标准库可独立部署，全链路可审计，满足私有化采购与二次开发需求。</p></details>
+      <details><summary>支持与现有工单和协作工具对接吗？</summary><p>已内置禅道 / TAPD 双向同步能力以及企业微信、钉钉、飞书卡片通知，外部需求与缺陷自动流入流水线，交付报告幂等回写源头。</p></details>
+      <details><summary>最终交付物是什么？</summary><p>完整的 git 分支与可运行代码、启停/自测脚本、分层测试日志、安全审计报告与 <code>delivery-report.md</code>，归档在工单里可随时预览、下载或退回重跑。</p></details>
     </div>
   </div>
 </section>
-</div>
 
-<!-- ═══════ 博客 ═══════ -->
-<div class="wrap">
-<section class="tight">
-  <div class="head-row">
-    <div>
-      <div class="sec-kicker">博客</div>
-      <h2 class="fs15">工程实践与交付实录。</h2>
+<section class="cf-final">
+  <div class="wrap">
+    <div class="cf-final-card">
+      <div class="cf-final-glow" aria-hidden="true"></div>
+      <div class="cf-kicker">立即开始</div>
+      <h2>把下一个需求，交给 CodeFlow 桌面工作台</h2>
+      <p>免费开源（GPL-3.0）· 支持 macOS 与 Windows · 自带 API Key 或本机 CLI 零加价直跑 · 4 核 4G 私有化部署。</p>
+      <div class="cf-final-act">
+        <button type="button" class="cf-dl-pill" data-open-download="auto"><span>↓ 下载桌面客户端 v2.0</span></button>
+        <a class="cf-btn-outline" href="#start">私有化自部署</a>
+        <a class="cf-btn-outline" href="#repo" data-repo-link="repo" target="_blank" rel="noopener" data-require-auth="源码与开源仓库">GitHub 源码</a>
+      </div>
     </div>
-    <a href="/blog.html" class="accent-fs9">浏览全部文章 →</a>
-  </div>
-  {{BLOG_CARDS}}
-</section>
-</div>
-
-<!-- ═══════ FAQ ═══════ -->
-<div class="wrap">
-<section class="tight" id="faq">
-  <div class="sec-head">
-    <div class="sec-kicker">常见问题</div>
-    <h2 class="fs14">如果你有更具体的场景，可以在评论区问</h2>
-  </div>
-  <div class="faq">
-    <details><summary>CodeFlow 适合什么团队？</summary><p>有持续交付需求、以工单/需求驱动研发的团队：外包与项目制交付、内部平台与工具建设、需要把「需求→交付」链路管到底的研发组织。</p></details>
-    <details><summary>能私有化部署吗？</summary><p>能。开源协议 GPL-3.0，单机 4 核 4G 即可跑全栈。数据、代码、模型调用全在你自己的环境内。</p></details>
-    <details><summary>必须绑定某家模型吗？</summary><p>不必。任意 Anthropic 兼容端点都能接（Claude / GLM / Kimi / DeepSeek / 私有模型），账单走你自己的 API key。</p></details>
-    <details><summary>支持哪些 Agent 客户端？</summary><p>Claude Code、Codex CLI、Cursor CLI、Gemini CLI、Qoder CLI / Qoder CLI CN，Provider 适配层可扩展到新客户端。</p></details>
-    <details><summary>怎么和我们现有的工单系统对接？</summary><p>已内置禅道 Provider：绑定产品后需求/缺陷自动拉取，交付报告幂等回写。其他平台实现一个 Provider 接口即可接入。</p></details>
-    <details><summary>交付物到底是什么？</summary><p>可运行的 git 分支与代码、启动/停止/自测脚本、交付报告（含部署路径与验收结果），全部归档在工单里，可下载、可验收、可退回重做。</p></details>
   </div>
 </section>
-</div>
-
-<!-- ═══════ FINAL CTA ═══════ -->
-<div class="wrap">
-<section class="final">
-  <h2 style="font-size:clamp(1.5rem,3vw,2.1rem)">把下一个需求交给数字员工。</h2>
-  <p class="final-note">
-        <span>最低需要 4 核 4G 的机器。</span>
-        <span>克隆即部署，源码可审计。</span>
-      </p>
-  <div class="hero-cta" style="justify-content:center">
-    <a class="cta-primary" href="#start">
-      <span>安装并开始使用</span>
-      <svg class="cta-arrow" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg>
-    </a>
-    <a class="btn btn-ghost" href="#repo" data-repo-link="repo" target="_blank" rel="noopener" data-require-auth="源码与开源仓库">GitHub 仓库</a>
-  </div>
-</section>
-</div>

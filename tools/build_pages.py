@@ -193,7 +193,13 @@ def hook_version() -> str:
 
 def hook_cf_version() -> str:
     """CodeFlow 平台版本（家族站首页 JSON-LD 用）。"""
-    return (CF_PRODUCT / "platform" / "ainative" / "VERSION").read_text(encoding="utf-8").strip()
+    for cand in (
+        CF_PRODUCT / "platform" / "ainative" / "VERSION",
+        ROOT.parent / "AINative" / "platform" / "ainative" / "VERSION",
+    ):
+        if cand.exists():
+            return cand.read_text(encoding="utf-8").strip()
+    return "2.0.0"
 
 
 def hook_changelog_rows() -> str:
@@ -373,9 +379,15 @@ def build(quiet: bool = False) -> dict[str, str]:
     hook_cache: dict[str, str] = {}
     out: dict[str, str] = {}
 
+    _extra_assets = ""
+    for _rel in ("home-desktop.css", "home-desktop.js"):
+        _p = SITE / "assets" / _rel
+        if _p.exists():
+            _extra_assets += _p.read_text(encoding="utf-8")
     build_id = hashlib.sha1(
         (layout + (SITE / "assets" / "site.css").read_text(encoding="utf-8")
-         + (SITE / "assets" / "site.js").read_text(encoding="utf-8")).encode()
+         + (SITE / "assets" / "site.js").read_text(encoding="utf-8")
+         + _extra_assets).encode()
     ).hexdigest()[:8]
 
     def brandify(t: str) -> str:
@@ -413,7 +425,13 @@ def build(quiet: bool = False) -> dict[str, str]:
             f'<link rel="canonical" href="{base}/">' if slug == "index"
             else f'<link rel="canonical" href="{base}/{slug}.html">')
         html = html.replace("{{CANONICAL}}", _canon)
-        html = html.replace("{{EXTRA_HEAD}}", "")
+        extra_head = ""
+        body_attr = ""
+        if slug == "index":
+            extra_head = (f'<link rel="stylesheet" href="/assets/home-desktop.css?v={build_id}">\n'
+                          f'<script src="/assets/home-desktop.js?v={build_id}" defer></script>\n')
+            body_attr = ' class="cf-home-body"'
+        html = html.replace("{{EXTRA_HEAD}}", extra_head).replace("{{BODY_ATTR}}", body_attr)
         for token, fn in HOOKS.items():
             if f"{{{{{token}}}}}" in frag:
                 if token not in hook_cache:
@@ -435,11 +453,11 @@ def build(quiet: bool = False) -> dict[str, str]:
         if slug == "index":
             ld = ('<script type="application/ld+json">\n' +
                   json.dumps({"@context": "https://schema.org", "@type": "SoftwareApplication",
-                              "name": f"{BRAND} · AI 软件交付工厂", "applicationCategory": "DeveloperApplication",
-                              "operatingSystem": "Linux, macOS", "softwareVersion": hook_cf_version(),
+                              "name": f"{BRAND} · AI 软件交付桌面工作台", "applicationCategory": "DeveloperApplication",
+                              "operatingSystem": "macOS, Windows, Linux", "softwareVersion": hook_cf_version(),
                               "license": "https://www.gnu.org/licenses/gpl-3.0.html",
                               "description": brandify(page["desc"])}, ensure_ascii=False) + "\n</script>")
-            html = html.replace("<link rel=\"stylesheet\"", ld + "\n<link rel=\"stylesheet\"")
+            html = html.replace("<link rel=\"stylesheet\"", ld + "\n<link rel=\"stylesheet\"", 1)
 
         out[f"{slug}.html" if slug != "404" else "404.html"] = html
 
