@@ -1,106 +1,68 @@
 <div class="wrap">
 <section class="hero" style="padding:64px 0 40px">
-  <span class="eyebrow">产品能力</span>
-  <h1 style="font-size:clamp(1.8rem,3.4vw,2.7rem)">数字员工研发交付流水线，<br>每个能力都有真实运行验证。</h1>
-  <p class="lede">CodeFlow 的功能清单不是路线图许愿——每一项都在真实系统里跑通过：工单自动接入、小队按 流水线模板接棒、交付结论回写源头平台。以下按「需求怎么进、活怎么干、结果怎么回」展开。</p>
+  <span class="eyebrow">产品特性</span>
+  <h1 style="font-size:clamp(1.8rem,3.4vw,2.7rem)">先进AI产研团队，用CodeFlow。<br>从需求到可验收软件的桌面工作台。</h1>
+  <p class="lede">CodeFlow 公测桌面客户端围绕「项目 → 需求 → 10 位数字员工 6 步接力 → 验收转交」打造，开箱即用，源码与密钥留在本地，过程与产物全团队可追溯。</p>
 </section>
 
 <section class="tight" id="pipeline">
-  <div class="sec-head"><div class="sec-kicker">需求 → 交付</div>
-  <h2 class="fs15">小队 / 数字员工 / 流水线模板</h2></div>
+  <div class="sec-head"><div class="sec-kicker">核心工作台</div>
+  <h2 class="fs15">项目需求管理 · 10 位数字员工 · 6 步交付流水线</h2></div>
   <div class="tbl-wrap">
     <table>
       <thead><tr><th>能力</th><th>说明</th></tr></thead>
       <tbody>
-        <tr><td>小队与多角色接棒</td><td class="yes">分析与分支准备 → 编码与测试 → 验证与交付 → 交接评审；失败留痕、attempt 递增、可重新指派重启</td></tr>
-        <tr><td>流水线模板</td><td class="yes">模板画廊 + 步骤级人工审批门禁；"事实不清时询问用户"内建在流程里</td></tr>
-        <tr><td>需求澄清对话</td><td class="yes">在工单里直接与数字员工对话；数字员工经平台 MCP 实时读取工单（标题/状态/外部来源）后作答与追问</td></tr>
-        <tr><td>交付结论回写</td><td class="yes">交付报告经备注通道回写源头工单平台，幂等 marker 防重复回写</td></tr>
-        <tr><td>执行控制</td><td class="yes">暂停 / 恢复 / 执行记录 / 回收站 / 定时任务，全程审计留痕</td></tr>
+        <tr><td>项目与需求树状视图</td><td>按项目隔离本地代码目录与云端工作空间，支持一键导入已有 Git 仓库，逐条管理需求排期、附件与交付记录</td></tr>
+        <tr><td>开工前结构化澄清</td><td>Alex 先读代码再出选择题拍板边界，自动落盘 <code>spec.md</code> 对齐验收标准，避免盲猜返工</td></tr>
+        <tr><td>10 位内置编程数字员工</td><td>覆盖全栈架构、前端、后端、排障、评审、QA 测试、安全审计、DevOps、数据库与移动端，按步骤自动接棒</td></tr>
+        <tr><td>可自定义交付流水线</td><td>支持自由编排小队阵型与交付步骤、设置步骤级审批门禁（智能审批 / 自动执行 / 仅对话）</td></tr>
+        <tr><td>一键转交下一个人</td><td>做到一半可随时转交给团队成员、指定数字员工或交付编队，上下文、代码分支与交付报告完整交接</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<section class="tight" id="clients">
-  <div class="sec-head"><div class="sec-kicker">开放接入</div>
-  <h2 class="fs15">6 种 Agent 客户端 · 任意 Anthropic 兼容模型</h2></div>
+<section class="tight" id="skills-and-engines">
+  <div class="sec-head"><div class="sec-kicker">技能与引擎</div>
+  <h2 class="fs15">16 项内置工业级 Skills · 线上 API × 9 款本机 CLI 双引擎</h2></div>
   <div class="hub-grid two">
     <div class="hub-item">
-      <div class="h-t">Agent 客户端（开箱即用）</div>
-      <p class="h-d">Claude Code · Codex CLI · Cursor CLI · Gemini CLI · Qoder CLI · Qoder CLI CN。Provider 适配层可插拔，新客户端按同一适配层扩展。</p>
+      <div class="h-t">16 项内置 Skills + Skill Hub 生态</div>
+      <p class="h-d">内置 1,014 行可执行工程规范，支持客户端内直接编辑 <code>SKILL.md</code> 与开关生效，并可从 <a href="/skill-hub.html" style="color:var(--accent-text)">Skill Hub</a> 一键扩展 50 个实战测试与工程技能。</p>
     </div>
     <div class="hub-item">
-      <div class="h-t">模型自由</div>
-      <p class="h-d">任意 Anthropic 兼容端点：Claude / MiMo / GLM / Kimi / DeepSeek / 私有模型。<code style="font-family:var(--font-mono)">ANTHROPIC_BASE_URL</code> + <code style="font-family:var(--font-mono)">ANTHROPIC_AUTH_TOKEN</code> 即接，账单走客户自己的 API key。</p>
+      <div class="h-t">线上 API Key 免装 CLI 直连</div>
+      <p class="h-d">支持 DeepSeek、智谱 GLM、通义千问、Kimi、MiniMax、硅基流动、Claude、OpenAI 与自定义网关，自带 Key 零 Token 加价，密钥仅加密存于本机。</p>
+    </div>
+    <div class="hub-item">
+      <div class="h-t">自动识别 9 款国产 / 国际本机 CLI</div>
+      <p class="h-d">启动自动扫描本机已安装的 Claude Code、Codex CLI、DeepSeek Harness、ZCode CLI、Gemini CLI、Qoder CLI 等 9 款编码 CLI，按需自由切换调度。</p>
+    </div>
+    <div class="hub-item">
+      <div class="h-t">分层测试与安全验收门禁</div>
+      <p class="h-d">单元测试、接口契约测试、真浏览器回归与 OWASP 安全审计全绿后自动归档 <code>delivery-report.md</code> 与完整源码产物，拒绝口头完工。</p>
     </div>
   </div>
 </section>
 
 <section class="tight" id="integration">
-  <div class="sec-head"><div class="sec-kicker">平台集成</div>
-  <h2 class="fs15">工单进得来，消息出得去</h2></div>
+  <div class="sec-head"><div class="sec-kicker">团队生态集成</div>
+  <h2 class="fs15">打通现有工单与协同工具，无缝融入产研流程</h2></div>
   <div class="tbl-wrap">
     <table>
-      <thead><tr><th>集成</th><th>说明</th></tr></thead>
+      <thead><tr><th>集成能力</th><th>说明</th></tr></thead>
       <tbody>
-        <tr><td>禅道 ZenTao 18.10+</td><td class="yes">绑定产品 → 需求/缺陷自动拉取入库 → 派发数字员工 → 交付备注回写源头。已真实闭环验证（建需求 → 开发交付 → 建缺陷 → 修复 → 回写）</td></tr>
-        <tr><td>TAPD</td><td class="yes">同一条轨道：绑定项目 → 需求/缺陷自动拉取入库 → 派发数字员工 → 交付备注回写 TAPD。已实测连接测试、拉取入库与回写（PUSHED-200）</td></tr>
-        <tr><td>Provider 抽象</td><td class="yes">绑定/映射/回执全 provider 无关，新工单平台只需实现 ExternalWorkitemProvider</td></tr>
-        <tr><td>IM 机器人</td><td class="yes">钉钉 / 飞书：群成员 @数字员工 即可对话</td></tr>
-        <tr><td>AI 管家</td><td class="yes">平台智能管家：自动接单并拆解需求、调度数字员工协作交付、沉淀团队记忆</td></tr>
-        <tr><td>MCP</td><td class="yes">平台 MCP 服务器（ainative）：工单令牌 · 记忆读写 · 技能包全链路 · 执行轨迹回放（<a href="#mcp">下方展开</a>）</td></tr>
+        <tr><td>禅道 ZenTao 18.10+</td><td>绑定产品 → 需求与缺陷自动拉取入工作台 → 数字员工交付 → 验收结论与分支幂等回写源头工单</td></tr>
+        <tr><td>TAPD</td><td>同一套闭环轨道：项目绑定、需求/缺陷拉取与交付报告回写均已实测验证（PUSHED-200）</td></tr>
+        <tr><td>企微 / 钉钉 / 飞书</td><td>需求流转、澄清待决策与验收交付自动推送群消息卡片，团队成员随时掌握进展</td></tr>
+        <tr><td>MCP 协议扩展</td><td>内置标准 MCP 能力，支持工单上下文读取、团队记忆读写、技能包管理与执行轨迹回放</td></tr>
+        <tr><td>源码安全与私有化</td><td>代码读写与测试执行均在本地沙箱完成；企业内网独立私有化方案可微信联系 <code>cloud288</code> 咨询</td></tr>
       </tbody>
     </table>
   </div>
-</section>
-
-<section class="tight" id="mcp">
-  <div class="sec-head"><div class="sec-kicker">MCP · Model Context Protocol</div>
-  <h2 class="fs15">一套 MCP 服务器，外部 AI 客户端直接接上平台</h2></div>
-  <div class="hub-grid two">
-    <div class="hub-item">
-      <div class="h-t">工单与令牌<small>分级授权</small></div>
-      <p class="h-d">个人令牌与工单级上传 / 下载令牌分级授权；数字员工经平台 MCP 实时读取工单（标题、状态、外部来源）后作答与追问。</p>
-      <div class="h-c"><span class="tag">awmcp_ 个人令牌</span><span class="tag">工单上下文实时读取</span><span class="tag">上传 / 下载令牌</span></div>
-    </div>
-    <div class="hub-item">
-      <div class="h-t">记忆读写<small>8 个工具</small></div>
-      <p class="h-d">外部客户端与人共用同一记忆库：搜索、读取、创建、编辑、删除全套；乐观版本锁防止互相覆盖，空间级权限逐调用校验。</p>
-      <div class="h-c"><span class="tag">search_memories</span><span class="tag">get / create / update / delete_memory</span></div>
-    </div>
-    <div class="hub-item">
-      <div class="h-t">技能包全链路<small>6 个工具</small></div>
-      <p class="h-d">zip / tar.gz / 目录内容直传；先检视再入库，从包一键创建或更新技能，平台技能目录可浏览、可复用。</p>
-      <div class="h-c"><span class="tag">inspect_skill_package</span><span class="tag">upload / update_skill_package</span><span class="tag">create_skill_from_package</span><span class="tag">list_platform_skills</span></div>
-    </div>
-    <div class="hub-item">
-      <div class="h-t">执行器接入<small>3 个工具</small></div>
-      <p class="h-d">列出项目、读取与更新执行器启动配置——自部署接线即查即改，无需登台操作。</p>
-      <div class="h-c"><span class="tag">list_projects</span><span class="tag">get / update_executor_launch_config</span></div>
-    </div>
-    <div class="hub-item" style="grid-column:1/-1;border-left:3px solid var(--accent-ring)">
-      <div class="h-t">执行轨迹回放<small>4 个工具 · 可审计</small></div>
-      <p class="h-d">在自己惯用的 MCP 客户端里回放任意一次历史执行：轨迹大纲、每轮 prompt 与输出、逐次工具调用的输入输出与错误——交付过程全程可审计，不依赖平台界面。优先读取 OSS 归档，无归档时回退实时事件流。</p>
-      <div class="h-c"><span class="tag">get_dispatch_runtime_trace</span><span class="tag">get_dispatch_turn</span><span class="tag">get_dispatch_activities</span><span class="tag">get_dispatch_observation</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="tight" id="runtime">
-  <div class="sec-head"><div class="sec-kicker">执行器 runtime</div>
-  <h2 class="fs15">纯标准库 Python，断线不丢进度</h2></div>
-  <div class="tbl-wrap">
-    <table>
-      <thead><tr><th>能力</th><th>说明</th></tr></thead>
-      <tbody>
-        <tr><td>协议闭环</td><td class="yes">WS 七帧：心跳与能力声明、任务包下载（sha256 校验）、流水线逐步执行、澄清会话、交付备注上报</td></tr>
-        <tr><td>离线排队</td><td class="yes">执行器离线走指数退避，上线自动唤醒；本地 SQLite 持久化运行状态，崩溃恢复</td></tr>
-        <tr><td>零依赖</td><td class="yes">纯标准库实现（Python ≥3.11），只通过 WebSocket 协议帧与平台交互，不引用平台代码</td></tr>
-        <tr><td>单实例约束</td><td class="yes">同一 executorId 单实例（服务端单会话，后来者顶掉先来者）</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="margin-top:14px"><a class="btn btn-primary" href="/blog.html">在博客里看工程细节</a> <a class="btn btn-ghost" href="/deploy.html" style="margin-left:8px">部署跑起来</a></p>
+  <p style="margin-top:20px">
+    <a class="btn btn-primary" href="/index.html#download">免费下载公测客户端</a>
+    <a class="btn btn-ghost" href="/cases.html" style="margin-left:8px">查看真实交付案例</a>
+  </p>
 </section>
 </div>

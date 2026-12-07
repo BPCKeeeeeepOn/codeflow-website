@@ -4,15 +4,15 @@
     {
       "slug": "index",
       "file": "index",
-      "title": "CodeFlow · AI 软件交付桌面工作台 — 需求进，可验收的软件出",
-      "desc": "面向研发团队的一体化 AI 交付桌面客户端（公测版）：项目→需求→10 位数字员工 6 步接力、16 项工业级内置 Skills、线上 API Key 与 9 款本机 CLI 双引擎、桌面与 Web 同后端实时协作转交，下载安装即用。",
+      "title": "CodeFlow — 先进AI产研团队，用CodeFlow",
+      "desc": "先进AI产研团队，用CodeFlow：面向产研团队的一体化 AI 交付桌面客户端（公测版），项目→需求→10 位数字员工 6 步接力、16 项工业级内置 Skills、线上 API Key 与 9 款本机 CLI 双引擎，下载安装即用。",
       "nav": "none"
     },
     {
       "slug": "features",
       "file": "features",
-      "title": "产品特性 · CodeFlow — 数字员工研发交付流水线",
-      "desc": "小队与 流水线模板、需求澄清对话、6 种 Agent 客户端、任意 Anthropic 兼容模型、禅道/钉钉/飞书集成与执行器 runtime——每个能力都对应真实运行验证。",
+      "title": "产品特性 · CodeFlow — 桌面端 AI 软件交付工作台",
+      "desc": "CodeFlow 桌面客户端核心产品特性：项目与需求工作台、10 位数字员工 6 步流水线、16 项内置工业级 Skills 与 Skill Hub、线上 API Key 与 9 款本机 CLI 双引擎、团队一键转交与工单消息集成。",
       "nav": "main",
       "nav_active": "features"
     },
