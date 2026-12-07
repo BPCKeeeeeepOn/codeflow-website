@@ -222,10 +222,10 @@
         badge: "8 大主流模型与自定义网关"
       },
       {
-        title: "自带 API Key 零 Token 加价，账单完全透明",
-        desc: "模型请求由你本机直连所选模型厂商，不经过中间二次计费，平台不赚取任何 Token 差价。",
+        title: "直连模型厂商原价计费，平台不抽成、不二次收费",
+        desc: "模型请求由你本机直连所选模型厂商或本机 CLI，费用直接走你自己的官方账单，CodeFlow 不做中转抽成、不捆绑 Credits。",
         img: "/assets/shots/desktop/engine.png",
-        bar: "CodeFlow · 直连模型厂商，零加价",
+        bar: "CodeFlow · 直连模型官方接口，账单透明",
         badge: "支持多组 Key 一键切换"
       },
       {
