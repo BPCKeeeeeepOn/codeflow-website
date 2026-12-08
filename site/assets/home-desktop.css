@@ -577,6 +577,7 @@
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 640;
+  text-decoration: none;
   cursor: pointer;
   box-shadow: 0 10px 24px -10px rgba(27, 110, 243, 0.55);
   transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.18s ease;
@@ -777,6 +778,7 @@
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 640;
+  text-decoration: none;
   cursor: pointer;
   transition: background 0.15s ease, transform 0.15s ease;
 }
@@ -896,6 +898,8 @@
 .cf-modal-wx b { display: block; font-size: 0.86rem; color: var(--cf-ink); margin-bottom: 4px; }
 .cf-modal-wx p { font-size: 0.8rem; line-height: 1.58; color: var(--cf-muted); }
 .cf-modal-wx code { color: var(--cf-blue-text); font-weight: 650; }
+.cf-modal-tip { font-size: 0.74rem; line-height: 1.55; color: var(--cf-muted); margin: 0; padding: 8px 11px; border-radius: 9px; background: var(--cf-card); border: 1px dashed var(--cf-line-strong); }
+.cf-modal-tip:empty { display: none; }
 
 /* Full-Screen Real Screenshot Lightbox */
 .cf-lightbox {

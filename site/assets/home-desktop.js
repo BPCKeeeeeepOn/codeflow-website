@@ -16,27 +16,33 @@
   var OS_INFO = {
     "mac-arm": {
       chip: "macOS · Apple Silicon",
-      tag: "公测版 · macOS Apple Silicon (ARM64)",
-      pkg: "CodeFlow-Beta-arm64.dmg",
-      req: "macOS 12.0+ · M1 / M2 / M3 / M4 原生适配",
+      tag: "v0.1.0-beta.1 · macOS Apple Silicon (ARM64)",
+      pkg: "CodeFlow-0.1.0-beta.1-mac-arm64.dmg",
+      size: "97.7 MB",
+      req: "macOS 12.0+ · 支持 M 系列芯片 · 97.7 MB",
       desc: "原生 ARM64 加速与超低内存占用，内置 10 位数字员工、16 项工程 Skills 与线上 API / 本机 CLI 双引擎。",
-      downloadUrl: ""
+      tip: "首次打开若提示「无法验证开发者 / 已损坏」，拖入「应用程序」后在终端执行 xattr -cr /Applications/CodeFlow.app 即可打开。",
+      downloadUrl: "http://upload.xiaoyouhezu.com/codeflow/CodeFlow-0.1.0-beta.1-mac-arm64.dmg"
     },
     "mac-intel": {
       chip: "macOS · Intel x64",
-      tag: "公测版 · macOS Intel (x64)",
-      pkg: "CodeFlow-Beta-x64.dmg",
-      req: "macOS 12.0+ · Intel x64 处理器",
+      tag: "v0.1.0-beta.1 · macOS Intel (x64)",
+      pkg: "CodeFlow-0.1.0-beta.1-mac-x64.dmg",
+      size: "102.1 MB",
+      req: "macOS 12.0+ · Intel x64 处理器 · 102.1 MB",
       desc: "完整支持 9 款本机编码 CLI 自动检测、线上 API Key 免装 CLI 直连与团队云端协同同步。",
-      downloadUrl: ""
+      tip: "首次打开若提示「无法验证开发者 / 已损坏」，拖入「应用程序」后在终端执行 xattr -cr /Applications/CodeFlow.app 即可打开。",
+      downloadUrl: "http://upload.xiaoyouhezu.com/codeflow/CodeFlow-0.1.0-beta.1-mac-x64.dmg"
     },
     "win-x64": {
       chip: "Windows · 64 位",
-      tag: "公测版 · Windows 10 / 11 (x64)",
-      pkg: "CodeFlow-Beta-Setup-x64.exe",
-      req: "Windows 10 / 11 64 位 · 支持 PowerShell / WSL2",
+      tag: "v0.1.0-beta.1 · Windows 10 / 11 (x64)",
+      pkg: "CodeFlow-0.1.0-beta.1-win-x64.exe",
+      size: "80.6 MB",
+      req: "Windows 10 / 11 64 位 · 支持 PowerShell / WSL2 · 80.6 MB",
       desc: "开箱即用的 Windows 桌面工作台，支持自带 API Key 零配置启动或调度本机已装编程 CLI。",
-      downloadUrl: ""
+      tip: "Windows 首次运行若弹出 SmartScreen 提示，点击「更多信息 → 仍要运行」即可完成安装。",
+      downloadUrl: "http://upload.xiaoyouhezu.com/codeflow/CodeFlow-0.1.0-beta.1-win-x64.exe"
     }
   };
 
@@ -57,9 +63,9 @@
   var HERO_SHOTS = {
     workbench: { src: "/assets/shots/desktop/workbench.png", label: "对话交付工作台 · 跨境电商履约中心" },
     projects: { src: "/assets/shots/desktop/projects.png", label: "我的项目 · 多项目与需求排期" },
-    agents: { src: "/assets/shots/desktop/agents.png", label: "数字员工 · 10 位专职角色编队" },
-    skills: { src: "/assets/shots/desktop/skills-grid.png", label: "工程技能库 · 16 项内置 Skills" },
-    engine: { src: "/assets/shots/desktop/engine.png", label: "模型引擎 · 线上 API × 本机 CLI" },
+    agents: { src: "/assets/shots/desktop/agents.png?v=20261207", label: "数字员工 · 10 位专职角色编队" },
+    skills: { src: "/assets/shots/desktop/skills-grid.png?v=20261207", label: "工程技能库 · 16 项内置 Skills" },
+    engine: { src: "/assets/shots/desktop/engine.png?v=20261207", label: "模型引擎 · 线上 API × 本机 CLI" },
     handoff: { src: "/assets/shots/desktop/handoff.png", label: "团队协作 · 一键转交下一个人" }
   };
 
@@ -123,7 +129,7 @@
       {
         title: "10 位专职角色，覆盖产研全环节",
         desc: "架构、前后端、排障、评审、测试、安全与运维各司其职。",
-        img: "/assets/shots/desktop/agents.png",
+        img: "/assets/shots/desktop/agents.png?v=20261207",
         bar: "CodeFlow · 10 位数字员工"
       },
       {
@@ -143,7 +149,7 @@
       {
         title: "内置 16 项工程 Skills，开箱生效",
         desc: "覆盖澄清、编码、测试与安全四阶段，随时勾选启用。",
-        img: "/assets/shots/desktop/skills-grid.png",
+        img: "/assets/shots/desktop/skills-grid.png?v=20261207",
         bar: "CodeFlow · 16 项内置 Skills"
       },
       {
@@ -155,7 +161,7 @@
       {
         title: "打通 Skill Hub，一键同步本机 CLI",
         desc: "支持扩展 50 个实战测试技能，线上 API 与 CLI 共享。",
-        img: "/assets/shots/desktop/skills-grid.png",
+        img: "/assets/shots/desktop/skills-grid.png?v=20261207",
         bar: "CodeFlow · Skill 生态扩展"
       }
     ],
@@ -163,13 +169,13 @@
       {
         title: "填 API Key 免装 CLI，30 秒直接开工",
         desc: "支持 DeepSeek、GLM、通义、Kimi、Claude 等，直连官方不抽成。",
-        img: "/assets/shots/desktop/engine.png",
+        img: "/assets/shots/desktop/engine.png?v=20261207",
         bar: "CodeFlow · 模型引擎"
       },
       {
         title: "自动扫描 9 款本机编码 CLI 统一调度",
         desc: "本机已装 Claude Code、Codex、Gemini 等 CLI 自动接入。",
-        img: "/assets/shots/desktop/engine.png",
+        img: "/assets/shots/desktop/engine.png?v=20261207",
         bar: "CodeFlow · 线上 API × 本机 CLI"
       },
       {
@@ -419,16 +425,17 @@
           '<button type="button" class="cf-ms-btn" data-modal-os="win-x64">Windows x64</button>' +
         '</div>' +
         '<div class="cf-modal-box">' +
-          '<div class="cf-pkg-row"><div><b id="cfDlPkgName">CodeFlow-Beta-arm64.dmg</b><small id="cfDlPkgReq">macOS 12.0+</small></div><span class="cf-tag-mint">公测免费</span></div>' +
-          '<div class="cf-modal-wx">' +
-            '<img src="/assets/wechat-qr.jpg" width="112" height="112" alt="微信扫码添加 cloud288 领取公测安装包" loading="lazy">' +
-            '<div>' +
-              '<b>扫码立即领取公测直装包</b>' +
-              '<p>微信添加 <code>cloud288</code>（备注 <code>codeflow</code>），立即发送对应系统安装包并加入公测反馈群，新版本持续推送。</p>' +
-            '</div>' +
-          '</div>' +
+          '<div class="cf-pkg-row"><div><b id="cfDlPkgName">CodeFlow-0.1.0-beta.1-mac-arm64.dmg</b><small id="cfDlPkgReq">macOS 12.0+</small></div><span class="cf-tag-mint">公测免费</span></div>' +
           '<div class="cf-mb-actions">' +
-            '<button type="button" class="cf-dl-btn" id="cfDlActionBtn">登录 / 注册公测账号</button>' +
+            '<a class="cf-dl-btn" id="cfDlActionBtn" href="#" target="_blank" rel="noopener">立即下载</a>' +
+          '</div>' +
+          '<p class="cf-modal-tip" id="cfDlOsTip"></p>' +
+          '<div class="cf-modal-wx">' +
+            '<img src="/assets/wechat-qr.jpg" width="96" height="96" alt="微信扫码添加 cloud288 加入公测反馈群" loading="lazy">' +
+            '<div>' +
+              '<b>加入公测反馈群</b>' +
+              '<p>安装或使用遇到问题？微信添加 <code>cloud288</code>（备注 <code>codeflow</code>）进群交流，新版本更新第一时间通知。</p>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -445,19 +452,16 @@
 
     var actBtn = document.getElementById("cfDlActionBtn");
     if (actBtn) {
-      actBtn.addEventListener("click", function () {
+      actBtn.addEventListener("click", function (e) {
         var info = OS_INFO[currentModalOs];
-        if (info && info.downloadUrl) {
-          window.location.href = info.downloadUrl;
+        if (!info || !info.downloadUrl) {
+          e.preventDefault();
+          closeModal();
+          var authBtn = document.getElementById("navAuthBtn");
+          if (authBtn) authBtn.click();
           return;
         }
-        closeModal();
-        var authBtn = document.getElementById("navAuthBtn");
-        if (authBtn) {
-          authBtn.click();
-        } else if (typeof window.showSiteToast === "function") {
-          window.showSiteToast("公测账号已登录，微信添加 cloud288（备注 codeflow）即可直领安装包");
-        }
+        if (window.trackEvent) window.trackEvent("download_click", currentModalOs + "|" + info.pkg);
       });
     }
     return modal;
@@ -475,9 +479,18 @@
     setText("cfDlOsDesc", info.desc);
     setText("cfDlPkgName", info.pkg);
     setText("cfDlPkgReq", info.req);
+    setText("cfDlOsTip", info.tip || "");
     var actBtn = document.getElementById("cfDlActionBtn");
     if (actBtn) {
-      actBtn.textContent = info.downloadUrl ? ("直接下载 " + info.pkg) : "登录 / 注册公测账号（同步云端空间）";
+      if (info.downloadUrl) {
+        actBtn.setAttribute("href", info.downloadUrl);
+        actBtn.setAttribute("download", info.pkg);
+        actBtn.textContent = "立即下载";
+      } else {
+        actBtn.setAttribute("href", "#download");
+        actBtn.removeAttribute("download");
+        actBtn.textContent = "登录 / 注册公测账号（同步云端空间）";
+      }
     }
     modalOsBtns.forEach(function (b) {
       b.classList.toggle("is-active", b.getAttribute("data-modal-os") === key);
